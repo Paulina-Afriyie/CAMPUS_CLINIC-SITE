@@ -30,17 +30,17 @@ export const Button: React.FC<ButtonProps> = ({
 
   const variantStyles = {
     primary:
-      'bg-[#111111] text-white border border-[#111111] hover:bg-[#262626] active:bg-black shadow-[0_1px_2px_rgba(0,0,0,0.08)] focus-visible:ring-2 focus-visible:ring-[#087F6C] focus-visible:ring-offset-2',
+      'bg-[#111111] text-white border border-[#111111] hover:bg-[#262626] active:bg-black shadow-[0_1px_2px_rgba(0,0,0,0.08)] focus-visible:ring-2 focus-visible:ring-[#8C003B] focus-visible:ring-offset-2',
     secondary:
-      'bg-white text-[#111111] border border-[#D8DCD9] hover:bg-[#F0F2F1] hover:border-[#B5BBB7] active:bg-[#E5E8E6] shadow-[0_1px_2px_rgba(0,0,0,0.04)] focus-visible:ring-2 focus-visible:ring-[#087F6C] focus-visible:ring-offset-2',
+      'bg-white text-[#111111] border border-[#D8DCD9] hover:bg-[#F0F2F1] hover:border-[#B5BBB7] active:bg-[#E5E8E6] shadow-[0_1px_2px_rgba(0,0,0,0.04)] focus-visible:ring-2 focus-visible:ring-[#8C003B] focus-visible:ring-offset-2',
     accent:
-      'bg-[#087F6C] text-white border border-[#087F6C] hover:bg-[#066A5A] active:bg-[#05584A] shadow-[0_1px_2px_rgba(8,127,108,0.2)] focus-visible:ring-2 focus-visible:ring-[#087F6C] focus-visible:ring-offset-2',
+      'bg-[#8C003B] text-white border border-[#8C003B] hover:bg-[#AB0048] active:bg-[#66012B] shadow-[0_1px_2px_rgba(140, 0, 59,0.2)] focus-visible:ring-2 focus-visible:ring-[#8C003B] focus-visible:ring-offset-2',
     destructive:
       'bg-white text-[#C53030] border border-[#E5C4C4] hover:bg-[#FDF2F2] hover:border-[#C53030] active:bg-[#FCE8E8] focus-visible:ring-2 focus-visible:ring-[#C53030] focus-visible:ring-offset-2',
     outline:
-      'bg-transparent text-[#111111] border border-[#D8DCD9] hover:bg-[#F0F2F1] hover:border-[#111111] focus-visible:ring-2 focus-visible:ring-[#087F6C]',
+      'bg-transparent text-[#111111] border border-[#D8DCD9] hover:bg-[#F0F2F1] hover:border-[#111111] focus-visible:ring-2 focus-visible:ring-[#8C003B]',
     tertiary:
-      'bg-transparent text-[#111111] hover:text-[#087F6C] hover:underline underline-offset-4 border-0 p-0 shadow-none min-h-0',
+      'bg-transparent text-[#111111] hover:text-[#8C003B] hover:underline underline-offset-4 border-0 p-0 shadow-none min-h-0',
   };
 
   const widthStyle = fullWidth ? 'w-full' : '';

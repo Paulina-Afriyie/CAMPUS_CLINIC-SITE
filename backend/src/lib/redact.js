@@ -1,5 +1,5 @@
 const SENSITIVE_QUERY_KEY = /phone|index|studentid|nhis|otp|token|password/i;
-const INDEX_LIKE = /^\d{8}$/;
+const INDEX_LIKE = /^\d{10}$/;
 const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
 const REDACTED = '[redacted]';
 

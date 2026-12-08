@@ -20,7 +20,7 @@ import {
 } from "../../data/bookingOptions";
 import { createAppointment } from "../../services/appointments";
 import { rememberBookingReference } from "../../lib/appointmentView";
-import { Button, ReferenceBlock } from "../ui";
+import { ReferenceBlock } from "../ui";
 
 const ReviewBooking = ({ formData, onBack, onReset, onSlotTaken, onViewAppointment }) => {
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -91,48 +91,48 @@ const ReviewBooking = ({ formData, onBack, onReset, onSlotTaken, onViewAppointme
 
   if (isConfirmed) {
     return (
-      <section className="w-full rounded-3xl border border-[#dce8df] bg-white p-6 shadow-[0_20px_50px_rgba(23,59,58,0.09)] sm:p-8">
+      <section className="w-full rounded-3xl border border-[#EED5DF] bg-white p-6 shadow-[0_20px_50px_rgba(140, 0, 59,0.09)] sm:p-8">
         <div className="text-center">
-          <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full border border-[#99d5c8] bg-[#e7f5f1] text-[#087f6c]">
+          <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full border border-[#E9B8CC] bg-[#FCEBF2] text-[#8C003B]">
             <FaCheck className="text-2xl" />
           </div>
 
-          <span className="mt-4 inline-block rounded-full bg-[#dce8df] px-3 py-1 text-xs font-semibold uppercase tracking-wider text-[#173b3a]">
+          <span className="mt-4 inline-block rounded-full bg-[#FCEBF2] px-3 py-1 text-xs font-semibold uppercase tracking-wider text-[#8C003B]">
             Booking Confirmed
           </span>
 
-          <h2 className="display-font mt-2 text-2xl font-bold text-[#173b3a] sm:text-3xl">
+          <h2 className="display-font mt-2 text-2xl font-bold text-[#8C003B] sm:text-3xl">
             You&apos;re All Set!
           </h2>
 
           <p className="mt-2 text-sm text-gray-500">
-            Your appointment has been booked. Present your reference code and <strong>physical KNUST Student ID Card</strong> at the clinic reception. Reception verifies your student card before admitting you to the live queue.
+            Your appointment has been booked. Present your reference code and <strong>physical USTED Student ID Card</strong> at the clinic reception. Reception verifies your student card before admitting you to the live queue.
           </p>
 
           <ReferenceBlock code={bookingRef} />
 
-          <div className="mx-auto mt-6 max-w-md divide-y divide-gray-100 rounded-2xl border border-[#dce8df] bg-white text-left text-sm">
+          <div className="mx-auto mt-6 max-w-md divide-y divide-gray-100 rounded-2xl border border-[#EED5DF] bg-white text-left text-sm">
             <div className="flex justify-between p-3.5">
               <span className="text-xs font-medium text-gray-500">Patient</span>
-              <span className="font-semibold text-[#173b3a]">{formData.fullName}</span>
+              <span className="font-semibold text-[#8C003B]">{formData.fullName}</span>
             </div>
             <div className="flex justify-between p-3.5">
               <span className="text-xs font-medium text-gray-500">Clinic</span>
-              <span className="font-semibold text-[#173b3a]">{clinicLabel}</span>
+              <span className="font-semibold text-[#8C003B]">{clinicLabel}</span>
             </div>
             <div className="flex justify-between p-3.5">
               <span className="text-xs font-medium text-gray-500">Service</span>
-              <span className="font-semibold text-[#173b3a]">{serviceLabel}</span>
+              <span className="font-semibold text-[#8C003B]">{serviceLabel}</span>
             </div>
             <div className="flex justify-between p-3.5">
               <span className="text-xs font-medium text-gray-500">Clinician</span>
-              <span className="font-semibold text-[#173b3a]">
+              <span className="font-semibold text-[#8C003B]">
                 {formData.clinician || "—"}
               </span>
             </div>
             <div className="flex justify-between p-3.5">
               <span className="text-xs font-medium text-gray-500">Scheduled Time</span>
-              <span className="font-bold text-[#176b5f]">
+              <span className="font-bold text-[#8C003B]">
                 {dateLabel} · {timeLabel}
               </span>
             </div>
@@ -178,7 +178,7 @@ const ReviewBooking = ({ formData, onBack, onReset, onSlotTaken, onViewAppointme
                   ? onViewAppointment(bookingRef)
                   : onReset?.()
               }
-              className="flex flex-1 items-center justify-center rounded-xl bg-[#176b5f] px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-[#14594f]"
+              className="flex flex-1 items-center justify-center rounded-xl bg-[#8C003B] px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-[#AB0048]"
             >
               View appointment
             </button>
@@ -186,7 +186,7 @@ const ReviewBooking = ({ formData, onBack, onReset, onSlotTaken, onViewAppointme
               <button
                 type="button"
                 onClick={onReset}
-                className="flex flex-1 items-center justify-center rounded-xl border border-[#dce8df] px-6 py-3.5 text-sm font-semibold text-[#173b3a] transition hover:bg-[#f5faf7]"
+                className="flex flex-1 items-center justify-center rounded-xl border border-[#EED5DF] px-6 py-3.5 text-sm font-semibold text-[#8C003B] transition hover:bg-[#FDF2F6]"
               >
                 Book Another
               </button>
@@ -198,26 +198,26 @@ const ReviewBooking = ({ formData, onBack, onReset, onSlotTaken, onViewAppointme
   }
 
   return (
-    <section className="w-full rounded-3xl border border-[#dce8df] bg-white p-6 shadow-[0_20px_50px_rgba(23,59,58,0.09)] sm:p-8">
+    <section className="w-full rounded-3xl border border-[#EED5DF] bg-white p-6 shadow-[0_20px_50px_rgba(140,0,59,0.09)] sm:p-8">
       <button
         type="button"
         onClick={onBack}
-        className="flex cursor-pointer items-center gap-2 rounded-xl border border-[#dce8df] px-5 py-3 text-sm font-semibold text-[#173b3a] transition hover:bg-[#f5faf7]"
+        className="flex cursor-pointer items-center gap-2 rounded-xl border border-[#EED5DF] px-5 py-3 text-sm font-semibold text-[#8C003B] transition hover:bg-[#FDF2F6]"
       >
         <FaArrowLeft size={11} />
         Back
       </button>
 
       <div className="mt-6 text-center">
-        <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#c37d32]">
+        <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#B7791F]">
           Confirmation
         </p>
 
-        <h2 className="mt-2 text-2xl font-bold leading-tight text-[#173b3a] sm:text-3xl">
+        <h2 className="mt-2 text-2xl font-bold leading-tight text-[#8C003B] sm:text-3xl">
           Review Your Booking
         </h2>
 
-        <span className="mt-2 inline-block rounded-full bg-[#dce8df] px-3 py-1 text-xs font-semibold text-[#173b3a]">
+        <span className="mt-2 inline-block rounded-full bg-[#FCEBF2] px-3 py-1 text-xs font-semibold text-[#8C003B]">
           Step 6 of 6
         </span>
 
@@ -227,70 +227,70 @@ const ReviewBooking = ({ formData, onBack, onReset, onSlotTaken, onViewAppointme
       </div>
 
       <div className="mt-8 space-y-4">
-        <div className="rounded-2xl border border-[#dce8df] bg-[#fbfdfc] p-5">
-          <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#176b5f]">
+        <div className="rounded-2xl border border-[#EED5DF] bg-[#FFF9FB] p-5">
+          <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#8C003B]">
             <FaUser />
             Patient Information
           </p>
           <div className="mt-3 grid gap-3 sm:grid-cols-2 text-sm">
             <div>
               <span className="text-xs text-gray-500">Full Name</span>
-              <p className="font-semibold text-[#173b3a]">{formData.fullName || "—"}</p>
+              <p className="font-semibold text-[#66012B]">{formData.fullName || "—"}</p>
             </div>
             <div>
               <span className="text-xs text-gray-500">Student Index</span>
-              <p className="font-mono font-semibold text-[#173b3a]">
+              <p className="font-mono font-semibold text-[#66012B]">
                 {formData.studentIndex || "—"}
               </p>
             </div>
             <div>
               <span className="text-xs text-gray-500">Phone Number</span>
-              <p className="font-mono font-semibold text-[#173b3a] flex items-center gap-1.5">
-                <FaPhone size={11} className="text-[#176b5f]" />
+              <p className="font-mono font-semibold text-[#66012B] flex items-center gap-1.5">
+                <FaPhone size={11} className="text-[#8C003B]" />
                 {formData.phoneNumber || "—"}
               </p>
             </div>
             <div>
               <span className="text-xs text-gray-500">NHIS Number</span>
-              <p className="font-mono font-semibold text-[#173b3a] flex items-center gap-1.5">
-                <FaIdCard size={11} className="text-[#176b5f]" />
+              <p className="font-mono font-semibold text-[#66012B] flex items-center gap-1.5">
+                <FaIdCard size={11} className="text-[#8C003B]" />
                 {formData.nhisNumber || "Not provided"}
               </p>
             </div>
           </div>
         </div>
 
-        <div className="rounded-2xl border border-[#dce8df] bg-[#fbfdfc] p-5">
-          <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#176b5f]">
+        <div className="rounded-2xl border border-[#EED5DF] bg-[#FFF9FB] p-5">
+          <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#8C003B]">
             <FaHospital />
             Clinic & Consultation
           </p>
           <div className="mt-3 grid gap-3 sm:grid-cols-2 text-sm">
             <div>
               <span className="text-xs text-gray-500">Selected Clinic</span>
-              <p className="font-semibold text-[#173b3a]">{clinicLabel}</p>
+              <p className="font-semibold text-[#66012B]">{clinicLabel}</p>
             </div>
             <div>
               <span className="text-xs text-gray-500">Service</span>
-              <p className="font-semibold text-[#173b3a] flex items-center gap-1.5">
-                <FaStethoscope size={11} className="text-[#176b5f]" />
+              <p className="font-semibold text-[#66012B] flex items-center gap-1.5">
+                <FaStethoscope size={11} className="text-[#8C003B]" />
                 {serviceLabel}
               </p>
             </div>
             <div>
               <span className="text-xs text-gray-500">Attending Clinician</span>
-              <p className="font-semibold text-[#173b3a]">
+              <p className="font-semibold text-[#66012B]">
                 {formData.clinician || "—"}
               </p>
               <p className="text-xs text-gray-500">{formData.clinicianRoom}</p>
             </div>
             <div>
               <span className="text-xs text-gray-500">Consultation Schedule</span>
-              <p className="font-semibold text-[#176b5f] flex items-center gap-1.5">
+              <p className="font-semibold text-[#8C003B] flex items-center gap-1.5">
                 <FaCalendarAlt size={11} />
                 {dateLabel}
               </p>
-              <p className="font-semibold text-[#176b5f] flex items-center gap-1.5 mt-0.5">
+              <p className="font-semibold text-[#8C003B] flex items-center gap-1.5 mt-0.5">
                 <FaClock size={11} />
                 {timeLabel}
               </p>
@@ -299,7 +299,7 @@ const ReviewBooking = ({ formData, onBack, onReset, onSlotTaken, onViewAppointme
         </div>
       </div>
 
-      <div className="mt-6 rounded-xl border border-[#dce8df] bg-[#f5faf7] p-4 text-xs leading-relaxed text-[#173b3a] sm:text-sm">
+      <div className="mt-6 rounded-xl border border-[#EED5DF] bg-[#FDF2F6] p-4 text-xs leading-relaxed text-[#66012B] sm:text-sm">
         A confirmation SMS with your reference code will be sent to{" "}
         <strong>{formData.phoneNumber || "the number on this booking"}</strong>.
         Booking success does not depend on SMS delivery.
@@ -312,7 +312,7 @@ const ReviewBooking = ({ formData, onBack, onReset, onSlotTaken, onViewAppointme
           {clinicLabel || "the clinic"}. If you cannot make it, please cancel or reschedule via the portal so your slot can be released.
         </div>
         <div>
-          <strong>Student ID Required:</strong> Please bring your <strong>physical KNUST Student ID Card</strong>. Clinic reception will inspect your card and verify your student index before admitting you to the consultation queue.
+          <strong>Student ID Required:</strong> Please bring your <strong>physical USTED Student ID Card</strong>. Clinic reception will inspect your card and verify your student index before admitting you to the consultation queue.
         </div>
       </div>
 
@@ -324,7 +324,7 @@ const ReviewBooking = ({ formData, onBack, onReset, onSlotTaken, onViewAppointme
         type="button"
         disabled={isSubmitting}
         onClick={handleConfirm}
-        className="relative mt-7 flex w-full cursor-pointer items-center justify-center rounded-xl bg-[#176b5f] px-6 py-4 text-sm font-semibold text-white transition hover:bg-[#14594f] disabled:cursor-not-allowed disabled:opacity-60"
+        className="relative mt-7 flex w-full cursor-pointer items-center justify-center rounded-xl bg-[#8C003B] px-6 py-4 text-sm font-semibold text-white transition hover:bg-[#AB0048] disabled:cursor-not-allowed disabled:opacity-60"
       >
         <span>{isSubmitting ? "Confirming booking…" : "Confirm booking"}</span>
       </button>

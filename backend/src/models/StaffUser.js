@@ -1,74 +1,63 @@
-import mongoose from 'mongoose';
 import { CLINIC_SITES, STAFF_ROLES } from '../db/constants.js';
+import { createSqliteModel } from '../db/sqliteModel.js';
+import { TABLE_SPECS } from '../db/tables.js';
 
-const staffUserSchema = new mongoose.Schema(
-  {
+const staffTable = TABLE_SPECS.find((t) => t.name === 'staff_users');
+
+export const StaffUser = createSqliteModel({
+  name: 'StaffUser',
+  tableName: 'staff_users',
+  fields: {
     staffId: {
-      type: String,
+      type: 'string',
       required: [true, 'staffId is required'],
       trim: true,
-      uppercase: false,
     },
     email: {
-      type: String,
+      type: 'string',
       required: [true, 'email is required'],
       trim: true,
       lowercase: true,
     },
     passwordHash: {
-      type: String,
+      type: 'string',
       required: [true, 'passwordHash is required'],
     },
     name: {
-      type: String,
+      type: 'string',
       required: [true, 'name is required'],
       trim: true,
     },
     role: {
-      type: String,
+      type: 'string',
       required: [true, 'role is required'],
       enum: STAFF_ROLES,
     },
     assignedRoom: {
-      type: String,
+      type: 'string',
       trim: true,
       default: null,
     },
     clinicSite: {
-      type: String,
+      type: 'string',
       required: [true, 'clinicSite is required'],
       enum: CLINIC_SITES,
       default: 'students-clinic',
     },
     clinicianId: {
-      type: mongoose.Schema.Types.ObjectId,
+      type: 'id',
       ref: 'Clinician',
       default: null,
     },
     active: {
-      type: Boolean,
+      type: 'boolean',
       default: true,
     },
   },
-  {
-    timestamps: true,
-    collection: 'staff_users',
-  },
-);
-
-staffUserSchema.index({ email: 1 }, { unique: true, name: 'staff_users_email_unique' });
-staffUserSchema.index({ staffId: 1 }, { unique: true, name: 'staff_users_staffId_unique' });
-staffUserSchema.index({ role: 1, clinicSite: 1 }, { name: 'staff_users_role_site' });
-
-staffUserSchema.set('toJSON', {
-  virtuals: true,
-  versionKey: false,
-  transform(_doc, ret) {
+  indexes: staffTable.indexes.map((idx) => [idx.keys, idx.options]),
+  toJSONTransform(_doc, ret) {
     ret.id = String(ret._id);
     delete ret.passwordHash;
     return ret;
   },
 });
-
-export const StaffUser =
-  mongoose.models.StaffUser || mongoose.model('StaffUser', staffUserSchema);

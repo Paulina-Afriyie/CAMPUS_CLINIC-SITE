@@ -29,7 +29,7 @@ export const S05LiveQueue: React.FC = () => {
       <div className="border-b border-[#D8DCD9] pb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <span className="text-[10px] font-semibold uppercase tracking-wider text-[#66706B] block mb-1">
-            Clinical Workstation · KNUST Students' Clinic
+            Clinical Workstation · USTED Kumasi Campus Clinic
           </span>
           <h1 className="text-2xl md:text-3xl font-bold tracking-tight text-[#111111]">
             Live Virtual Queue Board
@@ -52,7 +52,7 @@ export const S05LiveQueue: React.FC = () => {
             {waitingPatients.length} Waiting
           </span>
           {arrivedPatients.length > 0 && (
-            <span className="px-3 py-1.5 bg-[#E7F5F1] border border-[#99D5C8] text-[#087F6C] text-xs font-semibold">
+            <span className="px-3 py-1.5 bg-[#FCEBF2] border border-[#E9B8CC] text-[#8C003B] text-xs font-semibold">
               {arrivedPatients.length} At desk
             </span>
           )}
@@ -76,8 +76,8 @@ export const S05LiveQueue: React.FC = () => {
           <div className="bg-white border border-[#D8DCD9] p-4 shadow-xs">
             <div className="text-[11px] font-semibold uppercase tracking-wider text-[#66706B] border-b border-[#E5E7E6] pb-2 mb-3 flex items-center justify-between">
               <span>Active Consultations</span>
-              <span className="flex items-center gap-1.5 text-[#087F6C] text-[10px] font-bold">
-                <span className="w-2 h-2 rounded-full bg-[#087F6C] animate-pulse"></span>
+              <span className="flex items-center gap-1.5 text-[#8C003B] text-[10px] font-bold">
+                <span className="w-2 h-2 rounded-full bg-[#8C003B] animate-pulse"></span>
                 LIVE
               </span>
             </div>
@@ -85,9 +85,9 @@ export const S05LiveQueue: React.FC = () => {
             {currentlyCalledList.length > 0 ? (
               <div className="space-y-3">
                 {currentlyCalledList.map((called) => (
-                  <div key={called.id} className="bg-[#E7F5F1]/40 border-2 border-[#087F6C] p-4">
+                  <div key={called.id} className="bg-[#FCEBF2]/40 border-2 border-[#8C003B] p-4">
                     <div className="flex items-center justify-between mb-2">
-                      <span className="px-2 py-0.5 bg-[#087F6C] text-white text-[10px] font-bold uppercase tracking-wider">
+                      <span className="px-2 py-0.5 bg-[#8C003B] text-white text-[10px] font-bold uppercase tracking-wider">
                         {called.assignedRoom || 'Room 1'}
                       </span>
                       {called.bookingType === 'WALK_IN' ? (
@@ -111,7 +111,7 @@ export const S05LiveQueue: React.FC = () => {
                       Ref: {called.id} {called.studentIndex ? `· Idx: ${called.studentIndex}` : ''}
                     </div>
 
-                    <div className="mt-3 pt-3 border-t border-[#99D5C8]/60">
+                    <div className="mt-3 pt-3 border-t border-[#E9B8CC]/60">
                       <Button
                         variant="accent"
                         size="sm"
@@ -168,12 +168,12 @@ export const S05LiveQueue: React.FC = () => {
           )}
 
           {arrivedPatients.length > 0 && (
-            <div className="bg-[#E7F5F1] border border-[#99D5C8] p-4 shadow-xs space-y-2.5">
-              <div className="text-[11px] font-bold uppercase tracking-wider text-[#087F6C]">
+            <div className="bg-[#FCEBF2] border border-[#E9B8CC] p-4 shadow-xs space-y-2.5">
+              <div className="text-[11px] font-bold uppercase tracking-wider text-[#8C003B]">
                 Arrived — not yet queued
               </div>
               {arrivedPatients.map((app) => (
-                <div key={app.id} className="bg-white border border-[#99D5C8] p-3 space-y-2">
+                <div key={app.id} className="bg-white border border-[#E9B8CC] p-3 space-y-2">
                   <button
                     type="button"
                     onClick={() => {
@@ -250,7 +250,7 @@ export const S05LiveQueue: React.FC = () => {
                               setSelectedStaffAppointmentId(app.id);
                               setStaffScreen('S04_APPOINTMENT_DETAIL');
                             }}
-                            className="font-semibold text-[#111111] hover:text-[#087F6C] hover:underline text-left cursor-pointer"
+                            className="font-semibold text-[#111111] hover:text-[#8C003B] hover:underline text-left cursor-pointer"
                           >
                             {app.patientName}
                           </button>
@@ -289,7 +289,7 @@ export const S05LiveQueue: React.FC = () => {
                             </button>
                             <button
                               onClick={() => callPatient(app.id, 'Room 2')}
-                              className="px-2 py-1 bg-[#087F6C] text-white hover:bg-[#066A5A] font-semibold uppercase text-[10px] border border-[#087F6C] transition-colors cursor-pointer"
+                              className="px-2 py-1 bg-[#8C003B] text-white hover:bg-[#AB0048] font-semibold uppercase text-[10px] border border-[#8C003B] transition-colors cursor-pointer"
                               title="Call to Room 2"
                             >
                               Rm 2
@@ -305,10 +305,10 @@ export const S05LiveQueue: React.FC = () => {
 
             {/* Quick footer */}
             <div className="p-3 bg-[#F7F8F7] border-t border-[#E5E7E6] flex justify-between items-center text-xs text-[#66706B]">
-              <span>YɛnCare queue · KNUST Students' Clinic</span>
+              <span>YɛnCare queue · USTED Kumasi Campus Clinic</span>
               <button
                 onClick={() => setStaffScreen('S03_APPOINTMENTS')}
-                className="font-semibold text-[#087F6C] hover:underline cursor-pointer flex items-center gap-1"
+                className="font-semibold text-[#8C003B] hover:underline cursor-pointer flex items-center gap-1"
               >
                 <span>Full Roster</span>
                 <span className="material-symbols-outlined text-[14px]">arrow_forward</span>

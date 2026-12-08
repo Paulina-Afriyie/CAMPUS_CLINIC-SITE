@@ -1,18 +1,24 @@
-import { MongoClient, ObjectId } from 'mongodb';
+import { randomBytes } from 'node:crypto';
+import path from 'node:path';
+import { DatabaseSync } from 'node:sqlite';
 import { accraParts, accraTodayIso } from '../../backend/src/lib/accraTime.js';
 
-const URI = process.env.E2E_MONGODB_URI;
+const DB_PATH = process.env.E2E_SQLITE_DB_PATH;
 
 export const FIXTURE_TAG = 'e2eFixture';
 
-export const dbSkipReason = URI
+export const dbSkipReason = DB_PATH
   ? null
-  : 'set E2E_MONGODB_URI to a seeded e2e database (its name must contain "e2e" or "test")';
+  : 'set E2E_SQLITE_DB_PATH to a seeded e2e SQLite file (its name must contain "e2e" or "test")';
+
+export function newRecordId() {
+  return randomBytes(12).toString('hex');
+}
 
 const CLINIC_SITE = 'students-clinic';
 const CLINICIAN_NAME = 'Dr. Ama Serwaa';
 const ROOM_NAME = 'Room 2';
-const STUDENT_INDEX = '20615500';
+const STUDENT_INDEX = '2061550000';
 
 const CATALOG_TIMES = new Set([
   '08:30', '09:00', '09:30', '10:00', '10:30',
@@ -21,39 +27,192 @@ const CATALOG_TIMES = new Set([
 
 const ACTIVE_SLOT_STATUSES = ['BOOKED', 'CHECKED_IN', 'WAITING', 'CALLED', 'COMPLETED'];
 
-let client = null;
-
+let sqliteDb = null;
 const created = { appointmentIds: [], slotIds: [], counterRestores: [] };
 
-export async function getDb() {
-  if (!client) {
-    client = new MongoClient(URI, { serverSelectionTimeoutMS: 5000 });
-    await client.connect();
-  }
-  const db = client.db();
-  if (!/e2e|test/i.test(db.databaseName)) {
-    throw new Error(
-      `Refusing to seed fixtures into "${db.databaseName}": name must contain "e2e" or "test"`,
-    );
-  }
-  return db;
+function normalizeValue(v) {
+  if (v === undefined) return null;
+  if (v instanceof Date) return v.toISOString();
+  if (typeof v === 'boolean') return v ? 1 : 0;
+  return v;
 }
 
-let transactionSupport = null;
+function tableColumns(db, tableName) {
+  return db.prepare(`PRAGMA table_info(${tableName})`).all().map((c) => c.name);
+}
+
+function buildWhere(filter, params) {
+  if (!filter || Object.keys(filter).length === 0) return '1 = 1';
+  const clauses = [];
+  for (const [k, v] of Object.entries(filter)) {
+    if (k === FIXTURE_TAG) continue;
+    if (k === '$or' && Array.isArray(v)) {
+      const sub = v.map((part) => `(${buildWhere(part, params)})`);
+      clauses.push(`(${sub.join(' OR ')})`);
+      continue;
+    }
+    if (v === null) {
+      clauses.push(`${k} IS NULL`);
+    } else if (typeof v === 'object' && v.$in) {
+      if (v.$in.length === 0) {
+        clauses.push('1 = 0');
+      } else {
+        clauses.push(`${k} IN (${v.$in.map(() => '?').join(', ')})`);
+        for (const item of v.$in) params.push(normalizeValue(item));
+      }
+    } else {
+      clauses.push(`${k} = ?`);
+      params.push(normalizeValue(v));
+    }
+  }
+  return clauses.length > 0 ? clauses.join(' AND ') : '1 = 1';
+}
+
+function hydrate(row, tableName) {
+  if (!row) return null;
+  const out = { ...row };
+  if (tableName === 'time_slots' && out.isBooked !== undefined) out.isBooked = Boolean(out.isBooked);
+  if (tableName === 'clinicians' && out.available !== undefined) out.available = Boolean(out.available);
+  if (tableName === 'staff_users' && out.active !== undefined) out.active = Boolean(out.active);
+  if (tableName === 'appointment_otps' && out.consumed !== undefined) out.consumed = Boolean(out.consumed);
+  return out;
+}
+
+function makeTableHandle(db, tableName) {
+  return {
+    async findOne(filter = {}) {
+      const params = [];
+      const where = buildWhere(filter, params);
+      const row = db.prepare(`SELECT * FROM ${tableName} WHERE ${where} LIMIT 1`).get(...params);
+      return hydrate(row, tableName);
+    },
+    async countDocuments(filter = {}) {
+      const params = [];
+      const where = buildWhere(filter, params);
+      const row = db.prepare(`SELECT COUNT(*) AS cnt FROM ${tableName} WHERE ${where}`).get(...params);
+      return Number(row?.cnt || 0);
+    },
+    async insertOne(doc) {
+      const cols = new Set(tableColumns(db, tableName));
+      const nowIso = new Date().toISOString();
+      const record = {
+        _id: doc._id || newRecordId(),
+        createdAt: doc.createdAt ? normalizeValue(doc.createdAt) : nowIso,
+        updatedAt: doc.updatedAt ? normalizeValue(doc.updatedAt) : nowIso,
+        ...doc,
+      };
+      const entries = Object.entries(record).filter(([k]) => cols.has(k));
+      const names = entries.map(([k]) => k);
+      const vals = entries.map(([, v]) => normalizeValue(v));
+      db.prepare(`INSERT INTO ${tableName} (${names.join(', ')}) VALUES (${names.map(() => '?').join(', ')})`).run(...vals);
+      if (doc[FIXTURE_TAG]) {
+        db.prepare('INSERT OR IGNORE INTO e2e_fixtures (tableName, recordId) VALUES (?, ?)').run(tableName, String(record._id));
+      }
+      return { insertedId: record._id };
+    },
+    async updateOne(filter, update, opts = {}) {
+      const existing = await this.findOne(filter);
+      if (!existing && opts.upsert) {
+        const merged = { ...filter, ...(update.$setOnInsert || {}), ...(update.$set || {}) };
+        await this.insertOne(merged);
+        return { matchedCount: 0, modifiedCount: 1 };
+      }
+      if (!existing) return { matchedCount: 0, modifiedCount: 0 };
+      const cols = new Set(tableColumns(db, tableName));
+      const $set = update.$set || update;
+      const updates = Object.entries($set).filter(([k]) => cols.has(k) && k !== '_id');
+      if (updates.length === 0) return { matchedCount: 1, modifiedCount: 0 };
+      const sql = `UPDATE ${tableName} SET ${updates.map(([k]) => `${k} = ?`).join(', ')} WHERE _id = ?`;
+      const vals = [...updates.map(([, v]) => normalizeValue(v)), existing._id];
+      const info = db.prepare(sql).run(...vals);
+      return { matchedCount: 1, modifiedCount: Number(info.changes || 0) };
+    },
+    async replaceOne(filter, doc) {
+      await this.deleteOne(filter);
+      await this.insertOne(doc);
+      return { matchedCount: 1, modifiedCount: 1 };
+    },
+    async deleteOne(filter = {}) {
+      const existing = await this.findOne(filter);
+      if (!existing) return { deletedCount: 0 };
+      const info = db.prepare(`DELETE FROM ${tableName} WHERE _id = ?`).run(existing._id);
+      db.prepare('DELETE FROM e2e_fixtures WHERE tableName = ? AND recordId = ?').run(tableName, String(existing._id));
+      return { deletedCount: Number(info.changes || 0) };
+    },
+    async deleteMany(filter = {}) {
+      const params = [];
+      let where = buildWhere(filter, params);
+      if (filter[FIXTURE_TAG]) {
+        where = `${where} AND _id IN (SELECT recordId FROM e2e_fixtures WHERE tableName = ?)`;
+        params.push(tableName);
+      }
+      const info = db.prepare(`DELETE FROM ${tableName} WHERE ${where}`).run(...params);
+      if (filter._id?.$in?.length) {
+        const ph = filter._id.$in.map(() => '?').join(', ');
+        db.prepare(`DELETE FROM e2e_fixtures WHERE tableName = ? AND recordId IN (${ph})`).run(tableName, ...filter._id.$in);
+      }
+      return { deletedCount: Number(info.changes || 0) };
+    },
+    find(filter = {}) {
+      let sortCol = null;
+      let sortDir = 'ASC';
+      let lim = null;
+      return {
+        sort(obj) {
+          const [k, dir] = Object.entries(obj)[0] || [];
+          sortCol = k;
+          sortDir = dir < 0 ? 'DESC' : 'ASC';
+          return this;
+        },
+        limit(n) {
+          lim = n;
+          return this;
+        },
+        async toArray() {
+          const params = [];
+          const where = buildWhere(filter, params);
+          const orderSql = sortCol ? ` ORDER BY ${sortCol} ${sortDir}` : '';
+          const limitSql = lim != null ? ` LIMIT ${Number(lim)}` : '';
+          return db
+            .prepare(`SELECT * FROM ${tableName} WHERE ${where}${orderSql}${limitSql}`)
+            .all(...params)
+            .map((r) => hydrate(r, tableName));
+        },
+      };
+    },
+  };
+}
+
+export async function getDb() {
+  if (!DB_PATH) {
+    throw new Error('E2E_SQLITE_DB_PATH is not set');
+  }
+  const resolved = path.resolve(DB_PATH);
+  if (!/e2e|test/i.test(resolved)) {
+    throw new Error(
+      `Refusing to seed fixtures into "${resolved}": filename must contain "e2e" or "test"`,
+    );
+  }
+  if (!sqliteDb) {
+    sqliteDb = new DatabaseSync(resolved);
+    sqliteDb.exec('PRAGMA busy_timeout = 5000;');
+    sqliteDb.exec('CREATE TABLE IF NOT EXISTS e2e_fixtures (tableName TEXT, recordId TEXT, PRIMARY KEY (tableName, recordId));');
+  }
+  return {
+    collection(name) {
+      return makeTableHandle(sqliteDb, name);
+    },
+  };
+}
 
 export async function supportsTransactions() {
-  if (transactionSupport === null) {
-    const db = await getDb();
-    const hello = await db.admin().command({ hello: 1 });
-    transactionSupport = Boolean(hello.setName || hello.msg === 'isdbgrid');
-  }
-  return transactionSupport;
+  return true;
 }
 
 export async function closeDb() {
-  if (client) {
-    await client.close();
-    client = null;
+  if (sqliteDb) {
+    sqliteDb.close();
+    sqliteDb = null;
   }
 }
 
@@ -88,7 +247,7 @@ async function catalogRefs(db) {
     db.collection('patients').findOne({ studentIndex: STUDENT_INDEX }),
   ]);
   if (!clinician || !room || !patient) {
-    throw new Error('Seed data missing — run the migrate + seed scripts against E2E_MONGODB_URI');
+    throw new Error('Seed data missing — run the migrate + seed scripts against E2E_SQLITE_DB_PATH');
   }
   return { clinician, room, patient };
 }
@@ -166,11 +325,11 @@ export async function createAppointmentFixture({
   });
 
   const now = new Date();
-  const _id = new ObjectId();
+  const _id = newRecordId();
   let timeSlotId = null;
 
   if (withSlot) {
-    timeSlotId = new ObjectId();
+    timeSlotId = newRecordId();
     await db.collection('time_slots').insertOne({
       _id: timeSlotId,
       clinicianId: clinician._id,
@@ -265,7 +424,7 @@ export async function createFreeSlotFixture({ date, time: desiredTime }) {
   });
 
   const now = new Date();
-  const _id = new ObjectId();
+  const _id = newRecordId();
 
   await db.collection('time_slots').insertOne({
     _id,
@@ -294,7 +453,7 @@ export async function getAppointment(referenceCode) {
 
 export async function getSlot(slotId) {
   const db = await getDb();
-  return db.collection('time_slots').findOne({ _id: new ObjectId(String(slotId)) });
+  return db.collection('time_slots').findOne({ _id: String(slotId) });
 }
 
 export async function getQueueCounter(roomId, queueDate) {
@@ -303,7 +462,7 @@ export async function getQueueCounter(roomId, queueDate) {
 }
 
 export async function cleanupCreatedFixtures() {
-  if (!URI) return;
+  if (!DB_PATH) return;
   const db = await getDb();
 
   for (const restore of created.counterRestores) {

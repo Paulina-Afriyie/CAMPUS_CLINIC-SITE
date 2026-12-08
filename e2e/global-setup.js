@@ -1,46 +1,56 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import { DatabaseSync } from 'node:sqlite';
+
 /**
- * Clears fixtures left behind by a crashed run, once, before any worker starts.
- *
- * In-run cleanup is per-worker (see db-helper.js) because tests execute in
- * parallel; a tag-wide wipe mid-run would delete another worker's fixtures.
- * This is the only safe moment for a tag-wide sweep.
+ * Clears fixtures left behind by a crashed E2E run once before any worker starts.
  */
 export default async function globalSetup() {
-  const uri = process.env.E2E_MONGODB_URI;
-  if (!uri) return;
+  const dbPath = process.env.E2E_SQLITE_DB_PATH;
+  if (!dbPath || dbPath === ':memory:') return;
 
-  const { MongoClient } = await import('mongodb');
-  const client = new MongoClient(uri, { serverSelectionTimeoutMS: 5000 });
+  const resolved = path.resolve(dbPath);
+  if (!/e2e|test/i.test(resolved)) {
+    throw new Error(
+      `Refusing to sweep fixtures in "${resolved}": filename must contain "e2e" or "test"`,
+    );
+  }
 
+  if (!fs.existsSync(resolved)) return;
+
+  const db = new DatabaseSync(resolved);
   try {
-    await client.connect();
-    const db = client.db();
+    const hasFixtureTable = db
+      .prepare("SELECT name FROM sqlite_master WHERE type = 'table' AND name = 'e2e_fixtures'")
+      .get();
+    if (!hasFixtureTable) return;
 
-    if (!/e2e|test/i.test(db.databaseName)) {
-      throw new Error(
-        `Refusing to sweep fixtures in "${db.databaseName}": name must contain "e2e" or "test"`,
-      );
-    }
-
-    const stale = await db.collection('appointments')
-      .find({ e2eFixture: true })
-      .project({ _id: 1 })
-      .toArray();
-    const ids = stale.map((doc) => doc._id);
+    const apptRows = db
+      .prepare("SELECT recordId FROM e2e_fixtures WHERE tableName = 'appointments'")
+      .all();
+    const ids = apptRows.map((r) => r.recordId);
 
     if (ids.length > 0) {
-      await db.collection('queue_counters').updateMany(
-        { activeAppointmentId: { $in: ids } },
-        { $set: { activeAppointmentId: null } },
-      );
-      await db.collection('appointments').deleteMany({ _id: { $in: ids } });
+      const ph = ids.map(() => '?').join(', ');
+      db.prepare(`UPDATE queue_counters SET activeAppointmentId = NULL WHERE activeAppointmentId IN (${ph})`).run(...ids);
+      db.prepare(`DELETE FROM appointments WHERE _id IN (${ph})`).run(...ids);
     }
-    await db.collection('time_slots').deleteMany({ e2eFixture: true });
+
+    const slotRows = db
+      .prepare("SELECT recordId FROM e2e_fixtures WHERE tableName = 'time_slots'")
+      .all();
+    const slotIds = slotRows.map((r) => r.recordId);
+    if (slotIds.length > 0) {
+      const ph = slotIds.map(() => '?').join(', ');
+      db.prepare(`DELETE FROM time_slots WHERE _id IN (${ph})`).run(...slotIds);
+    }
+
+    db.prepare('DELETE FROM e2e_fixtures').run();
 
     if (ids.length > 0) {
       console.log(`[e2e] swept ${ids.length} stale fixture appointment(s)`);
     }
   } finally {
-    await client.close();
+    db.close();
   }
 }

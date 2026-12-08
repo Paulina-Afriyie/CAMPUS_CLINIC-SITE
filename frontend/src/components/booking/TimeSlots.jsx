@@ -153,31 +153,31 @@ const TimeSlots = ({ formData, updateFormData, onNext, onBack }) => {
   };
 
   return (
-    <section className="w-full rounded-3xl border border-[#dce8df] bg-white p-6 shadow-[0_20px_50px_rgba(23,59,58,0.09)] sm:p-8">
+    <section className="w-full rounded-3xl border border-[#EED5DF] bg-white p-6 shadow-[0_20px_50px_rgba(140, 0, 59,0.09)] sm:p-8">
       <button
         type="button"
         onClick={onBack}
-        className="flex items-center gap-2 rounded-xl border border-[#dce8df] px-5 py-3 text-sm font-semibold text-[#173b3a] transition hover:bg-[#f5faf7]"
+        className="flex items-center gap-2 rounded-xl border border-[#EED5DF] px-5 py-3 text-sm font-semibold text-[#66012B] transition hover:bg-[#FDF2F6]"
       >
         <FaArrowLeft size={11} />
         Back
       </button>
 
-      <div className="mt-7 rounded-2xl bg-[#f5faf7] p-5">
-        <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#c37d32]">
+      <div className="mt-7 rounded-2xl bg-[#FDF2F6] p-5">
+        <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#B7791F]">
           Selected clinician
         </p>
-        <h2 className="mt-2 text-xl font-bold text-[#173b3a] sm:text-2xl">
+        <h2 className="mt-2 text-xl font-bold text-[#66012B] sm:text-2xl">
           {formData.clinician}
         </h2>
         <p className="mt-1 text-sm text-gray-500">{formData.clinicianRoom}</p>
       </div>
 
       <div className="mt-8 text-center">
-        <h2 className="text-2xl font-bold leading-tight text-[#173b3a] sm:text-3xl">
+        <h2 className="text-2xl font-bold leading-tight text-[#66012B] sm:text-3xl">
           Select Date & Time
         </h2>
-        <span className="mt-2 inline-block rounded-full bg-[#dce8df] px-3 py-1 text-xs font-semibold text-[#173b3a]">
+        <span className="mt-2 inline-block rounded-full bg-[#EED5DF] px-3 py-1 text-xs font-semibold text-[#66012B]">
           Step 5 of 6
         </span>
         <p className="mx-auto mt-2 max-w-md text-sm leading-6 text-gray-500">
@@ -186,7 +186,7 @@ const TimeSlots = ({ formData, updateFormData, onNext, onBack }) => {
       </div>
 
       {loading ? (
-        <p className="mt-8 text-center text-sm text-[#607672]">Loading available times…</p>
+        <p className="mt-8 text-center text-sm text-[#5A464E]">Loading available times…</p>
       ) : loadError ? (
         <div className="mt-8 space-y-3 text-center">
           <p className="text-sm text-error" role="alert">{loadError}</p>
@@ -195,14 +195,14 @@ const TimeSlots = ({ formData, updateFormData, onNext, onBack }) => {
           </Button>
         </div>
       ) : dates.length === 0 ? (
-        <p className="mt-8 text-center text-sm text-[#607672]">
+        <p className="mt-8 text-center text-sm text-[#5A464E]">
           No consultation slots are open for this clinician. Try another clinician or ask reception.
         </p>
       ) : (
         <>
           <div className="mt-7">
-            <div className="flex items-center gap-2 text-sm font-bold text-[#173b3a]">
-              <FaCalendarAlt className="text-[#176b5f]" />
+            <div className="flex items-center gap-2 text-sm font-bold text-[#66012B]">
+              <FaCalendarAlt className="text-[#8C003B]" />
               Available dates
             </div>
             <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-4">
@@ -228,8 +228,8 @@ const TimeSlots = ({ formData, updateFormData, onNext, onBack }) => {
                     }}
                     className={`rounded-xl border p-3 text-left transition ${
                       formData.appointmentDate === iso
-                        ? "border-[#176b5f] bg-[#f5faf7] text-[#176b5f]"
-                        : "border-gray-200 hover:border-[#9fc8bb]"
+                        ? "border-[#8C003B] bg-[#FDF2F6] text-[#8C003B]"
+                        : "border-gray-200 hover:border-[#E9B8CC]"
                     }`}
                   >
                     <span className="block text-xs font-semibold text-gray-500">
@@ -238,7 +238,7 @@ const TimeSlots = ({ formData, updateFormData, onNext, onBack }) => {
                     <span className="mt-1 block text-sm font-bold">
                       {label}
                     </span>
-                    <span className="mt-1 block text-[10px] font-medium text-[#607672]">
+                    <span className="mt-1 block text-[10px] font-medium text-[#5A464E]">
                       {openCount} open
                     </span>
                   </button>
@@ -249,12 +249,12 @@ const TimeSlots = ({ formData, updateFormData, onNext, onBack }) => {
 
           {formData.appointmentDate && (
             <div className="mt-7">
-              <div className="flex items-center justify-between gap-2 text-sm font-bold text-[#173b3a]">
+              <div className="flex items-center justify-between gap-2 text-sm font-bold text-[#66012B]">
                 <span className="flex items-center gap-2">
-                  <FaClock className="text-[#176b5f]" />
+                  <FaClock className="text-[#8C003B]" />
                   Available times
                 </span>
-                <span className="text-[11px] font-medium text-[#607672]">30-min window</span>
+                <span className="text-[11px] font-medium text-[#5A464E]">30-min window</span>
               </div>
               <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-4">
                 {times.map((slot) => {
@@ -277,8 +277,8 @@ const TimeSlots = ({ formData, updateFormData, onNext, onBack }) => {
                         taken
                           ? "cursor-not-allowed border-[#e5e7e6] bg-[#f0f2f1] text-[#8a948f] line-through opacity-70"
                           : selected
-                            ? "border-[#176b5f] bg-[#176b5f] text-white shadow-sm"
-                            : "border-gray-200 text-[#173b3a] hover:border-[#9fc8bb]"
+                            ? "border-[#8C003B] bg-[#8C003B] text-white shadow-sm"
+                            : "border-gray-200 text-[#66012B] hover:border-[#E9B8CC]"
                       }`}
                     >
                       <span className="block">{formatTimeLabel(slot.startTime)}</span>
@@ -312,7 +312,7 @@ const TimeSlots = ({ formData, updateFormData, onNext, onBack }) => {
         type="button"
         onClick={handleContinue}
         disabled={loading}
-        className="relative mt-7 flex w-full items-center justify-center rounded-xl bg-[#176b5f] px-6 py-4 text-sm font-semibold text-white transition hover:bg-[#14594f] disabled:opacity-60"
+        className="relative mt-7 flex w-full items-center justify-center rounded-xl bg-[#8C003B] px-6 py-4 text-sm font-semibold text-white transition hover:bg-[#AB0048] disabled:opacity-60"
       >
         <span>Review Booking</span>
         <FaArrowRight size={12} className="absolute right-6" />

@@ -46,7 +46,7 @@ export const TIME_PATTERN = /^([01]\d|2[0-3]):[0-5]\d$/;
 
 export const REFERENCE_CODE_PATTERN = /^YC-\d{4}$/;
 
-export const STUDENT_INDEX_PATTERN = /^\d{8}$/;
+export const STUDENT_INDEX_PATTERN = /^\d{10}$/;
 
 /** Allowed status changes after an appointment already exists. */
 export const STATUS_TRANSITIONS = Object.freeze({

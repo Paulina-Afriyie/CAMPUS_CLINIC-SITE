@@ -229,7 +229,7 @@ For tomorrow's presentation, follow this seamless demonstration flow:
 
 ## 7. Known Risks & Production Notes
 
-- **MongoDB Instance:** Ensure MongoDB replica set / URI is active and seeded with `npm --prefix backend run seed`.
+- **SQLite Database:** Automatically initialized at `backend/data/yencare.sqlite` (or explicitly via `npm run db:migrate && npm run db:seed`).
 - **SMS Gateway:** For local demo, SMS runs in mock mode (`MNOTIFY_API_KEY` optional). OTP codes are logged to backend stdout for effortless demo entry.
 - **System Clocks:** Both frontend and backend standardize on Africa/Accra (UTC+0, no daylight savings). Ensure demo laptop time is accurate.
 

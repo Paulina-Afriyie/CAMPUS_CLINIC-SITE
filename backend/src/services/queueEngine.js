@@ -1,4 +1,4 @@
-import mongoose from 'mongoose';
+import { isValidRecordId } from '../db/connection.js';
 import { CLINIC_SITES, DATE_PATTERN } from '../db/constants.js';
 import {
   Appointment,
@@ -138,7 +138,7 @@ async function findAppointment(idOrReference) {
   const key = String(idOrReference || '').trim();
   if (!key) return null;
 
-  if (mongoose.isValidObjectId(key)) {
+  if (isValidRecordId(key)) {
     const found = await Appointment.findById(key)
       .populate('patientId')
       .populate('clinicianId')

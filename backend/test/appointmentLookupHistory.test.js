@@ -168,7 +168,7 @@ describe('reference lookup flags superseded appointments', () => {
     const { url } = await client({
       findByReference: async () => cancelled,
       findActiveAppointmentForPatient: async () => {
-        throw new Error('mongo unavailable');
+        throw new Error('db unavailable');
       },
     });
 

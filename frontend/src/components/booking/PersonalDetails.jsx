@@ -19,7 +19,7 @@ const PersonalDetails = ({ formData, updateFormData, onNext, onBack }) => {
     let nextValue = value;
 
     if (name === "studentIndex") {
-      nextValue = value.replace(/\D/g, "").slice(0, 8);
+      nextValue = value.replace(/\D/g, "").slice(0, 10);
     }
 
     updateFormData({
@@ -46,7 +46,7 @@ const PersonalDetails = ({ formData, updateFormData, onNext, onBack }) => {
     }
 
     if (!isValidStudentIndex(formData.studentIndex)) {
-      newErrors.studentIndex = "Enter your 8-digit KNUST student index (e.g. 20612345)";
+      newErrors.studentIndex = "Enter your 10-digit USTED student index (e.g. 5201010001)";
     }
 
     if (!isValidGhanaPhone(formData.phoneNumber)) {
@@ -112,15 +112,15 @@ const PersonalDetails = ({ formData, updateFormData, onNext, onBack }) => {
         </div>
 
         <div className="flex flex-col items-center justify-center text-center">
-          <p className="mt-2 text-[11px] font-bold uppercase tracking-[0.18em] text-[#c37d32]">
+          <p className="mt-2 text-[11px] font-bold uppercase tracking-[0.18em] text-[#B7791F]">
             Personal Details
           </p>
 
-          <h2 className="display-font mt-2 text-center text-2xl font-bold leading-tight text-[#173b3a] sm:text-3xl">
+          <h2 className="display-font mt-2 text-center text-2xl font-bold leading-tight text-[#66012B] sm:text-3xl">
             Your Details
           </h2>
 
-          <span className="mt-2 rounded-full bg-[#dce8df] px-3 py-1 text-xs font-semibold text-[#173b3a]">
+          <span className="mt-2 rounded-full bg-[#EED5DF] px-3 py-1 text-xs font-semibold text-[#66012B]">
             Step 1 of 6
           </span>
 
@@ -134,7 +134,7 @@ const PersonalDetails = ({ formData, updateFormData, onNext, onBack }) => {
           <div>
             <label
               htmlFor="fullName"
-              className="mb-1.5 block text-sm font-semibold text-[#173b3a]"
+              className="mb-1.5 block text-sm font-semibold text-[#66012B]"
             >
               Name <span className="text-red-500">*</span>
             </label>
@@ -146,10 +146,10 @@ const PersonalDetails = ({ formData, updateFormData, onNext, onBack }) => {
               value={formData.fullName}
               onChange={handleChange}
               placeholder="e.g. Akosua Boateng"
-              className={`w-full rounded-xl border px-4 py-3 text-sm outline-none transition focus:ring-2 focus:ring-[#176b5f]/20 ${
+              className={`w-full rounded-xl border px-4 py-3 text-sm outline-none transition focus:ring-2 focus:ring-[#8C003B]/20 ${
                 errors.fullName
                   ? "border-red-400"
-                  : "border-gray-200 focus:border-[#176b5f]"
+                  : "border-gray-200 focus:border-[#8C003B]"
               }`}
             />
 
@@ -161,7 +161,7 @@ const PersonalDetails = ({ formData, updateFormData, onNext, onBack }) => {
           <div>
             <label
               htmlFor="studentIndex"
-              className="mb-1.5 block text-sm font-semibold text-[#173b3a]"
+              className="mb-1.5 block text-sm font-semibold text-[#66012B]"
             >
               Student Index Number <span className="text-red-500">*</span>
             </label>
@@ -170,14 +170,15 @@ const PersonalDetails = ({ formData, updateFormData, onNext, onBack }) => {
               id="studentIndex"
               name="studentIndex"
               type="text"
+              inputMode="numeric"
               value={formData.studentIndex}
               onChange={handleChange}
-              placeholder="e.g. 20612345"
-              maxLength={8}
-              className={`w-full rounded-xl border px-4 py-3 text-sm outline-none transition focus:ring-2 focus:ring-[#176b5f]/20 ${
+              placeholder="e.g. 5201010001"
+              maxLength={10}
+              className={`w-full rounded-xl border px-4 py-3 text-sm outline-none transition focus:ring-2 focus:ring-[#8C003B]/20 ${
                 errors.studentIndex
                   ? "border-red-400"
-                  : "border-gray-200 focus:border-[#176b5f]"
+                  : "border-gray-200 focus:border-[#8C003B]"
               }`}
             />
 
@@ -203,7 +204,7 @@ const PersonalDetails = ({ formData, updateFormData, onNext, onBack }) => {
           <div>
             <label
               htmlFor="nhisNumber"
-              className="mb-1.5 block text-sm font-semibold text-[#173b3a]"
+              className="mb-1.5 block text-sm font-semibold text-[#66012B]"
             >
               NHIS Number{" "}
               <span className="font-normal text-gray-400">(optional)</span>
@@ -216,7 +217,7 @@ const PersonalDetails = ({ formData, updateFormData, onNext, onBack }) => {
               value={formData.nhisNumber}
               onChange={handleChange}
               placeholder="e.g. NHIS-000000000"
-              className="w-full rounded-xl border border-gray-200 px-4 py-3 text-sm outline-none transition focus:border-[#176b5f] focus:ring-2 focus:ring-[#176b5f]/20"
+              className="w-full rounded-xl border border-gray-200 px-4 py-3 text-sm outline-none transition focus:border-[#8C003B] focus:ring-2 focus:ring-[#8C003B]/20"
             />
           </div>
 

@@ -32,14 +32,14 @@ export const P02BClinicSite: React.FC = () => {
             <span className="material-symbols-outlined text-[16px]">arrow_back</span>
             <span>Back</span>
           </button>
-          <span className="text-[11px] font-semibold tracking-wider text-[#087F6C] bg-[#E7F5F1] px-2.5 py-0.5 uppercase">
+          <span className="text-[11px] font-semibold tracking-wider text-[#8C003B] bg-[#FCEBF2] px-2.5 py-0.5 uppercase">
             Step 2 of 6
           </span>
         </div>
 
         <div className="mb-6">
           <div className="text-[11px] font-semibold text-[#66706B] uppercase tracking-wider mb-1">
-            KNUST University Health Services
+            USTED Campus Health Services
           </div>
           <h1 className="text-2xl font-bold tracking-tight text-[#111111] mb-1.5">
             Choose Your Clinic
@@ -61,15 +61,15 @@ export const P02BClinicSite: React.FC = () => {
                 onClick={() => handleSelect(site.id)}
                 className={`w-full text-left p-5 border-2 transition-all cursor-pointer ${
                   isSelected
-                    ? 'border-[#087F6C] bg-[#E7F5F1]/30'
-                    : 'border-[#D8DCD9] bg-white hover:border-[#087F6C]/40 hover:bg-[#F7F8F7]'
+                    ? 'border-[#8C003B] bg-[#FCEBF2]/30'
+                    : 'border-[#D8DCD9] bg-white hover:border-[#8C003B]/40 hover:bg-[#F7F8F7]'
                 }`}
               >
                 <div className="flex items-start justify-between gap-4">
                   <div className="flex items-start gap-3.5">
                     <div className={`w-11 h-11 flex items-center justify-center shrink-0 ${
                       isSelected
-                        ? 'bg-[#087F6C] text-white'
+                        ? 'bg-[#8C003B] text-white'
                         : 'bg-[#F0F2F1] text-[#66706B]'
                     }`}>
                       <span className="material-symbols-outlined text-xl">{site.icon}</span>
@@ -88,7 +88,7 @@ export const P02BClinicSite: React.FC = () => {
                   </div>
                   <div className={`w-6 h-6 flex items-center justify-center shrink-0 ${
                     isSelected
-                      ? 'bg-[#087F6C] text-white'
+                      ? 'bg-[#8C003B] text-white'
                       : 'bg-[#F0F2F1] text-[#8A948F]'
                   }`}>
                     <span className="material-symbols-outlined text-[16px]">
@@ -98,7 +98,7 @@ export const P02BClinicSite: React.FC = () => {
                 </div>
 
                 <div className="mt-3 pt-2.5 border-t border-[#E5E7E6]/60 flex items-center gap-2 text-[11px]">
-                  <span className="material-symbols-outlined text-[14px] text-[#087F6C]">schedule</span>
+                  <span className="material-symbols-outlined text-[14px] text-[#8C003B]">schedule</span>
                   <span className="text-[#66706B]">{site.hours}</span>
                 </div>
               </button>

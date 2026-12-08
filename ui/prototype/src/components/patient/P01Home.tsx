@@ -34,7 +34,7 @@ export const P01Home: React.FC = () => {
           Akwaaba
         </h1>
         <p className="text-sm sm:text-base text-[#66706B] font-normal mb-8 max-w-md mx-auto leading-relaxed">
-          Book a visit at KNUST Students' Clinic, find an existing appointment, or check your queue.
+          Book a visit at USTED Kumasi Campus Clinic, find an existing appointment, or check your queue.
         </p>
         <div className="grid grid-cols-3 gap-2 mb-8 text-left">
           <div className="border border-[#D8DCD9] p-3 bg-[#F7F8F7]">
@@ -136,11 +136,11 @@ export const P01Home: React.FC = () => {
           </Button>
         </div>
 
-        <div className="bg-[#E7F5F1]/50 border border-[#99D5C8] p-4 sm:p-5 text-left mb-3">
+        <div className="bg-[#FCEBF2]/50 border border-[#E9B8CC] p-4 sm:p-5 text-left mb-3">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
-              <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#087F6C]">
-                <span className="material-symbols-outlined text-[16px] text-[#087F6C]">
+              <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#8C003B]">
+                <span className="material-symbols-outlined text-[16px] text-[#8C003B]">
                   pulse_alert
                 </span>
                 <span>Live Clinic Queue Activity</span>
@@ -151,7 +151,7 @@ export const P01Home: React.FC = () => {
             </div>
             <button
               onClick={() => setPatientScreen('P10_CLINIC_ACTIVITY')}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-[#087F6C] hover:bg-[#066354] text-white text-xs font-semibold tracking-wide transition-colors shrink-0 cursor-pointer shadow-2xs"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-[#8C003B] hover:bg-[#066354] text-white text-xs font-semibold tracking-wide transition-colors shrink-0 cursor-pointer shadow-2xs"
             >
               <span>View activity</span>
               <span className="material-symbols-outlined text-[16px]">analytics</span>
@@ -163,7 +163,7 @@ export const P01Home: React.FC = () => {
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
               <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#111111]">
-                <span className="material-symbols-outlined text-[16px] text-[#087F6C]">
+                <span className="material-symbols-outlined text-[16px] text-[#8C003B]">
                   schedule
                 </span>
                 <span>Already in the live queue?</span>
@@ -174,7 +174,7 @@ export const P01Home: React.FC = () => {
             </div>
             <button
               onClick={() => setPatientScreen(app ? 'P18_QUEUE' : 'P09_FIND')}
-              className="inline-flex items-center gap-1.5 px-3 py-2 bg-white hover:bg-[#E7F5F1] text-[#087F6C] border border-[#D8DCD9] hover:border-[#087F6C] text-xs font-semibold tracking-wide transition-colors shrink-0 cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3 py-2 bg-white hover:bg-[#FCEBF2] text-[#8C003B] border border-[#D8DCD9] hover:border-[#8C003B] text-xs font-semibold tracking-wide transition-colors shrink-0 cursor-pointer"
             >
               <span>Check queue</span>
               <span className="material-symbols-outlined text-[16px]">arrow_forward</span>

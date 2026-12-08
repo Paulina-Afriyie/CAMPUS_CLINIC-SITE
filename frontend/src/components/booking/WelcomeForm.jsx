@@ -103,11 +103,11 @@ const WelcomeForm = ({ onStartBooking, initialReference = "", initialPhone = "",
           </span>
         </div>
 
-        <p className="mt-4 text-[11px] font-bold uppercase tracking-[0.18em] text-[#c37d32]">
+        <p className="mt-4 text-[11px] font-bold uppercase tracking-[0.18em] text-[#B7791F]">
           Start your booking
         </p>
 
-        <h2 className="display-font mt-2 text-center text-2xl font-bold leading-tight text-[#173b3a] sm:text-3xl">
+        <h2 className="display-font mt-2 text-center text-2xl font-bold leading-tight text-[#66012B] sm:text-3xl">
           Akwaaba!
         </h2>
 
@@ -122,7 +122,7 @@ const WelcomeForm = ({ onStartBooking, initialReference = "", initialPhone = "",
             <p className="text-center text-[10px] font-medium uppercase tracking-wider text-gray-400 sm:text-xs">
               Now serving
             </p>
-            <p className="mt-1 text-xl font-bold text-[#173b3a] sm:text-2xl">
+            <p className="mt-1 text-xl font-bold text-[#66012B] sm:text-2xl">
               {activity.nowServingToken}
             </p>
           </div>
@@ -131,7 +131,7 @@ const WelcomeForm = ({ onStartBooking, initialReference = "", initialPhone = "",
             <p className="text-center text-[10px] font-medium uppercase tracking-wider text-gray-400 sm:text-xs">
               Waiting
             </p>
-            <p className="mt-1 text-xl font-bold text-[#173b3a] sm:text-2xl">
+            <p className="mt-1 text-xl font-bold text-[#66012B] sm:text-2xl">
               {activity.waitingCount}
             </p>
           </div>
@@ -184,17 +184,17 @@ const WelcomeForm = ({ onStartBooking, initialReference = "", initialPhone = "",
           <div className="h-px flex-1 bg-[#e6eee9]" />
         </div>
 
-        <div className="rounded-2xl border border-[#dce8df] bg-[#f5faf7] p-5">
+        <div className="rounded-2xl border border-[#EED5DF] bg-[#FDF2F6] p-5">
           <div className="flex items-center gap-4">
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white text-[#176b5f] shadow-sm">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white text-[#8C003B] shadow-sm">
               <FaClock size={16} />
             </div>
 
             <div className="min-w-0 flex-1">
-              <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#176b5f]">
+              <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#8C003B]">
                 Live updates
               </p>
-              <h3 className="mt-0.5 text-sm font-bold text-[#173b3a]">Live clinic queue</h3>
+              <h3 className="mt-0.5 text-sm font-bold text-[#66012B]">Live clinic queue</h3>
               <p className="mt-1 text-xs leading-5 text-gray-500">
                 See queue activity and know when your turn is next.
               </p>
@@ -212,15 +212,15 @@ const WelcomeForm = ({ onStartBooking, initialReference = "", initialPhone = "",
 
         <div className="rounded-2xl border border-[#eadfcf] bg-[#fffaf2] p-5">
           <div className="flex items-center gap-4">
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white text-[#c37d32] shadow-sm">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white text-[#B7791F] shadow-sm">
               <FaClock size={16} />
             </div>
 
             <div className="min-w-0 flex-1">
-              <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#c37d32]">
+              <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#B7791F]">
                 Already checked in?
               </p>
-              <h3 className="mt-0.5 text-sm font-bold text-[#173b3a]">
+              <h3 className="mt-0.5 text-sm font-bold text-[#66012B]">
                 Check your queue position
               </h3>
               <p className="mt-1 text-xs leading-5 text-gray-500">
@@ -239,7 +239,7 @@ const WelcomeForm = ({ onStartBooking, initialReference = "", initialPhone = "",
         </div>
 
         <div className="flex items-start gap-2.5 border-t border-[#edf1ee] pt-4 text-[11px] leading-5 text-gray-400">
-          <FaFacebookMessenger size={13} className="mt-0.5 shrink-0 text-[#176b5f]" />
+          <FaFacebookMessenger size={13} className="mt-0.5 shrink-0 text-[#8C003B]" />
           <p>
             We&apos;ll send a confirmation message after you book. Standard messaging rates may apply depending on your carrier in Ghana.
           </p>

@@ -15,15 +15,15 @@
   --color-border-input: #C8CDCA;
   --color-border-divider: #E5E7E6;
   --color-text-muted: #66706B;
-  --color-accent: #087F6C;
-  --color-accent-soft: #E7F5F1;
-  --color-accent-hover: #066A5A;
+  --color-accent: #8C003B;
+  --color-accent-soft: #FCEBF2;
+  --color-accent-hover: #AB0048;
   --color-warning: #B7791F;
   --color-warning-soft: #FEF7ED;
   --color-error: #C53030;
   --color-error-soft: #FDF2F2;
-  --color-success: #087F6C;
-  --color-success-soft: #E7F5F1;
+  --color-success: #0F7B4D;
+  --color-success-soft: #E8F5EE;
   --color-noshow: #8B5A2B;
   --color-noshow-soft: #FFF5EB;
   --color-walkin: #5B21B6;
@@ -42,8 +42,8 @@
   --color-text-subtle: #8A948F;
   --color-border-strong: #B5BBB7;
   --color-surface-active: #E5E8E6;
-  --color-accent-border: #99D5C8;
-  --color-accent-active: #05584A;
+  --color-accent-border: #E9B8CC;
+  --color-accent-active: #66012B;
   --color-warning-border: #FCD34D;
   --color-error-border: #F8B4B4;
   --color-error-border-soft: #E5C4C4;
@@ -83,12 +83,12 @@
 
   /* Default accessible focus visible state */
   :focus-visible {
-    outline: 2px solid #087F6C;
+    outline: 2px solid #8C003B;
     outline-offset: 2px;
   }
 
   ::selection {
-    background-color: #087F6C;
+    background-color: #8C003B;
     color: #FFFFFF;
   }
 }
@@ -118,8 +118,8 @@ html {
 }
 
 .card-clinical-accent {
-  background-color: #E7F5F1;
-  border: 1px solid #99D5C8;
+  background-color: #FCEBF2;
+  border: 1px solid #E9B8CC;
 }
 
 .card-featured {
@@ -286,9 +286,9 @@ html {
 }
 
 .connectivity-restored {
-  background-color: #E7F5F1;
-  border-bottom: 1px solid #99D5C8;
-  color: #087F6C;
+  background-color: #FCEBF2;
+  border-bottom: 1px solid #E9B8CC;
+  color: #8C003B;
   animation: fadeOut 3s ease 2s forwards;
 }
 
@@ -341,10 +341,10 @@ html {
 @keyframes callFlash {
   0%,
   100% {
-    box-shadow: inset 0 0 0 0 rgba(8, 127, 108, 0);
+    box-shadow: inset 0 0 0 0 rgba(140, 0, 59, 0);
   }
   50% {
-    box-shadow: inset 0 0 0 3px rgba(8, 127, 108, 0.85);
+    box-shadow: inset 0 0 0 3px rgba(140, 0, 59, 0.85);
   }
 }
 

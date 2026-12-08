@@ -19,14 +19,14 @@ describe('patientService.registerOrLookup', () => {
     const patients = service();
     const { patient, created } = await patients.registerOrLookup({
       fullName: 'Efua Darko',
-      studentIndex: '20620111',
+      studentIndex: '2062011100',
       phoneNumber: '024 700 1122',
       nhis: '12345678',
     });
 
     assert.equal(created, true);
     assert.equal(patient.fullName, 'Efua Darko');
-    assert.equal(patient.studentIndex, '20620111');
+    assert.equal(patient.studentIndex, '2062011100');
     assert.equal(patient.phoneNumber, '+233247001122');
     assert.equal(patient.nhis, '12345678');
     assert.ok(patient.id);
@@ -36,11 +36,11 @@ describe('patientService.registerOrLookup', () => {
     const patients = service();
     const first = await patients.registerOrLookup({
       fullName: 'Efua Darko',
-      studentIndex: '20620111',
+      studentIndex: '2062011100',
       phoneNumber: '024 700 1122',
     });
 
-    for (const studentIndex of ['20620111', '20620999']) {
+    for (const studentIndex of ['2062011100', '2062099900']) {
       await assert.rejects(() => patients.registerOrLookup({ studentIndex }), (err) => {
         assert.ok(err instanceof ConflictError);
         assert.equal(err.message, PATIENT_MATCH_FAILED_MESSAGE);
@@ -49,7 +49,7 @@ describe('patientService.registerOrLookup', () => {
     }
 
     const second = await patients.registerOrLookup(
-      { studentIndex: '20620111' },
+      { studentIndex: '2062011100' },
       { staff: RECEPTIONIST },
     );
     assert.equal(second.created, false);
@@ -61,7 +61,7 @@ describe('patientService.registerOrLookup', () => {
     const patients = service();
     await patients.registerOrLookup({
       fullName: 'Efua Darko',
-      studentIndex: '20620111',
+      studentIndex: '2062011100',
       phoneNumber: '024 700 1122',
     });
 
@@ -69,7 +69,7 @@ describe('patientService.registerOrLookup', () => {
       () =>
         patients.registerOrLookup({
           fullName: 'Efua Darko',
-          studentIndex: '20620999',
+          studentIndex: '2062099900',
           phoneNumber: '024 700 1122',
         }),
       (err) => {
@@ -84,13 +84,13 @@ describe('patientService.registerOrLookup', () => {
     const patients = service();
     const first = await patients.registerOrLookup({
       fullName: 'Efua Darko',
-      studentIndex: '20620111',
+      studentIndex: '2062011100',
       phoneNumber: '024 700 1122',
     });
     const second = await patients.registerOrLookup(
       {
         fullName: 'Efua Darko',
-        studentIndex: '20620111',
+        studentIndex: '2062011100',
         phoneNumber: '027 922 5566',
       },
       { staff: RECEPTIONIST },
@@ -105,13 +105,13 @@ describe('patientService.registerOrLookup', () => {
     const patients = service();
     const first = await patients.registerOrLookup({
       fullName: 'Efua Darko',
-      studentIndex: '20620111',
+      studentIndex: '2062011100',
       phoneNumber: '024 700 1122',
     });
     const second = await patients.registerOrLookup(
       {
         fullName: 'Sterling Darko',
-        studentIndex: '20620111',
+        studentIndex: '2062011100',
         phoneNumber: '024 700 1122',
       },
       { staff: RECEPTIONIST },
@@ -126,7 +126,7 @@ describe('patientService.registerOrLookup', () => {
     const patients = service();
     const first = await patients.registerOrLookup({
       fullName: 'Efua Darko',
-      studentIndex: '20620111',
+      studentIndex: '2062011100',
       phoneNumber: '024 700 1122',
     });
 
@@ -134,7 +134,7 @@ describe('patientService.registerOrLookup', () => {
       await assert.rejects(
         () =>
           patients.registerOrLookup(
-            { fullName: 'Someone Else', studentIndex: '20620111', phoneNumber: '027 922 5566' },
+            { fullName: 'Someone Else', studentIndex: '2062011100', phoneNumber: '027 922 5566' },
             { staff },
           ),
         (err) => {
@@ -146,7 +146,7 @@ describe('patientService.registerOrLookup', () => {
       );
     }
 
-    const after = await patients.lookup('20620111');
+    const after = await patients.lookup('2062011100');
     assert.equal(after.id, first.patient.id);
     assert.equal(after.phoneNumber, '+233247001122');
     assert.equal(after.fullName, 'Efua Darko');
@@ -156,14 +156,14 @@ describe('patientService.registerOrLookup', () => {
     const patients = service();
     await patients.registerOrLookup({
       fullName: 'Efua Darko',
-      studentIndex: '20620111',
+      studentIndex: '2062011100',
       phoneNumber: '024 700 1122',
       nhis: '12345678',
     });
 
     const again = await patients.registerOrLookup({
       fullName: 'Sterling Darko',
-      studentIndex: '20620111',
+      studentIndex: '2062011100',
       phoneNumber: '0247001122',
       nhis: '99999999',
     });
@@ -177,7 +177,7 @@ describe('patientService.registerOrLookup', () => {
     const patients = service();
     const first = await patients.registerOrLookup({
       fullName: 'Yaw Sarpong',
-      studentIndex: '20620222',
+      studentIndex: '2062022200',
       phoneNumber: '020 811 3344',
     });
     const second = await patients.registerOrLookup({
@@ -191,14 +191,14 @@ describe('patientService.registerOrLookup', () => {
   it('requires a full name to create a new record', async () => {
     const patients = service();
     await assert.rejects(
-      () => patients.registerOrLookup({ studentIndex: '20620333', phoneNumber: '024 700 1122' }),
+      () => patients.registerOrLookup({ studentIndex: '2062033300', phoneNumber: '024 700 1122' }),
       ValidationError,
     );
   });
 
   it('requires a Ghana phone: the generic message for a public caller, a validation error for reception', async () => {
     const patients = service();
-    const noPhone = { fullName: 'Efua Darko', studentIndex: '20620111' };
+    const noPhone = { fullName: 'Efua Darko', studentIndex: '2062011100' };
 
     await assert.rejects(() => patients.registerOrLookup(noPhone), (err) => {
       assert.ok(err instanceof ConflictError);
@@ -215,15 +215,15 @@ describe('patientService.registerOrLookup', () => {
     const patients = service();
     await patients.registerOrLookup({
       fullName: 'Efua Darko',
-      studentIndex: '20620111',
+      studentIndex: '2062011100',
       phoneNumber: '024 700 1122',
     });
     await patients.registerOrLookup({
       fullName: 'Yaw Sarpong',
-      studentIndex: '20620222',
+      studentIndex: '2062022200',
       phoneNumber: '020 811 3344',
     });
-    const crossed = { fullName: 'Abena Kusi', studentIndex: '20620111', phoneNumber: '020 811 3344' };
+    const crossed = { fullName: 'Abena Kusi', studentIndex: '2062011100', phoneNumber: '020 811 3344' };
 
     for (const staff of [null, { role: 'DOCTOR' }]) {
       await assert.rejects(() => patients.registerOrLookup(crossed, { staff }), (err) => {
@@ -244,7 +244,7 @@ describe('patientService.registerOrLookup', () => {
     const racedIn = {
       id: 'raced-1',
       fullName: 'Efua Darko',
-      studentIndex: '20620111',
+      studentIndex: '2062011100',
       phoneNumber: '+233247001122',
     };
     let inserted = false;
@@ -261,7 +261,7 @@ describe('patientService.registerOrLookup', () => {
       () =>
         patients.registerOrLookup({
           fullName: 'Someone Else',
-          studentIndex: '20620111',
+          studentIndex: '2062011100',
           phoneNumber: '027 922 5566',
         }),
       (err) => {
@@ -278,11 +278,11 @@ describe('patientService.lookup', () => {
     const patients = service();
     const { patient } = await patients.registerOrLookup({
       fullName: 'Abena Kusi',
-      studentIndex: '20620333',
+      studentIndex: '2062033300',
       phoneNumber: '027 922 5566',
     });
 
-    const byIndex = await patients.lookup('20620333');
+    const byIndex = await patients.lookup('2062033300');
     const byPhone = await patients.lookup('0279225566');
 
     assert.equal(byIndex.id, patient.id);
@@ -291,7 +291,7 @@ describe('patientService.lookup', () => {
 
   it('returns not found for an unknown valid index', async () => {
     const patients = service();
-    await assert.rejects(() => patients.lookup('20699999'), NotFoundError);
+    await assert.rejects(() => patients.lookup('2069999900'), NotFoundError);
   });
 
   it('rejects an unusable identifier', async () => {

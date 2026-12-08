@@ -14,7 +14,7 @@ export function isProduction(env = process.env) {
 /** Host secrets that must exist before the API accepts traffic. */
 export const REQUIRED_PRODUCTION_SECRETS = Object.freeze([
   'JWT_SECRET',
-  'MONGODB_URI',
+  'SQLITE_DB_PATH',
   'MNOTIFY_API_KEY',
 ]);
 

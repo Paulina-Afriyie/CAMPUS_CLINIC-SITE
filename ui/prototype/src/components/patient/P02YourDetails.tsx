@@ -4,9 +4,9 @@ import { Button } from '../common/Button';
 import { GhanaPhoneInput } from '../common/GhanaPhoneInput';
 
 const SAMPLE_STUDENTS = [
-  { patientName: 'Efua Darko', studentIndex: '20620111', phone: '024 700 1122' },
-  { patientName: 'Yaw Sarpong', studentIndex: '20620222', phone: '020 811 3344' },
-  { patientName: 'Abena Kusi', studentIndex: '20620333', phone: '027 922 5566' },
+  { patientName: 'Efua Darko', studentIndex: '2062011100', phone: '024 700 1122' },
+  { patientName: 'Yaw Sarpong', studentIndex: '2062022200', phone: '020 811 3344' },
+  { patientName: 'Abena Kusi', studentIndex: '2062033300', phone: '027 922 5566' },
 ];
 
 export const P02YourDetails: React.FC = () => {
@@ -40,8 +40,8 @@ export const P02YourDetails: React.FC = () => {
       newErrors.phone = 'Please enter a valid Ghana phone number (e.g. 024 123 4567)';
     }
 
-    if (!studentIndex.trim() || studentIndex.trim().length < 6) {
-      newErrors.studentIndex = 'Please enter a valid student index number (e.g. 20612345)';
+    if (!/^\d{10}$/.test(studentIndex.trim())) {
+      newErrors.studentIndex = 'Please enter a valid 10-digit student index number (e.g. 5201010001)';
     }
 
     if (Object.keys(newErrors).length > 0) {
@@ -75,11 +75,11 @@ export const P02YourDetails: React.FC = () => {
             <button
               type="button"
               onClick={fillSampleStudent}
-              className="text-[11px] font-semibold text-[#087F6C] hover:underline cursor-pointer"
+              className="text-[11px] font-semibold text-[#8C003B] hover:underline cursor-pointer"
             >
               Use a sample student
             </button>
-            <span className="text-[11px] font-semibold tracking-wider text-[#087F6C] bg-[#E7F5F1] px-2.5 py-0.5 uppercase">
+            <span className="text-[11px] font-semibold tracking-wider text-[#8C003B] bg-[#FCEBF2] px-2.5 py-0.5 uppercase">
               Step 1 of 6
             </span>
           </div>
@@ -111,7 +111,7 @@ export const P02YourDetails: React.FC = () => {
               className={`w-full px-3.5 py-2.5 text-sm font-normal text-[#111111] border transition-all ${
                 errors.name
                   ? 'border-[#C53030] bg-[#FDF2F2]'
-                  : 'border-[#C8CDCA] bg-white focus:border-[#087F6C] focus:ring-1 focus:ring-[#087F6C]'
+                  : 'border-[#C8CDCA] bg-white focus:border-[#8C003B] focus:ring-1 focus:ring-[#8C003B]'
               } focus:outline-none`}
             />
             {errors.name && (
@@ -129,17 +129,18 @@ export const P02YourDetails: React.FC = () => {
             </label>
             <input
               type="text"
+              inputMode="numeric"
               value={studentIndex}
               onChange={(e) => {
-                setStudentIndex(e.target.value);
+                setStudentIndex(e.target.value.replace(/\D/g, '').slice(0, 10));
                 if (errors.studentIndex) setErrors({ ...errors, studentIndex: undefined });
               }}
-              placeholder="e.g. 20612345"
+              placeholder="e.g. 5201010001"
               maxLength={10}
               className={`w-full px-3.5 py-2.5 text-sm font-mono font-medium text-[#111111] border transition-all ${
                 errors.studentIndex
                   ? 'border-[#C53030] bg-[#FDF2F2]'
-                  : 'border-[#C8CDCA] bg-white focus:border-[#087F6C] focus:ring-1 focus:ring-[#087F6C]'
+                  : 'border-[#C8CDCA] bg-white focus:border-[#8C003B] focus:ring-1 focus:ring-[#8C003B]'
               } focus:outline-none tracking-wider`}
             />
             {errors.studentIndex ? (
@@ -149,7 +150,7 @@ export const P02YourDetails: React.FC = () => {
               </p>
             ) : (
               <p className="text-[11px] font-normal text-[#66706B]">
-                Your KNUST student identification number
+                Your USTED student identification number
               </p>
             )}
           </div>
@@ -175,7 +176,7 @@ export const P02YourDetails: React.FC = () => {
               value={nhis}
               onChange={(e) => setNhis(e.target.value)}
               placeholder="e.g. 12345678"
-              className="w-full px-3.5 py-2.5 text-sm font-normal text-[#111111] border border-[#C8CDCA] bg-white focus:border-[#087F6C] focus:ring-1 focus:ring-[#087F6C] focus:outline-none transition-all"
+              className="w-full px-3.5 py-2.5 text-sm font-normal text-[#111111] border border-[#C8CDCA] bg-white focus:border-[#8C003B] focus:ring-1 focus:ring-[#8C003B] focus:outline-none transition-all"
             />
             <p className="text-[11px] font-normal text-[#66706B]">
               National Health Insurance Scheme number, if available

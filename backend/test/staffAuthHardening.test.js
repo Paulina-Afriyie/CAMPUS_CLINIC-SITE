@@ -1,6 +1,5 @@
 import assert from 'node:assert/strict';
 import { after, describe, it } from 'node:test';
-import mongoose from 'mongoose';
 
 import {
   createStaffAuthService,
@@ -8,6 +7,7 @@ import {
   DEMO_STAFF_PASSWORD,
   STAFF_AUTH_UNAVAILABLE_MESSAGE,
 } from '../src/auth/staffAuth.js';
+import { sqliteConnection } from '../src/db/connection.js';
 import { createApp } from '../src/http/app.js';
 import { StaffUser } from '../src/models/StaffUser.js';
 import { createMemoryStore } from '../src/patients/memoryStore.js';
@@ -35,27 +35,21 @@ function startApp() {
 }
 
 /**
- * Pretends Mongo is connected and answers `StaffUser.findOne` with `respond`,
- * so the fail-closed path can be exercised without a database.
+ * Pretends SQLite is connected and answers `StaffUser.findOne` with `respond`,
+ * so the fail-closed path can be exercised without a database file.
  */
-async function withFakeMongo(respond, run) {
+async function withFakeDb(respond, run) {
   const realFindOne = StaffUser.findOne;
-  const descriptor = Object.getOwnPropertyDescriptor(mongoose.connection, 'readyState');
+  const prevReadyState = sqliteConnection.readyState;
 
-  Object.defineProperty(mongoose.connection, 'readyState', {
-    value: 1,
-    configurable: true,
-  });
+  sqliteConnection.readyState = 1;
   StaffUser.findOne = respond;
 
   try {
     return await run();
   } finally {
     StaffUser.findOne = realFindOne;
-    delete mongoose.connection.readyState;
-    if (descriptor) {
-      Object.defineProperty(mongoose.connection, 'readyState', descriptor);
-    }
+    sqliteConnection.readyState = prevReadyState;
   }
 }
 
@@ -104,12 +98,12 @@ describe('staff auth fails closed on database errors', () => {
     });
   }
 
-  it('answers 503 instead of falling back to demo accounts when Mongo errors', async () => {
+  it('answers 503 instead of falling back to demo accounts when SQLite errors', async () => {
     const { url } = await client();
 
-    const res = await withFakeMongo(
+    const res = await withFakeDb(
       () => {
-        throw new Error('connection reset by peer');
+        throw new Error('database is locked');
       },
       () => login(url),
     );
@@ -118,10 +112,10 @@ describe('staff auth fails closed on database errors', () => {
     assert.equal((await res.json()).error, STAFF_AUTH_UNAVAILABLE_MESSAGE);
   });
 
-  it('does not fall back to demo accounts when Mongo answers with no user', async () => {
+  it('does not fall back to demo accounts when SQLite answers with no user', async () => {
     const { url } = await client();
 
-    const res = await withFakeMongo(
+    const res = await withFakeDb(
       async () => null,
       () => login(url),
     );

@@ -1,50 +1,38 @@
-import mongoose from 'mongoose';
 import { CLINIC_SITES, ROOM_STATUSES } from '../db/constants.js';
+import { createSqliteModel } from '../db/sqliteModel.js';
+import { TABLE_SPECS } from '../db/tables.js';
 
-const roomSchema = new mongoose.Schema(
-  {
+const roomTable = TABLE_SPECS.find((t) => t.name === 'rooms');
+
+export const Room = createSqliteModel({
+  name: 'Room',
+  tableName: 'rooms',
+  fields: {
     name: {
-      type: String,
+      type: 'string',
       required: [true, 'name is required'],
       trim: true,
     },
     clinicSite: {
-      type: String,
+      type: 'string',
       required: [true, 'clinicSite is required'],
       enum: CLINIC_SITES,
     },
     floor: {
-      type: String,
+      type: 'string',
       trim: true,
       default: 'Ground Floor',
     },
     status: {
-      type: String,
+      type: 'string',
       enum: ROOM_STATUSES,
       default: 'active',
     },
     tokenPrefix: {
-      type: String,
+      type: 'string',
       trim: true,
       uppercase: true,
-      default: undefined,
     },
   },
-  { timestamps: true, collection: 'rooms' },
-);
-
-roomSchema.index(
-  { clinicSite: 1, name: 1 },
-  { unique: true, name: 'rooms_site_name_unique' },
-);
-
-roomSchema.set('toJSON', {
-  virtuals: true,
-  versionKey: false,
-  transform(_doc, ret) {
-    ret.id = String(ret._id);
-    return ret;
-  },
+  indexes: roomTable.indexes.map((idx) => [idx.keys, idx.options]),
 });
-
-export const Room = mongoose.models.Room || mongoose.model('Room', roomSchema);

@@ -31,7 +31,7 @@ graph TB
     end
 
     subgraph DataTier [Persistence & External Services]
-        Mongo[("MongoDB 7 Database\n• patients\n• rooms\n• clinicians\n• time_slots\n• appointments")]
+        SQLite[("SQLite (node:sqlite)\n• patients\n• rooms\n• clinicians\n• time_slots\n• appointments")]
         Mnotify["mNotify Gateway (Quick SMS)\nReal Ghana Telcos (MTN/Telecel/AT)"]
         AfricaTalking["Africa's Talking Sandbox\n(Developer Simulation)"]
         MockSMS["Local Mock Terminal SMS\n(Zero-cost Offline Development)"]
@@ -42,9 +42,9 @@ graph TB
     Router --> PatientService
     Router --> CatalogService["Clinic Catalog (rooms, clinicians, slots)"]
     Router --> AppointmentService
-    PatientService -->|Mongoose / Native Driver| Mongo
-    CatalogService -->|Mongoose| Mongo
-    AppointmentService -->|Mongoose / Native Driver| Mongo
+    PatientService -->|sqliteModel / node:sqlite| SQLite
+    CatalogService -->|sqliteCatalog| SQLite
+    AppointmentService -->|sqliteModel & Transactions| SQLite
     AppointmentService --> SmsModule
     SmsModule -->|SMS_PROVIDER=mnotify| Mnotify
     SmsModule -->|SMS_PROVIDER=africastalking| AfricaTalking
@@ -75,22 +75,22 @@ graph TB
   - Prototype Toolbar (`ProtoToolbar`) for instant state stepping and edge scenario injection.
 
 ### 3.3 Backend API Server (`backend/`)
-- **Technology**: Node.js 18+, Express 4, Mongoose 8, Native MongoDB Node Driver.
+- **Technology**: Node.js 22.5+, Express 4, Built-in `node:sqlite`.
 - **Role**: Authoritative REST API service handling patient records, appointment scheduling, double-booking prevention, database migrations, and outbound SMS notifications.
 - **Architecture**:
-  - `src/server.js`: Process entry point, connects to MongoDB, starts HTTP listener on `PORT` (default: `4000`).
+  - `src/server.js`: Process entry point, connects to SQLite, runs migrations/seeding if fresh, starts HTTP listener on `PORT` (default: `4000`).
   - `src/http/app.js`: Express app assembly, CORS configuration, body parsing (32kb limit), error handling middleware.
   - `src/http/patientsRoutes.js`: Controller layer for `/api/patients`.
-  - `src/http/catalogRoutes.js`: Read-only `/api/rooms`, `/api/clinicians`, `/api/time-slots` for booking ObjectIds.
+  - `src/http/catalogRoutes.js`: Read-only `/api/rooms`, `/api/clinicians`, `/api/time-slots` using `sqliteCatalog.js`.
   - `src/patients/service.js`: Domain service coordinating validation, normalization, and persistence.
-  - `src/patients/fields.js`: Shared `phone` / `phoneNumber` and NHIS alias resolution so SMS and `Appointment.populate()` never read `undefined`.
-  - `src/models/`: Formal Mongoose models (`Patient`, `Clinician`, `Room`, `TimeSlot`, `Appointment`).
+  - `src/patients/fields.js`: Shared `phone` / `phoneNumber` and NHIS alias resolution so SMS and `populate()` never read `undefined`.
+  - `src/models/`: Formal SQLite-backed models (`Patient`, `Clinician`, `Room`, `TimeSlot`, `Appointment`).
   - `src/sms/`: Unified SMS sending engine (`sendSms.js`) supporting multiple delivery backends.
 
-### 3.4 Persistence Layer (MongoDB 7)
-- **Local Runtime**: Docker Compose configuration (`docker compose up -d`) running official `mongo:7` image with persistent volume `yencare_mongo`.
-- **Cloud Runtime**: MongoDB Atlas compatible via `MONGODB_URI` connection string.
-- **Integrity**: Enforced via Mongoose Schema rules, pre-save reference validation, unique compound indexes, and explicit JSON Schema validators managed by migration scripts (`npm run db:migrate`).
+### 3.4 Persistence Layer (SQLite via `node:sqlite`)
+- **File Runtime**: Persistent local SQLite file (`backend/data/yencare.sqlite`) with WAL journaling (`PRAGMA journal_mode = WAL`) and foreign keys (`PRAGMA foreign_keys = ON`).
+- **In-Memory Runtime**: Ephemeral `:memory:` runner (`npm run dev:api:memory`) — zero external DB installation required.
+- **Integrity**: Enforced via SQLite `CHECK` constraints, `FOREIGN KEY` references, schema hooks, partial unique indexes, and explicit DDL managed by migration scripts (`npm run db:migrate`).
 
 ### 3.5 Outbound SMS Gateway
 - **Single Abstraction**: Single entry point `sendSms(to, message)`.
@@ -113,7 +113,7 @@ graph TB
 
 ### ADR 3: Asynchronous SMS Dispatch with Resilient Fallback
 - **Context**: Third-party SMS gateways and regional mobile networks in West Africa can experience latency spikes, balance exhaustion, or intermittent delivery failures.
-- **Decision**: The booking transaction is committed to MongoDB and confirmed to the web client first. Outbound SMS failures are logged, but do not roll back the appointment. The web screen acts as the authoritative confirmation of record.
+- **Decision**: The booking transaction is committed to SQLite and confirmed to the web client first. Outbound SMS failures are logged, but do not roll back the appointment. The web screen acts as the authoritative confirmation of record.
 - **Fallback**: In development and test environments, `SMS_PROVIDER=mock` outputs directly to stdout, eliminating external costs and internet dependencies.
 
 ### ADR 4: Clinical Brutalism Design System

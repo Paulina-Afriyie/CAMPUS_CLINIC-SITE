@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { after, beforeEach, describe, it } from 'node:test';
-import mongoose from 'mongoose';
+import { generateRecordId } from '../src/db/connection.js';
 
 import { createStaffAuthService, DEMO_STAFF_PASSWORD } from '../src/auth/staffAuth.js';
 import { createApp } from '../src/http/app.js';
@@ -46,10 +46,10 @@ describe('AuditLog Model Schema & In-Memory Auditing', () => {
   it('AuditLog schema captures actorType, actorId, actingUserId, oldDate, oldTime, newDate, newTime, and reason', () => {
     const doc = new AuditLog({
       action: 'APPOINTMENT_CANCELLED',
-      appointmentId: new mongoose.Types.ObjectId(),
+      appointmentId: generateRecordId(),
       actorType: 'PATIENT',
-      actorId: '20612345',
-      actingUserId: '20612345',
+      actorId: '2061234500',
+      actingUserId: '2061234500',
       oldDate: '2026-09-25',
       oldTime: '10:00',
       newDate: null,
@@ -60,8 +60,8 @@ describe('AuditLog Model Schema & In-Memory Auditing', () => {
 
     assert.equal(doc.action, 'APPOINTMENT_CANCELLED');
     assert.equal(doc.actorType, 'PATIENT');
-    assert.equal(doc.actorId, '20612345');
-    assert.equal(doc.actingUserId, '20612345');
+    assert.equal(doc.actorId, '2061234500');
+    assert.equal(doc.actingUserId, '2061234500');
     assert.equal(doc.oldDate, '2026-09-25');
     assert.equal(doc.oldTime, '10:00');
     assert.equal(doc.newDate, null);
@@ -72,7 +72,7 @@ describe('AuditLog Model Schema & In-Memory Auditing', () => {
   it('AuditLog schema rejects invalid actorType', () => {
     const doc = new AuditLog({
       action: 'APPOINTMENT_CANCELLED',
-      appointmentId: new mongoose.Types.ObjectId(),
+      appointmentId: generateRecordId(),
       actorType: 'UNKNOWN_ROLE',
     });
 
@@ -82,7 +82,7 @@ describe('AuditLog Model Schema & In-Memory Auditing', () => {
   });
 
   it('recordAuditLog stores audit records in memory buffer and allows querying', async () => {
-    const appointmentId = new mongoose.Types.ObjectId();
+    const appointmentId = generateRecordId();
 
     await recordAuditLog({
       action: 'APPOINTMENT_CANCELLED',
@@ -321,14 +321,14 @@ describe('Audit Record Creation for Cancellation and Reschedule Workflows', () =
   });
 
   it('verifies audit record creation for patient cancellation via self-service', async () => {
-    const appointmentId = new mongoose.Types.ObjectId();
+    const appointmentId = generateRecordId();
 
     await recordAuditLog({
       action: 'APPOINTMENT_CANCELLED',
       appointmentId,
       actorType: 'PATIENT',
-      actorId: '20612345',
-      actingUserId: '20612345',
+      actorId: '2061234500',
+      actingUserId: '2061234500',
       oldDate: '2026-09-25',
       oldTime: '10:00',
       newDate: null,
@@ -341,8 +341,8 @@ describe('Audit Record Creation for Cancellation and Reschedule Workflows', () =
     assert.equal(logs.length, 1);
     const log = logs[0];
     assert.equal(log.actorType, 'PATIENT');
-    assert.equal(log.actorId, '20612345');
-    assert.equal(log.actingUserId, '20612345');
+    assert.equal(log.actorId, '2061234500');
+    assert.equal(log.actingUserId, '2061234500');
     assert.equal(log.oldDate, '2026-09-25');
     assert.equal(log.oldTime, '10:00');
     assert.equal(log.newDate, null);
@@ -351,7 +351,7 @@ describe('Audit Record Creation for Cancellation and Reschedule Workflows', () =
   });
 
   it('verifies audit record creation for staff cancellation via portal', async () => {
-    const appointmentId = new mongoose.Types.ObjectId();
+    const appointmentId = generateRecordId();
 
     await recordAuditLog({
       action: 'APPOINTMENT_CANCELLED',
@@ -381,7 +381,7 @@ describe('Audit Record Creation for Cancellation and Reschedule Workflows', () =
   });
 
   it('verifies audit record creation with coordinate tracking for reschedule', async () => {
-    const appointmentId = new mongoose.Types.ObjectId();
+    const appointmentId = generateRecordId();
 
     await recordAuditLog({
       action: 'APPOINTMENT_RESCHEDULED',

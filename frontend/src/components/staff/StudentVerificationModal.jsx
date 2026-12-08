@@ -48,13 +48,10 @@ export default function StudentVerificationModal({
 
   if (!isOpen || !appointment) return null;
 
-  const isExempt =
-    appointment.clinicSite === "knust-hospital" && !appointment.studentIndex;
-
   const validateIndex = (index) => {
     const cleaned = String(index || "").trim().replace(/\s+/g, "");
-    if (!/^\d{8}$/.test(cleaned)) {
-      return "Please enter a valid 8-digit KNUST Student Index Number (e.g. 20612345).";
+    if (!/^\d{10}$/.test(cleaned)) {
+      return "Please enter a valid 10-digit USTED Student Index Number (e.g. 5201010001).";
     }
     return null;
   };
@@ -127,13 +124,13 @@ export default function StudentVerificationModal({
       className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-in fade-in duration-200"
     >
       <div
-        className="w-full max-w-lg rounded-2xl bg-white shadow-2xl border border-[#dce8df] overflow-hidden"
+        className="w-full max-w-lg rounded-2xl bg-white shadow-2xl border border-[#EED5DF] overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header banner */}
-        <div className="bg-gradient-to-r from-[#173b3a] to-[#176b5f] p-6 text-white">
+        <div className="bg-gradient-to-r from-[#66012B] via-[#8C003B] to-[#AB0048] p-6 text-white">
           <div className="flex items-center justify-between">
-            <span className="text-[11px] font-bold uppercase tracking-wider text-emerald-200">
+            <span className="text-[11px] font-bold uppercase tracking-wider text-[#FFC712]">
               Identity Verification Gate
             </span>
             <button
@@ -147,27 +144,27 @@ export default function StudentVerificationModal({
             </button>
           </div>
           <h2 id="student-verification-title" className="text-xl font-bold mt-1">
-            Verify KNUST Student Status
+            Verify USTED Student Status
           </h2>
           <p className="text-xs text-white/80 mt-1">
-            Physical KNUST Student ID Card inspection required before consultation queue admission.
+            Physical USTED Student ID Card inspection required before consultation queue admission.
           </p>
         </div>
 
         {/* Patient Details Snapshot */}
         <div className="p-6 space-y-5">
-          <div className="rounded-xl border border-[#dce8df] bg-[#F7F8F7] p-4 text-xs space-y-2.5">
+          <div className="rounded-xl border border-[#EED5DF] bg-[#F7F8F7] p-4 text-xs space-y-2.5">
             <div className="flex items-center justify-between">
               <span className="text-[#66706B] font-medium">Student Patient</span>
-              <span className="font-bold text-[#173b3a] text-sm">{appointment.patientName}</span>
+              <span className="font-bold text-[#66012B] text-sm">{appointment.patientName}</span>
             </div>
             <div className="flex items-center justify-between">
               <span className="text-[#66706B] font-medium">Appointment Reference</span>
-              <span className="font-mono font-bold text-[#c37d32]">{appointment.reference}</span>
+              <span className="font-mono font-bold text-[#B7791F]">{appointment.reference}</span>
             </div>
             <div className="flex items-center justify-between">
               <span className="text-[#66706B] font-medium">Scheduled Visit</span>
-              <span className="text-[#173b3a]">
+              <span className="text-[#111111]">
                 {appointment.service} · {appointment.time}
               </span>
             </div>
@@ -214,7 +211,7 @@ export default function StudentVerificationModal({
                   <span className="text-base">🪪</span> Physical Card Challenge
                 </p>
                 <p className="text-[11px] leading-relaxed">
-                  Ask the student to present their official <strong>KNUST Student ID Card</strong>. Verify their face matches the card photo, then enter the 8-digit student index number shown on the card.
+                  Ask the student to present their official <strong>USTED Student ID Card</strong>. Verify their face matches the card photo, then enter the 10-digit student index number shown on the card.
                 </p>
               </div>
 
@@ -222,9 +219,9 @@ export default function StudentVerificationModal({
               <div className="space-y-1.5">
                 <label
                   htmlFor="verification-student-index"
-                  className="block text-xs font-bold text-[#173b3a]"
+                  className="block text-xs font-bold text-[#66012B]"
                 >
-                  8-Digit KNUST Student Index Number
+                  10-Digit USTED Student Index Number
                 </label>
                 <input
                   id="verification-student-index"
@@ -232,18 +229,18 @@ export default function StudentVerificationModal({
                   type="text"
                   inputMode="numeric"
                   pattern="[0-9]*"
-                  maxLength={8}
-                  placeholder="e.g. 20612345"
+                  maxLength={10}
+                  placeholder="e.g. 5201010001"
                   value={studentIndex}
                   onChange={(e) => {
-                    const val = e.target.value.replace(/\D/g, "").slice(0, 8);
+                    const val = e.target.value.replace(/\D/g, "").slice(0, 10);
                     setStudentIndex(val);
                     setError("");
                   }}
-                  className="w-full rounded-xl border border-[#dce8df] px-3.5 py-2.5 font-mono text-base tracking-wider font-semibold text-[#173b3a] outline-none focus:border-[#176b5f] focus:ring-2 focus:ring-[#176b5f]/20"
+                  className="w-full rounded-xl border border-[#EED5DF] px-3.5 py-2.5 font-mono text-base tracking-wider font-semibold text-[#66012B] outline-none focus:border-[#8C003B] focus:ring-2 focus:ring-[#8C003B]/20"
                 />
                 <p className="text-[10px] text-gray-500">
-                  Must match the 8-digit index on the physical card and student record.
+                  Must match the 10-digit index on the physical card and student record.
                 </p>
               </div>
 
@@ -256,20 +253,20 @@ export default function StudentVerificationModal({
                     setPhotoConfirmed(e.target.checked);
                     setError("");
                   }}
-                  className="mt-0.5 h-4 w-4 rounded border-gray-300 text-[#176b5f] focus:ring-[#176b5f]"
+                  className="mt-0.5 h-4 w-4 rounded border-gray-300 text-[#8C003B] focus:ring-[#8C003B]"
                 />
-                <span className="text-[#173b3a] font-medium leading-snug">
+                <span className="text-[#66012B] font-medium leading-snug">
                   I visually inspected the student&apos;s physical ID card photo and confirmed identity with the patient at the desk.
                 </span>
               </label>
 
               {/* Action Buttons */}
-              <div className="space-y-2 pt-2 border-t border-[#dce8df]">
+              <div className="space-y-2 pt-2 border-t border-[#EED5DF]">
                 <button
                   type="button"
                   disabled={submitting}
                   onClick={() => handleVerify(true)}
-                  className="w-full rounded-xl bg-[#176b5f] px-4 py-3 text-sm font-bold text-white shadow-sm hover:bg-[#14594f] disabled:opacity-50 transition-colors"
+                  className="w-full rounded-xl bg-[#8C003B] px-4 py-3 text-sm font-bold text-white shadow-sm hover:bg-[#AB0048] disabled:opacity-50 transition-colors"
                 >
                   {submitting ? "Verifying…" : "✓ Verify & Admit to Queue"}
                 </button>
@@ -279,7 +276,7 @@ export default function StudentVerificationModal({
                     type="button"
                     disabled={submitting}
                     onClick={() => handleVerify(false)}
-                    className="w-full rounded-xl border border-[#dce8df] bg-white px-3 py-2 text-xs font-semibold text-[#173b3a] hover:bg-[#F7F8F7] disabled:opacity-50"
+                    className="w-full rounded-xl border border-[#EED5DF] bg-white px-3 py-2 text-xs font-semibold text-[#8C003B] hover:bg-[#FDF2F6] disabled:opacity-50"
                   >
                     Verify Only
                   </button>
@@ -307,7 +304,7 @@ export default function StudentVerificationModal({
               <div className="space-y-1.5">
                 <label
                   htmlFor="failure-reason-input"
-                  className="block text-xs font-bold text-[#173b3a]"
+                  className="block text-xs font-bold text-[#66012B]"
                 >
                   Reason for Failure
                 </label>
@@ -317,11 +314,11 @@ export default function StudentVerificationModal({
                   value={failureReason}
                   onChange={(e) => setFailureReason(e.target.value)}
                   placeholder="e.g. Photo on ID card does not match patient; Card expired; Student refused to present valid card; Index number mismatch."
-                  className="w-full rounded-xl border border-rose-300 p-2.5 text-xs text-[#173b3a] outline-none focus:border-rose-500 focus:ring-1 focus:ring-rose-500"
+                  className="w-full rounded-xl border border-rose-300 p-2.5 text-xs text-[#66012B] outline-none focus:border-rose-500 focus:ring-1 focus:ring-rose-500"
                 />
               </div>
 
-              <div className="flex items-center justify-between gap-2 pt-2 border-t border-[#dce8df]">
+              <div className="flex items-center justify-between gap-2 pt-2 border-t border-[#EED5DF]">
                 <button
                   type="button"
                   disabled={submitting}

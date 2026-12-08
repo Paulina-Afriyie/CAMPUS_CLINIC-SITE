@@ -5,8 +5,8 @@ import { accraTomorrowIso } from '../lib/accraTime.js';
 
 function siteLabel(clinicSite) {
   return clinicSite === 'knust-hospital'
-    ? 'KNUST Hospital'
-    : "KNUST Students' Clinic";
+    ? 'USTED-Mampong Campus Clinic'
+    : 'USTED Kumasi Campus Clinic';
 }
 
 function formatHm(hhmm) {
@@ -53,7 +53,7 @@ export async function sendAppointmentReminders({ date } = {}) {
       '',
       `Appointment ${appointment.referenceCode} is tomorrow, ${appointmentDate} at ${formatHm(appointment.appointmentTime)}.`,
       `${clinicianName} · ${siteLabel(appointment.clinicSite)}`,
-      'Please arrive 15 minutes early and bring your KNUST student ID.',
+      'Please arrive 15 minutes early and bring your USTED student ID.',
     ].join('\n');
 
     const result = await sendSms(phone, message);

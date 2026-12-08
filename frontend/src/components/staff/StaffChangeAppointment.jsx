@@ -49,7 +49,7 @@ export default function StaffChangeAppointment({ appointment, onBack, onDone }) 
     return (
       <div className="max-w-xl space-y-4">
         <p className="text-sm text-[#66706B]">Select a student from the roster first.</p>
-        <button type="button" onClick={onBack} className="rounded-xl border border-[#dce8df] px-4 py-2 text-sm font-semibold">
+        <button type="button" onClick={onBack} className="rounded-xl border border-[#EED5DF] px-4 py-2 text-sm font-semibold">
           Open roster
         </button>
       </div>
@@ -89,7 +89,7 @@ export default function StaffChangeAppointment({ appointment, onBack, onDone }) 
       </div>
 
       {submitted ? (
-        <div className="border-2 border-[#087F6C] bg-white p-8 text-center">
+        <div className="border-2 border-[#8C003B] bg-white p-8 text-center">
           <h2 className="text-xl font-bold text-[#111111]">Appointment rescheduled</h2>
           <p className="mx-auto mt-2 max-w-sm text-xs text-[#66706B]">
             {appointment.patientName}&apos;s appointment ({appointment.reference}) has been updated
@@ -101,7 +101,7 @@ export default function StaffChangeAppointment({ appointment, onBack, onDone }) 
           <button
             type="button"
             onClick={onBack}
-            className="mt-5 rounded-xl bg-[#176b5f] px-4 py-2.5 text-sm font-semibold text-white"
+            className="mt-5 rounded-xl bg-[#8C003B] px-4 py-2.5 text-sm font-semibold text-white"
           >
             Return to patient record
           </button>
@@ -143,8 +143,8 @@ export default function StaffChangeAppointment({ appointment, onBack, onDone }) 
                   onClick={() => setSelectedId(slot.id)}
                   className={`p-2.5 text-center text-xs font-medium ${
                     selectedId === slot.id
-                      ? "bg-[#087F6C] font-bold text-white"
-                      : "border border-[#D8DCD9] bg-white text-[#111111] hover:border-[#087F6C]"
+                      ? "bg-[#8C003B] font-bold text-white"
+                      : "border border-[#D8DCD9] bg-white text-[#111111] hover:border-[#8C003B]"
                   }`}
                 >
                   <span className="block font-mono">{formatTimeLabel(slot.startTime)}</span>
@@ -162,7 +162,7 @@ export default function StaffChangeAppointment({ appointment, onBack, onDone }) 
             onChange={(event) => setReason(event.target.value)}
             rows={3}
             required
-            className="mt-1.5 w-full border border-[#C8CDCA] px-3.5 py-2.5 text-xs outline-none focus:border-[#087F6C]"
+            className="mt-1.5 w-full border border-[#C8CDCA] px-3.5 py-2.5 text-xs outline-none focus:border-[#8C003B]"
           />
 
           {error && <p className="mt-3 text-xs text-red-600">{error}</p>}
@@ -174,7 +174,7 @@ export default function StaffChangeAppointment({ appointment, onBack, onDone }) 
             <button
               type="submit"
               disabled={saving || !selectedId}
-              className="rounded-xl bg-[#176b5f] px-4 py-2.5 text-sm font-semibold text-white disabled:opacity-60"
+              className="rounded-xl bg-[#8C003B] px-4 py-2.5 text-sm font-semibold text-white disabled:opacity-60"
             >
               {saving ? "Saving…" : "Confirm reschedule & send SMS"}
             </button>

@@ -1,33 +1,35 @@
 {
   "name": "yencare-platform",
   "version": "1.0.0",
-  "description": "YɛnCare — Outpatient Clinic Appointment Booking and Live Virtual Queue Platform for Ghana",
+  "description": "YɛnCare — USTED Student Healthcare Booking, Check-In & Queue Management Platform",
   "private": true,
   "scripts": {
     "dev": "npm --prefix ui/prototype run dev",
-    "build": "npm --prefix ui/prototype run build",
-    "preview": "npm --prefix ui/prototype run preview",
-    "format": "npm --prefix ui/prototype run format",
-    "dev:frontend": "npm --prefix frontend run dev",
-    "build:frontend": "npm --prefix frontend run build",
     "dev:api": "npm --prefix backend run dev",
-    "start:api": "npm --prefix backend start",
+    "dev:api:memory": "npm --prefix backend run dev:memory",
+    "dev:frontend": "npm --prefix frontend run dev",
+    "build": "npm --prefix ui/prototype run build",
+    "build:frontend": "npm --prefix frontend run build",
+    "preview": "npm --prefix ui/prototype run preview",
+    "preview:frontend": "npm --prefix frontend run preview",
     "db:migrate": "npm --prefix backend run db:migrate",
+    "db:migrate:dry": "npm --prefix backend run db:migrate:dry",
     "db:seed": "npm --prefix backend run db:seed",
+    "db:seed:dry": "npm --prefix backend run db:seed:dry",
+    "ops:slots": "npm --prefix backend run ops:slots",
+    "ops:reminders": "npm --prefix backend run ops:reminders",
+    "ops:close-missed": "npm --prefix backend run ops:close-missed",
     "sms:test": "npm --prefix backend run sms:test",
-    "test:sms": "npm --prefix backend test",
     "test:backend": "npm --prefix backend test",
-    "test:e2e": "playwright test",
-    "test:e2e:ui": "playwright test --ui",
-    "test:e2e:headed": "playwright test --headed",
-    "docs:pdf:week4": "python scripts/generate_week4_pdf.py",
-    "docs:pdf:final": "python scripts/generate_final_week_pdf.py",
-    "docs:pdf:testing": "python scripts/generate_testing_guide_pdf.py"
+    "test:e2e": "npx playwright test",
+    "docs:word": "node scripts/generate_submission_docx.mjs",
+    "docs:pdf": "python scripts/render_submission_pdfs_reportlab.py"
   },
   "keywords": [
     "yencare",
     "healthcare",
     "ghana",
+    "sqlite",
     "clinic-queue",
     "appointment-booking",
     "clinical-brutalism"
@@ -36,7 +38,6 @@
   "license": "UNLICENSED",
   "devDependencies": {
     "@playwright/test": "^1.63.0",
-    "@types/node": "^26.6.2",
-    "mongodb": "^7.6.0"
+    "@types/node": "^26.6.2"
   }
 }

@@ -1,10 +1,8 @@
-import mongoose from 'mongoose';
+import { sqliteConnection } from '../db/connection.js';
 
 const READY_STATE = {
   0: 'disconnected',
   1: 'connected',
-  2: 'connecting',
-  3: 'disconnecting',
 };
 
 const PING_TIMEOUT_MS = 2500;
@@ -20,26 +18,26 @@ function withTimeout(promise, ms) {
   });
 }
 
-async function pingMongo() {
-  if (mongoose.connection.readyState !== 1 || !mongoose.connection.db) {
-    throw new Error('MongoDB is not connected');
+async function pingSqlite() {
+  if (sqliteConnection.readyState !== 1 || !sqliteConnection.db) {
+    throw new Error('SQLite is not connected');
   }
 
-  await mongoose.connection.db.admin().ping();
+  sqliteConnection.db.prepare('SELECT 1').get();
 }
 
 /**
- * Readiness probe: process is up, plus MongoDB ping latency.
+ * Readiness probe: process is up, plus SQLite query latency.
  *
  * @param {{ ping?: () => Promise<unknown> }} [deps]
  */
 export async function getHealthStatus({ ping } = {}) {
   const started = Date.now();
-  const readyState = mongoose.connection.readyState;
-  let db = READY_STATE[readyState] || 'unknown';
+  const readyState = sqliteConnection.readyState;
+  let db = READY_STATE[readyState] || 'disconnected';
 
   try {
-    await withTimeout(Promise.resolve((ping || pingMongo)()), PING_TIMEOUT_MS);
+    await withTimeout(Promise.resolve((ping || pingSqlite)()), PING_TIMEOUT_MS);
     db = 'connected';
   } catch {
     if (readyState === 1) db = 'unhealthy';
@@ -50,6 +48,7 @@ export async function getHealthStatus({ ping } = {}) {
   return {
     ok: db === 'connected',
     service: 'yencare-api',
+    engine: 'sqlite',
     db,
     readyState,
     latencyMs,

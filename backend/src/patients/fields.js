@@ -1,7 +1,7 @@
 import { normalizeGhanaPhone } from '../sms/normalizePhone.js';
 
 /**
- * Canonical Patient document fields (Mongo / Mongoose / populate):
+ * Canonical Patient record fields (SQLite / populated document):
  *   fullName, phone, studentIndex, nhisNumber
  *
  * HTTP JSON also repeats aliases so the web client and older Postman

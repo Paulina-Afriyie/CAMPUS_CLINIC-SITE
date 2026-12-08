@@ -3,7 +3,7 @@ import { defineConfig, devices } from '@playwright/test';
 
 const GUARD_SPEC = /staff[\\/]visit-day-guards\.spec\.js/;
 
-const e2eMongoUri = process.env.E2E_MONGODB_URI;
+const e2eSqliteDbPath = process.env.E2E_SQLITE_DB_PATH;
 
 export default defineConfig({
   testDir: './e2e',
@@ -48,18 +48,18 @@ export default defineConfig({
     {
       command: 'npm run dev:api',
       url: 'http://localhost:4000/health',
-      reuseExistingServer: !e2eMongoUri && !process.env.CI,
+      reuseExistingServer: !e2eSqliteDbPath && !process.env.CI,
       timeout: 30_000,
       env: {
-        ...(e2eMongoUri ? { MONGODB_URI: e2eMongoUri } : {}),
-        ...(e2eMongoUri ? { RATE_LIMIT_DISABLED: 'true' } : {}),
-        ...(e2eMongoUri ? { SMS_PROVIDER: 'mock' } : {}),
+        ...(e2eSqliteDbPath ? { SQLITE_DB_PATH: e2eSqliteDbPath } : {}),
+        ...(e2eSqliteDbPath ? { RATE_LIMIT_DISABLED: 'true' } : {}),
+        ...(e2eSqliteDbPath ? { SMS_PROVIDER: 'mock' } : {}),
       },
     },
     {
       command: 'npm run dev:frontend',
       url: 'http://localhost:5173',
-      reuseExistingServer: !e2eMongoUri && !process.env.CI,
+      reuseExistingServer: !e2eSqliteDbPath && !process.env.CI,
       timeout: 30_000,
       env: {
         VITE_API_BASE_URL: 'http://localhost:4000/api',

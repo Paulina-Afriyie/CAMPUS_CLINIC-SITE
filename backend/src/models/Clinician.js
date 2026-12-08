@@ -1,58 +1,42 @@
-import mongoose from 'mongoose';
 import { CLINIC_SITES } from '../db/constants.js';
+import { createSqliteModel } from '../db/sqliteModel.js';
+import { TABLE_SPECS } from '../db/tables.js';
 
-const clinicianSchema = new mongoose.Schema(
-  {
+const clinicianTable = TABLE_SPECS.find((t) => t.name === 'clinicians');
+
+export const Clinician = createSqliteModel({
+  name: 'Clinician',
+  tableName: 'clinicians',
+  fields: {
     name: {
-      type: String,
+      type: 'string',
       required: [true, 'name is required'],
       trim: true,
     },
     title: {
-      type: String,
+      type: 'string',
       required: [true, 'title is required'],
       trim: true,
     },
     specialty: {
-      type: String,
+      type: 'string',
       required: [true, 'specialty is required'],
       trim: true,
     },
     roomId: {
-      type: mongoose.Schema.Types.ObjectId,
+      type: 'id',
       ref: 'Room',
       required: [true, 'roomId is required'],
     },
     clinicSite: {
-      type: String,
+      type: 'string',
       required: [true, 'clinicSite is required'],
       enum: CLINIC_SITES,
     },
     available: {
-      type: Boolean,
+      type: 'boolean',
       default: true,
     },
   },
-  { timestamps: true, collection: 'clinicians' },
-);
-
-clinicianSchema.index({ clinicSite: 1, available: 1 }, { name: 'clinicians_site_available' });
-clinicianSchema.index({ roomId: 1 }, { name: 'clinicians_room' });
-
-clinicianSchema.virtual('room', {
-  ref: 'Room',
-  localField: 'roomId',
-  foreignField: '_id',
-  justOne: true,
+  indexes: clinicianTable.indexes.map((idx) => [idx.keys, idx.options]),
 });
-
-clinicianSchema.set('toJSON', {
-  virtuals: true,
-  versionKey: false,
-  transform(_doc, ret) {
-    ret.id = String(ret._id);
-    return ret;
-  },
-});
-
-export const Clinician = mongoose.models.Clinician || mongoose.model('Clinician', clinicianSchema);

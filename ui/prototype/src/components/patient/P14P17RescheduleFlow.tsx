@@ -67,7 +67,7 @@ export const P14P17RescheduleFlow: React.FC = () => {
               <span className="material-symbols-outlined text-[16px]">arrow_back</span>
               <span>Back</span>
             </button>
-            <span className="text-[11px] font-semibold tracking-wider text-[#087F6C] bg-[#E7F5F1] px-2.5 py-0.5 uppercase">
+            <span className="text-[11px] font-semibold tracking-wider text-[#8C003B] bg-[#FCEBF2] px-2.5 py-0.5 uppercase">
               Reschedule: Step 1 of 3
             </span>
           </div>
@@ -99,7 +99,7 @@ export const P14P17RescheduleFlow: React.FC = () => {
                   onClick={() => setSelectedDate(item.full)}
                   className={`w-full p-3.5 text-left border flex items-center justify-between transition-all cursor-pointer ${
                     isSelected
-                      ? 'bg-[#E7F5F1]/40 border-[#087F6C] text-[#111111] font-semibold'
+                      ? 'bg-[#FCEBF2]/40 border-[#8C003B] text-[#111111] font-semibold'
                       : 'bg-white text-[#111111] border-[#D8DCD9] hover:bg-[#F0F2F1]'
                   }`}
                 >
@@ -107,7 +107,7 @@ export const P14P17RescheduleFlow: React.FC = () => {
                     <span className="text-xs uppercase font-bold text-[#66706B]">{item.day}</span>
                     <span className="text-sm">{item.date}</span>
                   </div>
-                  <span className={`material-symbols-outlined text-base ${isSelected ? 'text-[#087F6C]' : 'text-[#8A948F]'}`}>
+                  <span className={`material-symbols-outlined text-base ${isSelected ? 'text-[#8C003B]' : 'text-[#8A948F]'}`}>
                     {isSelected ? 'radio_button_checked' : 'radio_button_unchecked'}
                   </span>
                 </button>
@@ -145,7 +145,7 @@ export const P14P17RescheduleFlow: React.FC = () => {
               <span className="material-symbols-outlined text-[16px]">arrow_back</span>
               <span>Back</span>
             </button>
-            <span className="text-[11px] font-semibold tracking-wider text-[#087F6C] bg-[#E7F5F1] px-2.5 py-0.5 uppercase">
+            <span className="text-[11px] font-semibold tracking-wider text-[#8C003B] bg-[#FCEBF2] px-2.5 py-0.5 uppercase">
               Reschedule: Step 2 of 3
             </span>
           </div>
@@ -172,7 +172,7 @@ export const P14P17RescheduleFlow: React.FC = () => {
                   onClick={() => setSelectedTime(time)}
                   className={`p-3.5 text-center border transition-all cursor-pointer ${
                     isSelected
-                      ? 'bg-[#087F6C] text-white border-[#087F6C] font-semibold shadow-sm'
+                      ? 'bg-[#8C003B] text-white border-[#8C003B] font-semibold shadow-sm'
                       : 'bg-white text-[#111111] border-[#D8DCD9] hover:bg-[#F0F2F1]'
                   }`}
                 >
@@ -215,7 +215,7 @@ export const P14P17RescheduleFlow: React.FC = () => {
               <span className="material-symbols-outlined text-[16px]">arrow_back</span>
               <span>Back</span>
             </button>
-            <span className="text-[11px] font-semibold tracking-wider text-[#087F6C] bg-[#E7F5F1] px-2.5 py-0.5 uppercase">
+            <span className="text-[11px] font-semibold tracking-wider text-[#8C003B] bg-[#FCEBF2] px-2.5 py-0.5 uppercase">
               Review: Step 3 of 3
             </span>
           </div>
@@ -237,9 +237,9 @@ export const P14P17RescheduleFlow: React.FC = () => {
                 {app.date}, {app.time}
               </span>
             </div>
-            <div className="p-3.5 bg-[#E7F5F1]/30 flex items-center justify-between">
-              <span className="font-semibold text-[#087F6C]">New Time</span>
-              <span className="font-bold text-[#087F6C] text-sm">
+            <div className="p-3.5 bg-[#FCEBF2]/30 flex items-center justify-between">
+              <span className="font-semibold text-[#8C003B]">New Time</span>
+              <span className="font-bold text-[#8C003B] text-sm">
                 {rescheduleDraft.newDate}, {rescheduleDraft.newTime}
               </span>
             </div>
@@ -288,7 +288,7 @@ export const P14P17RescheduleFlow: React.FC = () => {
     <div className="w-full flex-1 flex flex-col items-center justify-center py-8 md:py-14 px-4">
       <div className="w-full max-w-[560px] bg-white border border-[#D8DCD9] shadow-[0_2px_12px_rgba(0,0,0,0.05)] p-6 md:p-8 text-center">
         <div className="mb-4 flex justify-center">
-          <div className="w-14 h-14 bg-[#E7F5F1] text-[#087F6C] border border-[#99D5C8] rounded-full flex items-center justify-center">
+          <div className="w-14 h-14 bg-[#FCEBF2] text-[#8C003B] border border-[#E9B8CC] rounded-full flex items-center justify-center">
             <span className="material-symbols-outlined text-3xl">done_all</span>
           </div>
         </div>
@@ -310,7 +310,7 @@ export const P14P17RescheduleFlow: React.FC = () => {
         <div className="border border-[#D8DCD9] p-4 bg-[#F7F8F7] text-left text-xs mb-5 space-y-2">
           <div className="flex justify-between items-center">
             <span className="text-[#66706B] font-normal">New Date & Time:</span>
-            <span className="font-bold text-[#087F6C]">{app.date}, {app.time}</span>
+            <span className="font-bold text-[#8C003B]">{app.date}, {app.time}</span>
           </div>
           <div className="flex justify-between items-center">
             <span className="text-[#66706B] font-normal">Doctor:</span>
@@ -318,13 +318,13 @@ export const P14P17RescheduleFlow: React.FC = () => {
           </div>
           <div className="flex justify-between items-center">
             <span className="text-[#66706B] font-normal">Clinic:</span>
-            <span className="font-medium text-[#111111]">KNUST {CLINIC_SITE_LABELS[app.clinicSite]?.name || "Students' Clinic"}</span>
+            <span className="font-medium text-[#111111]">{CLINIC_SITE_LABELS[app.clinicSite]?.name || 'USTED Kumasi Campus Clinic'}</span>
           </div>
         </div>
 
         {/* STITCH LOCK: Show the phone number in the SMS line */}
         <div className="bg-[#F0F2F1] border border-[#D8DCD9] p-3.5 mb-6 text-left text-xs text-[#66706B] leading-relaxed flex items-start gap-2">
-          <span className="material-symbols-outlined text-[#087F6C] text-[16px] shrink-0 mt-0.5">
+          <span className="material-symbols-outlined text-[#8C003B] text-[16px] shrink-0 mt-0.5">
             sms
           </span>
           <p>

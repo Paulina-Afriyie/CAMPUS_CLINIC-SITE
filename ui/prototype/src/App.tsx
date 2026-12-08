@@ -108,10 +108,10 @@ export const App: React.FC = () => {
         <footer className="border-t border-[#D8DCD9] bg-white py-5 px-4 text-center mt-auto">
           <div className="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-xs font-normal text-[#66706B]">
             <div className="flex items-center gap-2 font-semibold text-[#111111]">
-              <span className="w-2 h-2 rounded-full bg-[#087F6C]"></span>
+              <span className="w-2 h-2 rounded-full bg-[#8C003B]"></span>
               <span>
                 YɛnCare
-                <span className="font-normal text-[#66706B]"> · for KNUST Students' Clinic</span>
+                <span className="font-normal text-[#66706B]"> · for USTED Campus Health Services</span>
               </span>
             </div>
             <div>

@@ -63,17 +63,17 @@ export default function StaffLogin() {
   }
 
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center bg-[#f6f8f3] px-4 py-10">
-      <div className="w-full max-w-[460px] border border-[#dce8df] bg-white p-6 shadow-[0_2px_12px_rgba(0,0,0,0.05)] md:p-8">
+    <div className="flex min-h-screen flex-col items-center justify-center bg-[#FDF7F9] px-4 py-10">
+      <div className="w-full max-w-[460px] border border-[#EED5DF] bg-white p-6 shadow-[0_2px_12px_rgba(140,0,59,0.06)] md:p-8">
         <div className="mb-6 flex flex-col items-center border-b border-[#E5E7E6] pb-4 text-center">
           <img src={Logo} alt="YɛnCare" className="h-16 w-auto object-contain" />
-          <h1 className="mt-4 text-lg font-bold tracking-tight text-[#173b3a]">Staff portal</h1>
-          <p className="mt-1 text-xs font-medium text-[#66706B]">KNUST Students&apos; Clinic</p>
+          <h1 className="mt-4 text-lg font-bold tracking-tight text-[#8C003B]">Staff portal</h1>
+          <p className="mt-1 text-xs font-medium text-[#66706B]">USTED Campus Health Services</p>
         </div>
 
         <form onSubmit={handleSubmit} className="mb-6 space-y-4">
           <div className="space-y-1.5">
-            <label htmlFor="staff-identifier" className="block text-xs font-semibold text-[#173b3a]">
+            <label htmlFor="staff-identifier" className="block text-xs font-semibold text-[#66012B]">
               Staff ID or Email
             </label>
             <input
@@ -82,13 +82,13 @@ export default function StaffLogin() {
               autoComplete="username"
               value={identifier}
               onChange={(event) => setIdentifier(event.target.value)}
-              className="w-full border border-[#C8CDCA] px-3.5 py-2.5 text-sm text-[#173b3a] outline-none transition focus:border-[#176b5f] focus:ring-1 focus:ring-[#176b5f]"
+              className="w-full border border-[#C8CDCA] px-3.5 py-2.5 text-sm text-[#111111] outline-none transition focus:border-[#8C003B] focus:ring-1 focus:ring-[#8C003B]"
               required
             />
           </div>
 
           <div className="space-y-1.5">
-            <label htmlFor="staff-password" className="block text-xs font-semibold text-[#173b3a]">
+            <label htmlFor="staff-password" className="block text-xs font-semibold text-[#66012B]">
               Password or PIN
             </label>
             <input
@@ -98,7 +98,7 @@ export default function StaffLogin() {
               value={password}
               onChange={(event) => setPassword(event.target.value)}
               placeholder="Password"
-              className="w-full border border-[#C8CDCA] px-3.5 py-2.5 text-sm text-[#173b3a] outline-none transition focus:border-[#176b5f] focus:ring-1 focus:ring-[#176b5f]"
+              className="w-full border border-[#C8CDCA] px-3.5 py-2.5 text-sm text-[#111111] outline-none transition focus:border-[#8C003B] focus:ring-1 focus:ring-[#8C003B]"
               required
             />
           </div>
@@ -113,7 +113,7 @@ export default function StaffLogin() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full bg-[#176b5f] px-4 py-3 text-sm font-semibold text-white transition hover:bg-[#14594f] disabled:opacity-60"
+              className="w-full bg-[#8C003B] px-4 py-3 text-sm font-semibold text-white transition hover:bg-[#AB0048] disabled:opacity-60"
             >
               {loading ? "Signing in…" : "Sign in to Workstation"}
             </button>
@@ -132,10 +132,10 @@ export default function StaffLogin() {
                 type="button"
                 disabled={loading}
                 onClick={() => handleDemo(account)}
-                className="flex w-full items-center justify-between border border-[#D8DCD9] px-3 py-2 text-left text-xs font-medium text-[#173b3a] transition hover:border-[#176b5f] hover:bg-[#E7F5F1]/30 disabled:opacity-60"
+                className="flex w-full items-center justify-between border border-[#D8DCD9] px-3 py-2 text-left text-xs font-medium text-[#111111] transition hover:border-[#8C003B] hover:bg-[#FCEBF2]/50 disabled:opacity-60"
               >
                 <span className="flex items-center gap-2">
-                  <span className="h-2 w-2 rounded-full bg-[#176b5f]" />
+                  <span className="h-2 w-2 rounded-full bg-[#8C003B]" />
                   <span>
                     {account.staff.name} (
                     {account.staff.role === "DOCTOR"
@@ -159,7 +159,7 @@ export default function StaffLogin() {
         )}
 
         <div className="mt-5 border-t border-[#E5E7E6] pt-3.5 text-center">
-          <Link to="/" className="text-xs font-semibold text-[#66706B] hover:text-[#173b3a]">
+          <Link to="/" className="text-xs font-semibold text-[#66706B] hover:text-[#8C003B]">
             ← Return to Patient Web
           </Link>
         </div>

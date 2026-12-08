@@ -1,7 +1,7 @@
 import { randomUUID } from 'node:crypto';
 
 /**
- * In-memory patient store for tests. Same interface as the MongoDB store.
+ * In-memory patient store for tests. Same interface as the SQLite store.
  *
  * @param {object[]} [seed]
  */

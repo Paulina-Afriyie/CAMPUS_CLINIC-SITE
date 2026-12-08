@@ -123,7 +123,7 @@ export default function Hero() {
         <div ref={leftRef} className="hero-fade-up">
           <div className="flex items-center gap-3">
             <img src={Logo} alt="" className="h-12 w-12 object-contain" />
-            <p className="type-label-micro text-text-muted">KNUST Health Services</p>
+            <p className="type-label-micro text-accent">USTED Campus Health Services</p>
           </div>
 
           {/* Dual facility status badges */}
@@ -138,13 +138,13 @@ export default function Hero() {
               }`}
             >
               <MdLocalHospital size={10} aria-hidden="true" />
-              Students&apos; Clinic {studentsClinicOpen ? "open" : "closed"}
+              Kumasi Clinic {studentsClinicOpen ? "open" : "closed"}
             </span>
             <span
               className="inline-flex items-center gap-1.5 border border-accent-border bg-accent-soft px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-accent"
             >
               <FaHospital size={9} aria-hidden="true" />
-              Hospital {hospitalOpen ? "24h" : "open"}
+              Mampong Clinic {hospitalOpen ? "24h" : "open"}
             </span>
           </div>
 
@@ -152,9 +152,9 @@ export default function Hero() {
             Akwaaba
           </h1>
           <p className="mt-4 max-w-lg text-base leading-7 text-text-muted sm:text-lg">
-            Healthcare access for the KNUST community. Book a visit at the{" "}
-            <strong className="text-primary">Students&apos; Clinic</strong> or{" "}
-            <strong className="text-primary">KNUST Hospital</strong>, find an
+            Healthcare access for the USTED community. Book a visit at{" "}
+            <strong className="text-primary">Kumasi Campus Clinic (Tanoso)</strong> or{" "}
+            <strong className="text-primary">Mampong Campus Clinic</strong>, find an
             existing appointment, or check the live queue — all from your phone.
           </p>
 

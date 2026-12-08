@@ -7,7 +7,7 @@ export default function StaffNoShowConfirm({ appointment, busy, onBack, onConfir
     return (
       <div className="mx-auto max-w-xl space-y-4 pt-6">
         <p className="text-sm text-[#66706B]">Select a student from the roster first.</p>
-        <button type="button" onClick={onBack} className="rounded-xl border border-[#dce8df] px-4 py-2 text-sm font-semibold">
+        <button type="button" onClick={onBack} className="rounded-xl border border-[#EED5DF] px-4 py-2 text-sm font-semibold">
           Open roster
         </button>
       </div>
@@ -27,7 +27,7 @@ export default function StaffNoShowConfirm({ appointment, busy, onBack, onConfir
           <button
             type="button"
             onClick={onBack}
-            className="mt-5 rounded-xl bg-[#176b5f] px-4 py-2.5 text-sm font-semibold text-white"
+            className="mt-5 rounded-xl bg-[#8C003B] px-4 py-2.5 text-sm font-semibold text-white"
           >
             Return to appointments roster
           </button>

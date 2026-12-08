@@ -31,7 +31,7 @@ export const ACTIVE_STUDENT_BOOKING_STATUSES = Object.freeze([
 export const WALK_IN_STAFF_ONLY_MESSAGE = 'Walk-ins can only be created by reception staff.';
 
 export const STUDENT_INDEX_REQUIRED_MESSAGE =
-  'A KNUST student index is required to book online. Please see reception.';
+  'A USTED student index is required to book online. Please see reception.';
 
 /**
  * Sites whose online bookings must belong to a patient with a student index on
@@ -49,8 +49,8 @@ function slotTakenError(message = 'This time slot is already booked') {
 }
 
 const clinicLabels = {
-  'students-clinic': "KNUST Students' Clinic",
-  'knust-hospital': 'KNUST Hospital',
+  'students-clinic': 'USTED Kumasi Campus Clinic',
+  'knust-hospital': 'USTED-Mampong Campus Clinic',
 };
 
 /**
@@ -68,7 +68,7 @@ export function assertWithinClinicHours(payload) {
   const date = payload.appointmentDate;
   const time = payload.appointmentTime;
 
-  // Missing date/time is a schema-level problem; let Mongoose report it.
+  // Missing date/time is a schema-level problem; let model validation report it.
   if (!date || !time) return;
 
   if (isClinicOpenAt(clinicSite, date, time)) return;

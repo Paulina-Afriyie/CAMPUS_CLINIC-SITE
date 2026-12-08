@@ -89,10 +89,10 @@ export const P10ClinicActivity: React.FC = () => {
           <div className="flex items-center gap-2">
             <span className="relative flex h-2.5 w-2.5">
               <span className={`animate-ping absolute inline-flex h-full w-full rounded-full opacity-75 ${
-                !activity.isOpen ? 'bg-red-400' : 'bg-[#087F6C]'
+                !activity.isOpen ? 'bg-red-400' : 'bg-[#8C003B]'
               }`}></span>
               <span className={`relative inline-flex rounded-full h-2.5 w-2.5 ${
-                !activity.isOpen ? 'bg-red-500' : 'bg-[#087F6C]'
+                !activity.isOpen ? 'bg-red-500' : 'bg-[#8C003B]'
               }`}></span>
             </span>
             <span className="font-semibold text-[#111111]">
@@ -130,7 +130,7 @@ export const P10ClinicActivity: React.FC = () => {
             }`}
           >
             <span className="material-symbols-outlined text-[16px]">location_on</span>
-            <span>KNUST Hospital</span>
+            <span>Mampong Campus Clinic</span>
           </button>
         </div>
 
@@ -167,8 +167,8 @@ export const P10ClinicActivity: React.FC = () => {
 
         {/* CRITICAL RULE: Distinct "Your Booking" Card */}
         {isUserBookedHere && appointment && (
-          <div className="bg-white border-2 border-[#087F6C] p-4 relative overflow-hidden">
-            <div className="absolute top-0 right-0 bg-[#087F6C] text-white text-[10px] font-bold uppercase px-3 py-1 tracking-wider">
+          <div className="bg-white border-2 border-[#8C003B] p-4 relative overflow-hidden">
+            <div className="absolute top-0 right-0 bg-[#8C003B] text-white text-[10px] font-bold uppercase px-3 py-1 tracking-wider">
               Your Booking
             </div>
 
@@ -188,13 +188,13 @@ export const P10ClinicActivity: React.FC = () => {
                   BOOKED · NOT ARRIVED
                 </div>
               ) : isArrivedAwaitingDesk ? (
-                <div className="inline-flex items-center gap-1.5 bg-[#E7F5F1] border border-[#99D5C8] text-[#087F6C] text-xs font-bold px-2.5 py-1">
-                  <span className="w-2 h-2 rounded-full bg-[#087F6C]"></span>
+                <div className="inline-flex items-center gap-1.5 bg-[#FCEBF2] border border-[#E9B8CC] text-[#8C003B] text-xs font-bold px-2.5 py-1">
+                  <span className="w-2 h-2 rounded-full bg-[#8C003B]"></span>
                   ARRIVED · AWAITING RECEPTION
                 </div>
               ) : isInLiveQueue ? (
-                <div className="inline-flex items-center gap-1.5 bg-[#E7F5F1] border border-[#99D5C8] text-[#087F6C] text-xs font-bold px-2.5 py-1">
-                  <span className="w-2 h-2 rounded-full bg-[#087F6C]"></span>
+                <div className="inline-flex items-center gap-1.5 bg-[#FCEBF2] border border-[#E9B8CC] text-[#8C003B] text-xs font-bold px-2.5 py-1">
+                  <span className="w-2 h-2 rounded-full bg-[#8C003B]"></span>
                   IN QUEUE · {appointment.queueToken || '—'}
                 </div>
               ) : (
@@ -207,7 +207,7 @@ export const P10ClinicActivity: React.FC = () => {
             {isBookedUnchecked && (
               <div className="bg-[#F7F8F7] border border-[#E5E7E6] p-3 mb-3 text-xs text-[#3D4541] space-y-1">
                 <p className="font-semibold text-[#111111] flex items-center gap-1.5">
-                  <span className="material-symbols-outlined text-[16px] text-[#087F6C]">schedule</span>
+                  <span className="material-symbols-outlined text-[16px] text-[#8C003B]">schedule</span>
                   <span>Scheduled for {appointment.time} today</span>
                 </p>
                 <p className="text-[11px] text-[#66706B] leading-relaxed">
@@ -217,8 +217,8 @@ export const P10ClinicActivity: React.FC = () => {
             )}
 
             {isArrivedAwaitingDesk && (
-              <div className="bg-[#E7F5F1] border border-[#99D5C8] p-3 mb-3 text-xs text-[#066A5A] space-y-1">
-                <p className="font-semibold text-[#087F6C] flex items-center gap-1.5">
+              <div className="bg-[#FCEBF2] border border-[#E9B8CC] p-3 mb-3 text-xs text-[#AB0048] space-y-1">
+                <p className="font-semibold text-[#8C003B] flex items-center gap-1.5">
                   <span className="material-symbols-outlined text-[16px]">how_to_reg</span>
                   <span>Reception has been notified</span>
                 </p>
@@ -229,7 +229,7 @@ export const P10ClinicActivity: React.FC = () => {
             )}
 
             {justArrived ? (
-              <div className="bg-[#E7F5F1] border border-[#99D5C8] p-3 text-xs text-[#087F6C] font-semibold flex items-center gap-2">
+              <div className="bg-[#FCEBF2] border border-[#E9B8CC] p-3 text-xs text-[#8C003B] font-semibold flex items-center gap-2">
                 <span className="material-symbols-outlined text-[18px]">check_circle</span>
                 <span>Arrival recorded. Directing to queue status...</span>
               </div>
@@ -241,7 +241,7 @@ export const P10ClinicActivity: React.FC = () => {
                 </div>
                 <button
                   onClick={handleArrive}
-                  className="bg-[#087F6C] hover:bg-[#066354] text-white font-bold text-xs px-3.5 py-2 transition-colors flex items-center gap-1 shadow-2xs shrink-0 cursor-pointer"
+                  className="bg-[#8C003B] hover:bg-[#066354] text-white font-bold text-xs px-3.5 py-2 transition-colors flex items-center gap-1 shadow-2xs shrink-0 cursor-pointer"
                 >
                   <span className="material-symbols-outlined text-[16px]">location_on</span>
                   <span>I've arrived</span>
@@ -249,10 +249,10 @@ export const P10ClinicActivity: React.FC = () => {
               </div>
             ) : isInLiveQueue ? (
               <div className="pt-2.5 border-t border-[#E5E7E6] flex items-center justify-between">
-                <span className="text-xs font-medium text-[#087F6C]">You are in the live queue</span>
+                <span className="text-xs font-medium text-[#8C003B]">You are in the live queue</span>
                 <button
                   onClick={() => setPatientScreen('P18_QUEUE')}
-                  className="text-xs font-bold text-[#087F6C] hover:underline flex items-center gap-0.5 cursor-pointer"
+                  className="text-xs font-bold text-[#8C003B] hover:underline flex items-center gap-0.5 cursor-pointer"
                 >
                   <span>View My Queue Status</span>
                   <span className="material-symbols-outlined text-[16px]">arrow_forward</span>
@@ -260,10 +260,10 @@ export const P10ClinicActivity: React.FC = () => {
               </div>
             ) : (
               <div className="pt-2.5 border-t border-[#E5E7E6] flex items-center justify-between">
-                <span className="text-xs font-medium text-[#087F6C]">Waiting for reception check-in</span>
+                <span className="text-xs font-medium text-[#8C003B]">Waiting for reception check-in</span>
                 <button
                   onClick={() => setPatientScreen('P18_QUEUE')}
-                  className="text-xs font-bold text-[#087F6C] hover:underline flex items-center gap-0.5 cursor-pointer"
+                  className="text-xs font-bold text-[#8C003B] hover:underline flex items-center gap-0.5 cursor-pointer"
                 >
                   <span>View status</span>
                   <span className="material-symbols-outlined text-[16px]">arrow_forward</span>
@@ -277,10 +277,10 @@ export const P10ClinicActivity: React.FC = () => {
         <div className="border border-[#D8DCD9] p-5 bg-[#F7F8F7]">
           <div className="flex items-center justify-between pb-3 border-b border-[#E5E7E6] mb-4">
             <span className="text-xs font-bold tracking-wider uppercase text-[#66706B] flex items-center gap-1.5">
-              <span className="material-symbols-outlined text-[18px] text-[#087F6C]">pulse_alert</span>
+              <span className="material-symbols-outlined text-[18px] text-[#8C003B]">pulse_alert</span>
               <span>Now Serving</span>
             </span>
-            <span className="text-[11px] font-semibold text-[#087F6C] bg-[#E7F5F1] px-2 py-0.5 border border-[#99D5C8]">
+            <span className="text-[11px] font-semibold text-[#8C003B] bg-[#FCEBF2] px-2 py-0.5 border border-[#E9B8CC]">
               Live Facility Status
             </span>
           </div>
@@ -368,7 +368,7 @@ export const P10ClinicActivity: React.FC = () => {
           )}
 
           <div className="mt-3 pt-2.5 border-t border-[#E5E7E6] flex items-center justify-between text-[11px] text-[#66706B]">
-            <span className="flex items-center gap-1 text-[#087F6C] font-semibold">
+            <span className="flex items-center gap-1 text-[#8C003B] font-semibold">
               <span className="material-symbols-outlined text-[15px]">verified_user</span>
               <span>Student identities protected</span>
             </span>
@@ -380,7 +380,7 @@ export const P10ClinicActivity: React.FC = () => {
         <div className="border border-[#D8DCD9] p-4 bg-white">
           <div className="flex items-center justify-between mb-3">
             <h2 className="text-xs font-bold text-[#111111] uppercase tracking-wider flex items-center gap-1.5">
-              <span className="material-symbols-outlined text-[16px] text-[#087F6C]">meeting_room</span>
+              <span className="material-symbols-outlined text-[16px] text-[#8C003B]">meeting_room</span>
               <span>Active Consultation Rooms</span>
             </h2>
             <span className="text-xs font-medium text-[#66706B]">
@@ -402,7 +402,7 @@ export const P10ClinicActivity: React.FC = () => {
                       <span className="text-xs font-bold text-[#111111]">{room.room}</span>
                       <span className={`text-[10px] font-semibold px-2 py-0.5 ${
                         room.status === 'in-consultation' 
-                          ? 'bg-[#E7F5F1] text-[#087F6C] border border-[#99D5C8]' 
+                          ? 'bg-[#FCEBF2] text-[#8C003B] border border-[#E9B8CC]' 
                           : 'bg-[#F0F2F1] text-[#66706B] border border-[#D8DCD9]'
                       }`}>
                         {room.status === 'in-consultation' ? 'In Consultation' : 'Available'}
@@ -431,7 +431,7 @@ export const P10ClinicActivity: React.FC = () => {
         {/* Arrival Guidance Card */}
         <div className="border border-[#D8DCD9] p-4 bg-white">
           <h2 className="text-xs font-bold text-[#111111] uppercase tracking-wider mb-2 flex items-center gap-1.5">
-            <span className="material-symbols-outlined text-[16px] text-[#087F6C]">schedule</span>
+            <span className="material-symbols-outlined text-[16px] text-[#8C003B]">schedule</span>
             <span>Arrival Recommendations</span>
           </h2>
           <div className="text-xs text-[#3D4541] space-y-2 leading-relaxed">
@@ -441,7 +441,7 @@ export const P10ClinicActivity: React.FC = () => {
                 : 'Plan to arrive 15 minutes before your scheduled appointment time.'}
             </p>
             <ul className="list-disc pl-4 space-y-1 text-[#66706B] text-[11px]">
-              <li>Carry your valid KNUST Student ID Card for verification at reception.</li>
+              <li>Carry your valid USTED Student ID Card for verification at reception.</li>
               <li>Wait comfortably in nearby shaded campus areas until 15 minutes before your slot.</li>
               <li>Urgent triage emergencies take clinical precedence over scheduled appointments.</li>
             </ul>
@@ -451,8 +451,8 @@ export const P10ClinicActivity: React.FC = () => {
         {/* Footer info & sync notice */}
         <div className="flex items-center justify-between text-[11px] text-[#8A948F] pt-2 border-t border-[#E5E7E6]">
           <span className="flex items-center gap-1">
-            <span className="material-symbols-outlined text-[14px] text-[#087F6C]">sync</span>
-            <span>YɛnCare · KNUST Students' Clinic queue</span>
+            <span className="material-symbols-outlined text-[14px] text-[#8C003B]">sync</span>
+            <span>YɛnCare · USTED Kumasi Campus Clinic queue</span>
           </span>
           <button 
             onClick={() => setClinicActivityOverride(clinicActivityOverride === 'normal' ? 'unavailable' : 'normal')}

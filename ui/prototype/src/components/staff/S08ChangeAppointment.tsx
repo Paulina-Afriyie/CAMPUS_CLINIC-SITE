@@ -64,8 +64,8 @@ export const S08ChangeAppointment: React.FC = () => {
       </div>
 
       {submitted ? (
-        <div className="bg-white border-2 border-[#087F6C] p-6 md:p-8 text-center space-y-4 shadow-xs">
-          <div className="w-12 h-12 bg-[#E7F5F1] text-[#087F6C] rounded-full mx-auto flex items-center justify-center">
+        <div className="bg-white border-2 border-[#8C003B] p-6 md:p-8 text-center space-y-4 shadow-xs">
+          <div className="w-12 h-12 bg-[#FCEBF2] text-[#8C003B] rounded-full mx-auto flex items-center justify-center">
             <span className="material-symbols-outlined text-2xl">check</span>
           </div>
 
@@ -134,8 +134,8 @@ export const S08ChangeAppointment: React.FC = () => {
                         isCurrent
                           ? 'bg-[#F0F2F1] text-[#A0AEC0] border-[#E2E8F0] cursor-not-allowed'
                           : isSelected
-                          ? 'bg-[#087F6C] text-white border-[#087F6C] font-bold shadow-xs'
-                          : 'bg-white text-[#111111] border-[#D8DCD9] hover:border-[#087F6C]'
+                          ? 'bg-[#8C003B] text-white border-[#8C003B] font-bold shadow-xs'
+                          : 'bg-white text-[#111111] border-[#D8DCD9] hover:border-[#8C003B]'
                       }`}
                     >
                       {time}
@@ -156,7 +156,7 @@ export const S08ChangeAppointment: React.FC = () => {
                 onChange={(e) => setReason(e.target.value)}
                 rows={3}
                 required
-                className="w-full px-3.5 py-2.5 text-xs font-normal text-[#111111] border border-[#C8CDCA] focus:border-[#087F6C] focus:ring-1 focus:ring-[#087F6C] focus:outline-none"
+                className="w-full px-3.5 py-2.5 text-xs font-normal text-[#111111] border border-[#C8CDCA] focus:border-[#8C003B] focus:ring-1 focus:ring-[#8C003B] focus:outline-none"
               />
             </div>
 

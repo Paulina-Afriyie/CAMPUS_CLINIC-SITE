@@ -144,7 +144,7 @@ describe('request ids and security headers', () => {
     const { url } = await client({
       appointmentService: {
         createAppointment: async () => {
-          throw new Error('mongo exploded');
+          throw new Error('db exploded');
         },
       },
     });

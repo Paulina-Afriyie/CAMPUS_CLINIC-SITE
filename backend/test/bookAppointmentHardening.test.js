@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { afterEach, describe, it } from 'node:test';
-import mongoose from 'mongoose';
+import { generateRecordId } from '../src/db/connection.js';
 
 import { Appointment } from '../src/models/Appointment.js';
 import { Patient } from '../src/models/Patient.js';
@@ -17,12 +17,12 @@ import {
   STUDENT_INDEX_REQUIRED_MESSAGE,
 } from '../src/services/bookAppointment.js';
 
-const oid = () => new mongoose.Types.ObjectId();
+const oid = () => generateRecordId();
 
 const CLINICIAN_ID = oid();
 const ROOM_ID = oid();
 const PATIENT_ID = oid();
-const DEFAULT_STUDENT_INDEX = '20600001';
+const DEFAULT_STUDENT_INDEX = '2060000100';
 
 // The verified identity the route passes for a reception-desk walk-in.
 const AS_RECEPTION = { staff: { staffId: 'stf_01', role: 'RECEPTIONIST' } };
@@ -51,7 +51,7 @@ function basePayload(overrides = {}) {
 
 /**
  * Replaces the model calls `createAppointment` makes with an in-memory stand-in
- * whose slot claim is atomic in the same way Mongo's is: the first writer wins.
+ * whose slot claim is atomic in the same way SQLite's is: the first writer wins.
  *
  * @param {{ catalogSlot?: boolean, existingAppointment?: boolean, existingAppointments?: object[], slotDate?: string, slotTime?: string }} [options]
  *   `slotDate` / `slotTime` are the catalog slot record's own date and start time
@@ -92,7 +92,7 @@ function stubModels({
   const state = { created: [], claims: 0, released: 0, countQueries: [] };
   const mockAppointments = [...existingAppointments];
 
-  /** The subset of Mongo matching the booking cap's count query uses. */
+  /** The subset of query filtering the booking cap's count query uses. */
   const matchesQuery = (app, query) => {
     if (query.patientId !== undefined) {
       const ids = query.patientId?.$in ?? [query.patientId];
@@ -273,7 +273,7 @@ describe('clinic opening hours are enforced server-side', () => {
       assert.equal(err.name, 'ValidationError');
       assert.equal(err.status, 400);
       assert.match(err.message, /Monday to Friday, 08:00–16:00/);
-      assert.match(err.message, /KNUST Students' Clinic/);
+      assert.match(err.message, /USTED Kumasi Campus Clinic/);
     }
   });
 
@@ -346,7 +346,7 @@ describe('student booking cap policy (Issue B)', () => {
     stubs = null;
   });
 
-  const STUDENT_INDEX = '20612345';
+  const STUDENT_INDEX = '2061234500';
 
   it('counts active non-completed, non-cancelled bookings per studentIndex on future dates', async () => {
     const existing = [
@@ -504,7 +504,7 @@ describe('walk-ins require a verified reception or admin identity', () => {
     stubs = null;
   });
 
-  const STUDENT_INDEX = '20612345';
+  const STUDENT_INDEX = '2061234500';
 
   /** A student who already holds the maximum number of active bookings. */
   function stubCappedStudent() {
@@ -636,7 +636,7 @@ describe('already-started slots are refused before claiming', () => {
   // Wednesday 2026-09-16, 10:20 Accra.
   const DURING_CLINIC = new Date('2026-09-16T10:20:00Z');
   const STARTED_MESSAGE = 'That time slot has already started. Please choose a later slot.';
-  const STUDENT_INDEX = '20612345';
+  const STUDENT_INDEX = '2061234500';
 
   function assertStartedSlot(err) {
     assert.equal(err.name, 'ValidationError');
@@ -773,9 +773,9 @@ describe('student index is resolved from the Patient record (online bookings)', 
     stubs = null;
   });
 
-  const STUDENT_A = { _id: PATIENT_ID, studentIndex: '20611111' };
+  const STUDENT_A = { _id: PATIENT_ID, studentIndex: '2061111100' };
   const OTHER_PATIENT_ID = oid();
-  const OTHER_INDEX = '20622222';
+  const OTHER_INDEX = '2062222200';
   const active = (patientId, day) => ({
     _id: oid(),
     patientId,
@@ -817,7 +817,7 @@ describe('student index is resolved from the Patient record (online bookings)', 
     stubPatients({ _id: PATIENT_ID, fullName: 'No Index' });
 
     await assert.rejects(
-      () => createAppointment(basePayload({ studentIndex: '20611111' }), { now: NOW }),
+      () => createAppointment(basePayload({ studentIndex: '2061111100' }), { now: NOW }),
       assertIndexRequired,
     );
     assert.equal(stubs.state.created.length, 0);

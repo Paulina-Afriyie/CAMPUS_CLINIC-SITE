@@ -16,6 +16,13 @@ build/
 .env.*
 !.env.example
 
+# Database files (SQLite local state)
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+*.db
+backend/data/
+
 # Logs
 npm-debug.log*
 yarn-debug.log*
@@ -40,6 +47,7 @@ Thumbs.db
 *.tmp
 
 *.docx
+!docs/submission/word/*.docx
 
 # Playwright
 /test-results/

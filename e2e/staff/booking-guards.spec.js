@@ -1,5 +1,4 @@
 import { expect, test } from '@playwright/test';
-import { ObjectId } from 'mongodb';
 import { RECEPTIONIST } from '../helpers/auth-helper.js';
 import { accraParts } from '../../backend/src/lib/accraTime.js';
 import {
@@ -11,6 +10,7 @@ import {
   FIXTURE_TAG,
   getDb,
   getSlot,
+  newRecordId,
   staffToken,
 } from '../helpers/db-helper.js';
 
@@ -19,7 +19,7 @@ const API = 'http://localhost:4000/api';
 const MESSAGES = {
   walkInStaffOnly: 'Walk-ins can only be created by reception staff.',
   slotStarted: 'That time slot has already started. Please choose a later slot.',
-  indexRequired: 'A KNUST student index is required to book online. Please see reception.',
+  indexRequired: 'A USTED student index is required to book online. Please see reception.',
   cap: 'You have reached the maximum of 2 active appointments. Please complete or cancel existing visits.',
 };
 
@@ -51,14 +51,14 @@ async function hospital() {
     db.collection('clinicians').findOne({ name: 'Dr. Kwame Boateng', clinicSite: 'knust-hospital' }),
     db.collection('rooms').findOne({ name: 'OPD Room 1', clinicSite: 'knust-hospital' }),
   ]);
-  if (!clinician || !room) throw new Error('Seed data missing: KNUST Hospital clinician/room');
+  if (!clinician || !room) throw new Error('Seed data missing: USTED-Mampong Campus Clinic clinician/room');
   return { clinician, room };
 }
 
 async function insertPatient({ digits, studentIndex = null }) {
   const db = await getDb();
   const now = new Date();
-  const _id = new ObjectId();
+  const _id = newRecordId();
   await db.collection('patients').insertOne({
     _id,
     fullName: `Booking Guard ${digits}`,
@@ -76,7 +76,7 @@ async function insertActiveAppointment({ patientId, referenceCode, date, time })
   const db = await getDb();
   const { clinician, room } = await hospital();
   const now = new Date();
-  const _id = new ObjectId();
+  const _id = newRecordId();
   await db.collection('appointments').insertOne({
     _id,
     referenceCode,
@@ -111,7 +111,7 @@ async function hospitalSlot({ date, time: desired }) {
     });
     if (!taken && m % 30 !== 0) {
       const now = new Date();
-      const _id = new ObjectId();
+      const _id = newRecordId();
       await db.collection('time_slots').insertOne({
         _id,
         clinicianId: clinician._id,
@@ -136,7 +136,7 @@ async function hospitalSlot({ date, time: desired }) {
       h += 1;
     }
   }
-  throw new Error(`no free KNUST Hospital slot near ${desired} on ${date}`);
+  throw new Error(`no free USTED-Mampong Campus Clinic slot near ${desired} on ${date}`);
 }
 
 async function studentsSlot({ date, time }) {
@@ -250,14 +250,14 @@ test.describe('booking guards (API)', () => {
     expect(String(accepted.json.timeSlotId)).toBe(String(later._id));
   });
 
-  test("3 · Students' Clinic online bookings need an index on the patient record; KNUST Hospital does not", async ({ request }, testInfo) => {
+  test("3 · USTED Kumasi Campus Clinic online bookings need an index on the patient record; USTED-Mampong Campus Clinic does not", async ({ request }, testInfo) => {
     const repeat = testInfo.repeatEachIndex % 10;
     const patientId = await insertPatient({ digits: uniqueDigits(testInfo, 3) });
 
     const clinicSlot = await studentsSlot({ date: nextWeekday(), time: `10:${pad(5 + repeat * 5)}` });
     const refused = await book(
       request,
-      bookingBody(clinicSlot, { patientId, clinicSite: 'students-clinic', studentIndex: '20699991' }),
+      bookingBody(clinicSlot, { patientId, clinicSite: 'students-clinic', studentIndex: '2069999100' }),
     );
     expect(refused.status).toBe(400);
     expect(refused.json.error).toBe(MESSAGES.indexRequired);
@@ -272,7 +272,7 @@ test.describe('booking guards (API)', () => {
     const repeat = testInfo.repeatEachIndex % 10;
     const day = nextWeekday();
 
-    const atCap = await insertPatient({ digits: uniqueDigits(testInfo, 4, 0), studentIndex: `2068${uniqueDigits(testInfo, 4, 0)}0` });
+    const atCap = await insertPatient({ digits: uniqueDigits(testInfo, 4, 0), studentIndex: `206800${uniqueDigits(testInfo, 4, 0)}0` });
     const [first] = await Promise.all([
       insertActiveAppointment({
         patientId: atCap,
@@ -289,7 +289,7 @@ test.describe('booking guards (API)', () => {
     ]);
 
     const capSlot = await studentsSlot({ date: day, time: `11:${pad(5 + repeat * 5)}` });
-    for (const extra of [{}, { studentIndex: '20699992' }, { appointmentId: String(first) }]) {
+    for (const extra of [{}, { studentIndex: '2069999200' }, { appointmentId: String(first) }]) {
       const refused = await book(request, bookingBody(capSlot, { patientId: atCap, clinicSite: 'students-clinic', ...extra }));
       expect(refused.status, JSON.stringify(extra)).toBe(409);
       expect(refused.json.error).toBe(MESSAGES.cap);
@@ -297,7 +297,7 @@ test.describe('booking guards (API)', () => {
     expect((await getSlot(capSlot._id)).isBooked).toBe(false);
     expect(await appointmentsFor(atCap)).toBe(2);
 
-    const belowCap = await insertPatient({ digits: uniqueDigits(testInfo, 4, 3), studentIndex: `2068${uniqueDigits(testInfo, 4, 3)}0` });
+    const belowCap = await insertPatient({ digits: uniqueDigits(testInfo, 4, 3), studentIndex: `206800${uniqueDigits(testInfo, 4, 3)}0` });
     await insertActiveAppointment({
       patientId: belowCap,
       referenceCode: `YC-8${uniqueDigits(testInfo, 4, 4)}`,

@@ -8,15 +8,17 @@ import {
 } from '../src/patients/validate.js';
 
 describe('normalizeStudentIndex', () => {
-  it('accepts prototype KNUST indexes', () => {
-    assert.equal(normalizeStudentIndex('20612345'), '20612345');
-    assert.equal(normalizeStudentIndex('20620111'), '20620111');
+  it('accepts prototype USTED 10-digit indexes', () => {
+    assert.equal(normalizeStudentIndex('2061234500'), '2061234500');
+    assert.equal(normalizeStudentIndex('2062011100'), '2062011100');
+    assert.equal(normalizeStudentIndex('5201010001'), '5201010001');
   });
 
-  it('strips spaces and requires 8 digits (MongoDB Patient schema)', () => {
-    assert.equal(normalizeStudentIndex('2061 2345'), '20612345');
+  it('strips spaces and requires 10 digits (SQLite Patient schema)', () => {
+    assert.equal(normalizeStudentIndex('2061 234500'), '2061234500');
     assert.throws(() => normalizeStudentIndex('123456'), ValidationError);
-    assert.throws(() => normalizeStudentIndex('1234567890'), ValidationError);
+    assert.throws(() => normalizeStudentIndex('12345678'), ValidationError);
+    assert.equal(normalizeStudentIndex('1234567890'), '1234567890');
   });
 
   it('rejects values that fail the P02 format check', () => {
@@ -31,13 +33,13 @@ describe('parseRegisterInput', () => {
   it('accepts frontend camelCase from registerPatient()', () => {
     const parsed = parseRegisterInput({
       fullName: 'Efua Darko',
-      studentIndex: '20620111',
+      studentIndex: '2062011100',
       phoneNumber: '024 700 1122',
       nhis: '12345678',
     });
 
     assert.equal(parsed.fullName, 'Efua Darko');
-    assert.equal(parsed.studentIndex, '20620111');
+    assert.equal(parsed.studentIndex, '2062011100');
     assert.equal(parsed.phoneNumber, '+233247001122');
     assert.equal(parsed.nhis, '12345678');
   });
@@ -45,12 +47,12 @@ describe('parseRegisterInput', () => {
   it('accepts snake_case field names from the ticket', () => {
     const parsed = parseRegisterInput({
       full_name: 'Yaw Sarpong',
-      student_index: '20620222',
+      student_index: '2062022200',
       phone_number: '0208113344',
     });
 
     assert.equal(parsed.fullName, 'Yaw Sarpong');
-    assert.equal(parsed.studentIndex, '20620222');
+    assert.equal(parsed.studentIndex, '2062022200');
     assert.equal(parsed.phoneNumber, '+233208113344');
     assert.equal(parsed.nhis, null);
   });
@@ -58,7 +60,7 @@ describe('parseRegisterInput', () => {
   it('accepts prototype patientName + phone aliases', () => {
     const parsed = parseRegisterInput({
       patientName: 'Abena Kusi',
-      studentIndex: '20620333',
+      studentIndex: '2062033300',
       phone: '0279225566',
     });
 
@@ -88,7 +90,7 @@ describe('parseRegisterInput', () => {
       () =>
         parseRegisterInput({
           fullName: 'Akosua Boateng',
-          studentIndex: '20612345',
+          studentIndex: '2061234500',
           phoneNumber: '123',
         }),
       /valid Ghana phone number/,
@@ -98,9 +100,9 @@ describe('parseRegisterInput', () => {
 
 describe('classifyIdentifier', () => {
   it('treats prototype indexes as student_index', () => {
-    assert.deepEqual(classifyIdentifier('20612345'), {
+    assert.deepEqual(classifyIdentifier('2061234500'), {
       type: 'student_index',
-      value: '20612345',
+      value: '2061234500',
     });
   });
 

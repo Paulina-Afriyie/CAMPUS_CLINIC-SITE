@@ -29,14 +29,14 @@ export default function StaffWorkstationBar({
   ];
 
   return (
-    <header className="border-b border-[#dce8df] bg-white">
+    <header className="border-b border-[#EED5DF] bg-white">
       <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-5 py-3 sm:px-8 lg:px-10">
         <div className="flex items-center gap-3">
-          <div className="flex h-9 w-9 items-center justify-center bg-[#173b3a] text-xs font-bold text-white">
+          <div className="flex h-9 w-9 items-center justify-center bg-[#66012B] text-xs font-bold text-white">
             {initials}
           </div>
           <div>
-            <p className="text-sm font-semibold text-[#173b3a]">{staff?.name}</p>
+            <p className="text-sm font-semibold text-[#66012B]">{staff?.name}</p>
             <p className="text-[10px] font-semibold uppercase tracking-wider text-[#66706B]">
               {ROLE_LABELS[staff?.role] || staff?.role}
               {staff?.assignedRoom ? ` · ${staff.assignedRoom}` : ""}
@@ -53,8 +53,8 @@ export default function StaffWorkstationBar({
                 onClick={() => onViewChange(item.id)}
                 className={`rounded-xl px-3 py-2 text-xs font-semibold ${
                   view === item.id
-                    ? "bg-[#E7F5F1] text-[#176b5f]"
-                    : "text-[#66706B] hover:bg-[#f5faf7] hover:text-[#173b3a]"
+                    ? "bg-[#FCEBF2] text-[#8C003B]"
+                    : "text-[#66706B] hover:bg-[#FDF2F6] hover:text-[#66012B]"
                 }`}
               >
                 {item.label}
@@ -67,7 +67,7 @@ export default function StaffWorkstationBar({
         <div className="flex flex-wrap items-center gap-2">
           <Link
             to="/"
-            className="rounded-xl border border-[#dce8df] px-3 py-2 text-xs font-semibold text-[#66706B] hover:text-[#173b3a]"
+            className="rounded-xl border border-[#EED5DF] px-3 py-2 text-xs font-semibold text-[#66706B] hover:text-[#66012B]"
           >
             Patient web
           </Link>

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { describe, it, mock, afterEach } from 'node:test';
-import mongoose from 'mongoose';
+import { generateRecordId } from '../src/db/connection.js';
 import {
   isAllowedStatusTransition,
   STATUS_TRANSITIONS,
@@ -17,7 +17,7 @@ import {
   advanceQueue,
 } from '../src/services/queueEngine.js';
 
-const oid = () => new mongoose.Types.ObjectId();
+const oid = () => generateRecordId();
 
 describe('queueEngine room prefix and date logic', () => {
   it('derives token prefix from explicit room tokenPrefix', () => {
@@ -95,7 +95,7 @@ describe('queue dynamic wait time calculation formula', () => {
   });
 });
 
-describe('Mongoose queue models and schema indexes', () => {
+describe('SQLite queue models and schema indexes', () => {
   it('validates queue fields on Appointment model', async () => {
     const app = new Appointment({
       patientId: oid(),
@@ -127,10 +127,8 @@ describe('Mongoose queue models and schema indexes', () => {
       queueSeqIndex,
       'Should register unique index on (roomId, queueDate, queueSequence)',
     );
-    assert.deepEqual(queueSeqIndex[1]?.partialFilterExpression, {
-      queueDate: { $type: 'string' },
-      queueSequence: { $type: 'number' },
-    });
+    assert.equal(queueSeqIndex[1]?.unique, true);
+    assert.equal(queueSeqIndex[1]?.name, 'appointments_room_day_queue_sequence_unique');
     const keys = indexes.map(([key]) => JSON.stringify(key));
     assert.ok(
       keys.includes(JSON.stringify({ roomId: 1, appointmentDate: 1, status: 1 })),

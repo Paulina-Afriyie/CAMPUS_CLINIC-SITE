@@ -1,4 +1,3 @@
-import mongoose from 'mongoose';
 import {
   APPOINTMENT_STATUSES,
   BOOKING_TYPES,
@@ -11,149 +10,118 @@ import {
   VISIT_TYPES,
   isAllowedStatusTransition,
 } from '../db/constants.js';
+import { createSqliteModel } from '../db/sqliteModel.js';
+import { TABLE_SPECS } from '../db/tables.js';
 import { allocateReferenceCode, normalizeReferenceInput } from '../utils/referenceCode.js';
 
-const appointmentSchema = new mongoose.Schema(
-  {
+const appointmentTable = TABLE_SPECS.find((t) => t.name === 'appointments');
+
+export const Appointment = createSqliteModel({
+  name: 'Appointment',
+  tableName: 'appointments',
+  fields: {
     referenceCode: {
-      type: String,
+      type: 'string',
       uppercase: true,
       match: [REFERENCE_CODE_PATTERN, 'referenceCode must look like YC-4821'],
     },
     patientId: {
-      type: mongoose.Schema.Types.ObjectId,
+      type: 'id',
       ref: 'Patient',
       required: [true, 'patientId is required'],
     },
     clinicianId: {
-      type: mongoose.Schema.Types.ObjectId,
+      type: 'id',
       ref: 'Clinician',
       required: [true, 'clinicianId is required'],
     },
     roomId: {
-      type: mongoose.Schema.Types.ObjectId,
+      type: 'id',
       ref: 'Room',
       required: [true, 'roomId is required'],
     },
     timeSlotId: {
-      type: mongoose.Schema.Types.ObjectId,
+      type: 'id',
       ref: 'TimeSlot',
       default: null,
     },
     clinicSite: {
-      type: String,
+      type: 'string',
       required: [true, 'clinicSite is required'],
       enum: CLINIC_SITES,
     },
     visitType: {
-      type: String,
+      type: 'string',
       required: [true, 'visitType is required'],
       enum: VISIT_TYPES,
     },
     bookingType: {
-      type: String,
+      type: 'string',
       enum: BOOKING_TYPES,
       default: 'BOOKED',
     },
     status: {
-      type: String,
+      type: 'string',
       enum: APPOINTMENT_STATUSES,
       default: 'BOOKED',
     },
     appointmentDate: {
-      type: String,
+      type: 'string',
       required: [true, 'appointmentDate is required'],
       match: [DATE_PATTERN, 'appointmentDate must be YYYY-MM-DD'],
     },
     appointmentTime: {
-      type: String,
+      type: 'string',
       required: [true, 'appointmentTime is required'],
       match: [TIME_PATTERN, 'appointmentTime must be HH:mm'],
     },
     queueToken: {
-      type: String,
+      type: 'string',
       trim: true,
-      default: undefined,
     },
     queueDate: {
-      type: String,
+      type: 'string',
       match: [DATE_PATTERN, 'queueDate must be YYYY-MM-DD'],
     },
     queueSequence: {
-      type: Number,
+      type: 'number',
       min: 1,
     },
     estimatedWaitMinutes: {
-      type: Number,
+      type: 'number',
       default: 0,
       min: 0,
     },
-    checkInTime: { type: Date, default: null },
-    calledTime: { type: Date, default: null },
-    completedTime: { type: Date, default: null },
-    cancelledTime: { type: Date, default: null },
-    cancelReason: { type: String, trim: true },
-    staffChangeReason: { type: String, trim: true },
-    staffChangedTime: { type: String, trim: true },
-    reminderSentAt: { type: Date, default: null },
-    notes: { type: String, trim: true },
+    checkInTime: { type: 'date', default: null },
+    calledTime: { type: 'date', default: null },
+    completedTime: { type: 'date', default: null },
+    cancelledTime: { type: 'date', default: null },
+    cancelReason: { type: 'string', trim: true },
+    staffChangeReason: { type: 'string', trim: true },
+    staffChangedTime: { type: 'string', trim: true },
+    reminderSentAt: { type: 'date', default: null },
+    notes: { type: 'string', trim: true },
     verificationStatus: {
-      type: String,
+      type: 'string',
       enum: VERIFICATION_STATUSES,
       default: 'PENDING',
-      index: true,
     },
-    verifiedAt: { type: Date, default: null },
-    verifiedBy: { type: String, trim: true, default: null },
+    verifiedAt: { type: 'date', default: null },
+    verifiedBy: { type: 'string', trim: true, default: null },
     verifiedByStaffId: {
-      type: mongoose.Schema.Types.ObjectId,
+      type: 'id',
       ref: 'StaffUser',
       default: null,
     },
     verificationMethod: {
-      type: String,
+      type: 'string',
       enum: VERIFICATION_METHODS,
       default: null,
     },
-    verificationFailureReason: { type: String, trim: true, default: null },
+    verificationFailureReason: { type: 'string', trim: true, default: null },
   },
-  { timestamps: true, collection: 'appointments' },
-);
-
-appointmentSchema.index({ referenceCode: 1 }, { unique: true, name: 'appointments_reference_unique' });
-appointmentSchema.index(
-  { clinicianId: 1, appointmentDate: 1, appointmentTime: 1 },
-  {
-    unique: true,
-    name: 'appointments_clinician_active_slot_unique',
-    partialFilterExpression: {
-      status: { $in: ['BOOKED', 'CHECKED_IN', 'WAITING', 'CALLED', 'COMPLETED'] },
-    },
-  },
-);
-appointmentSchema.index(
-  { appointmentDate: 1, clinicSite: 1, status: 1 },
-  { name: 'appointments_day_site_status' },
-);
-appointmentSchema.index({ patientId: 1, appointmentDate: -1 }, { name: 'appointments_patient_date' });
-appointmentSchema.index({ clinicianId: 1, appointmentDate: 1 }, { name: 'appointments_clinician_date' });
-appointmentSchema.index({ timeSlotId: 1 }, { sparse: true, name: 'appointments_timeslot' });
-appointmentSchema.index(
-  { roomId: 1, queueDate: 1, queueSequence: 1 },
-  {
-    unique: true,
-    name: 'appointments_room_day_queue_sequence_unique',
-    partialFilterExpression: {
-      queueDate: {$type: 'string'},
-      queueSequence: {$type: 'number'},
-
-    }
-  },
-);
-appointmentSchema.index(
-  { roomId: 1, appointmentDate: 1, status: 1 },
-  { name: 'appointments_room_date_status' },
-);
+  indexes: appointmentTable.indexes.map((idx) => [idx.keys, idx.options]),
+});
 
 function stampStatusTimes(doc) {
   const now = new Date();
@@ -179,7 +147,7 @@ function stampStatusTimes(doc) {
 }
 
 async function assertRefsExist(doc) {
-  if (doc.constructor.db?.readyState !== 1) return;
+  if (Appointment.db?.readyState !== 1) return;
 
   const { Patient } = await import('./Patient.js');
   const { Clinician } = await import('./Clinician.js');
@@ -204,14 +172,14 @@ async function assertRefsExist(doc) {
   }
 }
 
-appointmentSchema.pre('validate', async function allocateCode() {
+Appointment.pre('validate', async function allocateCode() {
   if (!this.referenceCode) {
-    this.referenceCode = await allocateReferenceCode(this.constructor);
+    this.referenceCode = await allocateReferenceCode(Appointment);
   }
 });
 
-appointmentSchema.pre('save', async function enforceIntegrity() {
-  if (!this.isNew && this.isModified('status') && this._originalStatus) {
+Appointment.pre('save', async function enforceIntegrity() {
+  if (!this._isNew && this.isModified('status') && this._originalStatus) {
     if (!isAllowedStatusTransition(this._originalStatus, this.status)) {
       throw new Error(`Illegal status transition: ${this._originalStatus} → ${this.status}`);
     }
@@ -221,12 +189,12 @@ appointmentSchema.pre('save', async function enforceIntegrity() {
   await assertRefsExist(this);
 });
 
-appointmentSchema.post('init', function rememberStatus() {
+Appointment.post('init', function rememberStatus() {
   this._originalStatus = this.status;
 });
 
-appointmentSchema.post('save', async function syncSlot(doc) {
-  if (doc.constructor.db?.readyState !== 1 || !doc.timeSlotId) return;
+Appointment.post('save', async function syncSlot(doc) {
+  if (Appointment.db?.readyState !== 1 || !doc.timeSlotId) return;
 
   const { TimeSlot } = await import('./TimeSlot.js');
   const released = doc.status === 'CANCELLED' || doc.status === 'NO_SHOW';
@@ -240,7 +208,7 @@ appointmentSchema.post('save', async function syncSlot(doc) {
 });
 
 async function releaseLinkedSlot() {
-  if (this.timeSlotId && this.constructor.db?.readyState === 1) {
+  if (this.timeSlotId && Appointment.db?.readyState === 1) {
     const { TimeSlot } = await import('./TimeSlot.js');
     await TimeSlot.updateOne(
       { _id: this.timeSlotId },
@@ -249,10 +217,10 @@ async function releaseLinkedSlot() {
   }
 }
 
-appointmentSchema.pre('deleteOne', { document: true, query: false }, releaseLinkedSlot);
-appointmentSchema.pre('findOneAndDelete', async function releaseFromQuery() {
-  if (this.model.db?.readyState !== 1) return;
-  const doc = await this.model.findOne(this.getFilter()).lean();
+Appointment.pre('deleteOne', releaseLinkedSlot);
+Appointment.pre('findOneAndDelete', async function releaseFromQuery() {
+  if (Appointment.db?.readyState !== 1) return;
+  const doc = await Appointment.findOne(this.getFilter()).lean();
   if (!doc?.timeSlotId) return;
   const { TimeSlot } = await import('./TimeSlot.js');
   await TimeSlot.updateOne(
@@ -261,7 +229,7 @@ appointmentSchema.pre('findOneAndDelete', async function releaseFromQuery() {
   );
 });
 
-appointmentSchema.statics.findByReference = function findByReference(referenceCode) {
+Appointment.findByReference = function findByReference(referenceCode) {
   return this.findOne({ referenceCode: normalizeReferenceInput(referenceCode) })
     .populate('patientId')
     .populate({ path: 'clinicianId', populate: { path: 'roomId' } })
@@ -269,22 +237,10 @@ appointmentSchema.statics.findByReference = function findByReference(referenceCo
     .populate('timeSlotId');
 };
 
-appointmentSchema.statics.populateQueue = function populateQueue(query) {
+Appointment.populateQueue = function populateQueue(query) {
   return this.find(query)
     .populate('patientId', 'fullName phone studentIndex')
     .populate('clinicianId', 'name title specialty roomId')
     .populate('roomId', 'name clinicSite')
     .sort({ appointmentTime: 1, createdAt: 1 });
 };
-
-appointmentSchema.set('toJSON', {
-  virtuals: true,
-  versionKey: false,
-  transform(_doc, ret) {
-    ret.id = String(ret._id);
-    return ret;
-  },
-});
-
-export const Appointment =
-  mongoose.models.Appointment || mongoose.model('Appointment', appointmentSchema);

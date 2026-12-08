@@ -1,12 +1,12 @@
 import assert from 'node:assert/strict';
 import { afterEach, beforeEach, describe, it, mock } from 'node:test';
-import mongoose from 'mongoose';
+import { generateRecordId } from '../src/db/connection.js';
 import { Appointment, QueueCounter, TimeSlot } from '../src/models/index.js';
 import { accraTodayIso } from '../src/lib/accraTime.js';
 import { markPatientArrived, updateAppointmentStatus } from '../src/services/appointmentOps.js';
 import { ValidationError } from '../src/patients/errors.js';
 
-const oid = () => new mongoose.Types.ObjectId();
+const oid = () => generateRecordId();
 
 const PINNED_NOW = new Date('2026-09-16T10:30:00Z');
 

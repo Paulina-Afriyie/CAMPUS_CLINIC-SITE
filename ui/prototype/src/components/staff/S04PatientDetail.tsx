@@ -63,7 +63,7 @@ export const S04PatientDetail: React.FC = () => {
       <div className="bg-white border border-[#D8DCD9] p-6 md:p-8 space-y-6 shadow-xs">
         <div>
           <span className="text-[10px] font-semibold uppercase tracking-wider text-[#66706B] block mb-1">
-            KNUST student clinical record
+            USTED student clinical record
           </span>
           <h1 className="text-2xl font-bold tracking-tight text-[#111111]">
             {app.patientName}
@@ -81,9 +81,9 @@ export const S04PatientDetail: React.FC = () => {
         />
 
         {isArrived && (
-          <div className="p-3 bg-[#E7F5F1] border border-[#99D5C8] text-xs">
-            <div className="font-bold text-[#087F6C] mb-0.5">Student has arrived and is waiting at the desk</div>
-            <p className="text-[#066A5A]">
+          <div className="p-3 bg-[#FCEBF2] border border-[#E9B8CC] text-xs">
+            <div className="font-bold text-[#8C003B] mb-0.5">Student has arrived and is waiting at the desk</div>
+            <p className="text-[#AB0048]">
               Verify the reference code against their SMS, then check them into the live queue.
             </p>
           </div>
@@ -112,7 +112,7 @@ export const S04PatientDetail: React.FC = () => {
           <div className="p-3.5 bg-[#F7F8F7] flex justify-between items-center">
             <span className="text-[#66706B] font-medium">Clinic Site</span>
             <span className="font-semibold text-[#111111]">
-              {app.clinicSite ? CLINIC_SITE_LABELS[app.clinicSite].name : "KNUST Students' Clinic"}
+              {app.clinicSite ? CLINIC_SITE_LABELS[app.clinicSite].name : "USTED Kumasi Campus Clinic"}
             </span>
           </div>
           <div className="p-3.5 bg-white flex justify-between items-center">
@@ -133,7 +133,7 @@ export const S04PatientDetail: React.FC = () => {
           </div>
           <div className="p-3.5 bg-[#F7F8F7] flex justify-between items-center">
             <span className="text-[#66706B] font-medium">Current Queue State</span>
-            <span className="font-semibold text-[#087F6C] uppercase">
+            <span className="font-semibold text-[#8C003B] uppercase">
               {app.status} {app.queueToken ? `(${app.queueToken})` : ''}
             </span>
           </div>
@@ -142,13 +142,13 @@ export const S04PatientDetail: React.FC = () => {
         {/* SMS log button */}
         <div className="flex items-center justify-between p-3 bg-[#F7F8F7] border border-[#D8DCD9]">
           <div className="flex items-center gap-2">
-            <span className="material-symbols-outlined text-[18px] text-[#087F6C]">sms</span>
+            <span className="material-symbols-outlined text-[18px] text-[#8C003B]">sms</span>
             <span className="text-xs font-semibold text-[#111111]">Simulated SMS History</span>
           </div>
           <button
             type="button"
             onClick={() => setShowSmsModal(true)}
-            className="text-xs font-semibold text-[#087F6C] hover:underline cursor-pointer"
+            className="text-xs font-semibold text-[#8C003B] hover:underline cursor-pointer"
           >
             View SMS Messages &rarr;
           </button>
@@ -241,7 +241,7 @@ export const S04PatientDetail: React.FC = () => {
           <div className="pt-2 flex justify-between items-center text-xs">
             <button
               onClick={() => setStaffScreen('S05_LIVE_QUEUE')}
-              className="font-semibold text-[#087F6C] hover:underline cursor-pointer flex items-center gap-1"
+              className="font-semibold text-[#8C003B] hover:underline cursor-pointer flex items-center gap-1"
             >
               <span>View Live Queue</span>
               <span className="material-symbols-outlined text-[14px]">arrow_forward</span>

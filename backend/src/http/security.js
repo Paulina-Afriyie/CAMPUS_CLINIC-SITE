@@ -124,7 +124,7 @@ const PROHIBITED_KEYS = new Set(['__proto__', 'constructor', 'prototype']);
 
 /**
  * Recursively inspects and sanitizes objects or arrays, removing keys that
- * begin with '$' (MongoDB operator injection vectors like $gt, $ne, $regex)
+ * begin with '$' (query operator injection vectors like $gt, $ne, $regex)
  * or contain '.' (dotted property path injection). Also strips dangerous
  * prototype pollution keys (__proto__, constructor, prototype).
  *

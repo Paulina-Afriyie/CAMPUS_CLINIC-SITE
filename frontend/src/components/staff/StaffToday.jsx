@@ -30,12 +30,12 @@ export default function StaffToday({
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col gap-4 border-b border-[#dce8df] pb-4 lg:flex-row lg:items-end lg:justify-between">
+      <div className="flex flex-col gap-4 border-b border-[#EED5DF] pb-4 lg:flex-row lg:items-end lg:justify-between">
         <div>
           <p className="mb-1 text-[10px] font-semibold uppercase tracking-wider text-gray-500">
             Clinic Operations Dashboard
           </p>
-          <h1 className="text-3xl font-bold text-[#173b3a]">
+          <h1 className="text-3xl font-bold text-[#66012B]">
             {isSelectedToday ? "Today's Clinical Operations" : "Clinical Operations Roster"}
           </h1>
           <p className="mt-1 text-sm text-gray-500">
@@ -48,21 +48,21 @@ export default function StaffToday({
           <button
             type="button"
             onClick={onOpenWalkIn}
-            className="rounded-xl border border-[#dce8df] bg-white px-4 py-2.5 text-sm font-semibold text-[#173b3a] hover:bg-[#f5faf7]"
+            className="rounded-xl border border-[#EED5DF] bg-white px-4 py-2.5 text-sm font-semibold text-[#66012B] hover:bg-[#FDF2F6]"
           >
             + Add Walk-In
           </button>
           <button
             type="button"
             onClick={onOpenRoster}
-            className="rounded-xl border border-[#dce8df] bg-white px-4 py-2.5 text-sm font-semibold text-[#173b3a] hover:bg-[#f5faf7]"
+            className="rounded-xl border border-[#EED5DF] bg-white px-4 py-2.5 text-sm font-semibold text-[#66012B] hover:bg-[#FDF2F6]"
           >
             Roster ({metrics.total})
           </button>
           <button
             type="button"
             onClick={onOpenQueue}
-            className="rounded-xl bg-[#176b5f] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#14594f]"
+            className="rounded-xl bg-[#8C003B] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#AB0048]"
           >
             Live Queue →
           </button>
@@ -73,14 +73,14 @@ export default function StaffToday({
         {kpiCards.map((card) => (
           <div
             key={card.label}
-            className={`rounded-2xl border bg-white p-4 shadow-[0_8px_20px_rgba(23,59,58,0.04)] ${
-              card.accent ? "border-[#176b5f] bg-[#E7F5F1]/40" : "border-[#dce8df]"
+            className={`rounded-2xl border bg-white p-4 shadow-[0_8px_20px_rgba(140, 0, 59,0.04)] ${
+              card.accent ? "border-[#8C003B] bg-[#FCEBF2]/40" : "border-[#EED5DF]"
             }`}
           >
             <div className="mb-1 text-[10px] font-semibold uppercase tracking-wider text-gray-500">
               {card.label}
             </div>
-            <div className="text-3xl font-bold tabular-nums text-[#173b3a]">{card.value}</div>
+            <div className="text-3xl font-bold tabular-nums text-[#66012B]">{card.value}</div>
             <div className="mt-1 text-[10px] text-gray-500">{card.hint}</div>
           </div>
         ))}
@@ -89,22 +89,22 @@ export default function StaffToday({
       {called.length > 0 && (
         <div className="grid gap-3 sm:grid-cols-2">
           {called.map((appt) => (
-            <div key={appt.id} className="rounded-2xl border-2 border-[#176b5f] bg-[#E7F5F1]/40 p-4">
-              <p className="text-[10px] font-bold uppercase tracking-wider text-[#176b5f]">
+            <div key={appt.id} className="rounded-2xl border-2 border-[#8C003B] bg-[#FCEBF2]/40 p-4">
+              <p className="text-[10px] font-bold uppercase tracking-wider text-[#8C003B]">
                 {appt.roomName || "In consult"}
               </p>
-              <p className="mt-1 font-mono text-3xl font-bold text-[#173b3a]">
+              <p className="mt-1 font-mono text-3xl font-bold text-[#66012B]">
                 {appt.queueToken || "—"}
               </p>
-              <p className="mt-1 text-sm font-semibold text-[#173b3a]">{appt.patientName}</p>
+              <p className="mt-1 text-sm font-semibold text-[#66012B]">{appt.patientName}</p>
             </div>
           ))}
         </div>
       )}
 
       {arrivedPatients.length > 0 && (
-        <section className="rounded-2xl border border-[#99D5C8] bg-[#E7F5F1] p-4">
-          <h2 className="text-xs font-bold uppercase tracking-wider text-[#176b5f]">
+        <section className="rounded-2xl border border-[#E9B8CC] bg-[#FCEBF2] p-4">
+          <h2 className="text-xs font-bold uppercase tracking-wider text-[#8C003B]">
             Waiting at reception ({arrivedPatients.length})
           </h2>
           <div className="mt-3 space-y-2">
@@ -113,11 +113,11 @@ export default function StaffToday({
               return (
               <div
                 key={appt.id}
-                className="flex flex-col gap-3 rounded-xl border border-[#99D5C8] bg-white p-3 sm:flex-row sm:items-center sm:justify-between"
+                className="flex flex-col gap-3 rounded-xl border border-[#E9B8CC] bg-white p-3 sm:flex-row sm:items-center sm:justify-between"
               >
                 <div>
                   <div className="flex items-center gap-2">
-                    <span className="text-sm font-semibold text-[#173b3a]">{appt.patientName}</span>
+                    <span className="text-sm font-semibold text-[#66012B]">{appt.patientName}</span>
                     {appt.verificationStatus === "VERIFIED" ? (
                       <span className="rounded-full bg-emerald-100 px-2 py-0.5 text-[9px] font-bold text-emerald-800">
                         ✓ ID Verified
@@ -154,7 +154,7 @@ export default function StaffToday({
                     }}
                     disabled={updatingId === appt.id || !actionState.canQueue}
                     aria-describedby={actionState.queueNote ? `${appt.id}-today-queue-reason` : undefined}
-                    className="rounded-xl bg-[#176b5f] px-3 py-2 text-xs font-semibold uppercase tracking-wide text-white hover:bg-[#14594f] disabled:cursor-not-allowed disabled:bg-gray-200 disabled:text-gray-500"
+                    className="rounded-xl bg-[#8C003B] px-3 py-2 text-xs font-semibold uppercase tracking-wide text-white hover:bg-[#AB0048] disabled:cursor-not-allowed disabled:bg-gray-200 disabled:text-gray-500"
                   >
                     {updatingId === appt.id ? "Updating…" : "Check In to Queue"}
                   </button>
@@ -171,7 +171,7 @@ export default function StaffToday({
         </section>
       )}
 
-      <section className="rounded-2xl border border-[#dce8df] bg-white p-4">
+      <section className="rounded-2xl border border-[#EED5DF] bg-white p-4">
         <div className="mb-3 flex items-center justify-between">
           <h2 className="text-xs font-bold uppercase tracking-wider text-[#66706B]">
             Next on the roster
@@ -179,7 +179,7 @@ export default function StaffToday({
           <button
             type="button"
             onClick={onOpenRoster}
-            className="text-xs font-semibold text-[#176b5f] hover:underline"
+            className="text-xs font-semibold text-[#8C003B] hover:underline"
           >
             View all
           </button>
@@ -191,7 +191,7 @@ export default function StaffToday({
             {todayList.map((appt) => (
               <li key={appt.id} className="flex items-center justify-between gap-3 py-3">
                 <div>
-                  <p className="text-sm font-semibold text-[#173b3a]">{appt.patientName}</p>
+                  <p className="text-sm font-semibold text-[#66012B]">{appt.patientName}</p>
                   <p className="text-xs text-gray-500">
                     {appt.reference} · {appt.time} · {appt.service}
                   </p>

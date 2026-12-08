@@ -52,7 +52,7 @@ export const ProtoToolbar: React.FC = () => {
       {!isOpen && (
         <div className="flex items-center gap-2 bg-[#111111] text-white px-3.5 py-2 shadow-xl border border-[#333333] hover:border-[#555555] transition-all">
           <div className="flex items-center gap-1.5 font-semibold text-[11px] tracking-wide">
-            <span className="w-2 h-2 rounded-full bg-[#087F6C] animate-pulse"></span>
+            <span className="w-2 h-2 rounded-full bg-[#8C003B] animate-pulse"></span>
             <span className="text-[#8A948F]">YɛnCare Demo:</span>
             <span className="text-white font-bold">{activeShell === 'PATIENT' ? 'Patient Web' : 'Staff Portal'}</span>
             <span className="text-[#8A948F]">· {focused ? `${givenName} (${focused.status})` : 'No student session'}</span>
@@ -79,7 +79,7 @@ export const ProtoToolbar: React.FC = () => {
                 setActiveShell('STAFF');
                 setStaffScreen('S05_LIVE_QUEUE');
               }}
-              className="px-2 py-0.5 bg-[#E7F5F1] text-[#087F6C] text-[10px] font-bold border border-[#99D5C8] hover:bg-[#CBECE4] transition-colors cursor-pointer"
+              className="px-2 py-0.5 bg-[#FCEBF2] text-[#8C003B] text-[10px] font-bold border border-[#E9B8CC] hover:bg-[#CBECE4] transition-colors cursor-pointer"
               title="Reception checks this student into the live queue"
             >
               Staff Check In
@@ -89,7 +89,7 @@ export const ProtoToolbar: React.FC = () => {
           {focused?.status === 'WAITING' && (
             <button
               onClick={() => callPatient(focused.id, 'Room 2')}
-              className="px-2 py-0.5 bg-[#E7F5F1] text-[#087F6C] text-[10px] font-bold border border-[#99D5C8] hover:bg-[#CBECE4] transition-colors cursor-pointer"
+              className="px-2 py-0.5 bg-[#FCEBF2] text-[#8C003B] text-[10px] font-bold border border-[#E9B8CC] hover:bg-[#CBECE4] transition-colors cursor-pointer"
               title="Call this student into Room 2"
             >
               Call (Room 2)
@@ -99,7 +99,7 @@ export const ProtoToolbar: React.FC = () => {
           {focused?.status === 'CALLED' && (
             <button
               onClick={() => completeVisit(focused.id)}
-              className="px-2 py-0.5 bg-[#E7F5F1] text-[#087F6C] text-[10px] font-bold border border-[#99D5C8] hover:bg-[#CBECE4] transition-colors cursor-pointer"
+              className="px-2 py-0.5 bg-[#FCEBF2] text-[#8C003B] text-[10px] font-bold border border-[#E9B8CC] hover:bg-[#CBECE4] transition-colors cursor-pointer"
               title="Simulate doctor finishing consultation"
             >
               Complete Visit
@@ -121,9 +121,9 @@ export const ProtoToolbar: React.FC = () => {
         <div className="bg-[#111111] text-white border border-[#333333] shadow-2xl p-4 w-[94vw] max-w-[840px] max-h-[88vh] overflow-y-auto mb-1 animate-in fade-in slide-in-from-bottom-3 duration-200">
           <div className="flex items-center justify-between pb-3 border-b border-[#262626] mb-4">
             <div className="flex items-center gap-2">
-              <span className="w-2.5 h-2.5 rounded-full bg-[#087F6C]"></span>
+              <span className="w-2.5 h-2.5 rounded-full bg-[#8C003B]"></span>
               <span className="font-bold text-xs tracking-wider uppercase text-white">
-                YɛnCare · KNUST Students' Clinic · Prototype Testing Center
+                YɛnCare · USTED Campus Health Services · Prototype Testing Center
               </span>
             </div>
             <div className="flex items-center gap-2">
@@ -182,7 +182,7 @@ export const ProtoToolbar: React.FC = () => {
               <span className="text-[#8A948F]">
                 {focused ? `${givenName} (${focused.studentIndex || focused.id}):` : 'No student session:'}
               </span>
-              <span className="px-2 py-0.5 font-mono text-[10px] bg-[#222222] border border-[#333333] text-[#087F6C]">
+              <span className="px-2 py-0.5 font-mono text-[10px] bg-[#222222] border border-[#333333] text-[#8C003B]">
                 {focused ? `${focused.status}${focused.queueToken ? ` (${focused.queueToken})` : ''}` : 'Book or find'}
               </span>
               {focused?.status === 'BOOKED' && (
@@ -201,7 +201,7 @@ export const ProtoToolbar: React.FC = () => {
                     setActiveShell('STAFF');
                     setStaffScreen('S05_LIVE_QUEUE');
                   }}
-                  className="px-2 py-0.5 bg-[#E7F5F1] text-[#087F6C] text-[10px] font-bold border border-[#99D5C8] hover:bg-[#CBECE4] transition-colors cursor-pointer"
+                  className="px-2 py-0.5 bg-[#FCEBF2] text-[#8C003B] text-[10px] font-bold border border-[#E9B8CC] hover:bg-[#CBECE4] transition-colors cursor-pointer"
                 >
                   Staff Check In →
                 </button>
@@ -209,7 +209,7 @@ export const ProtoToolbar: React.FC = () => {
               {focused?.status === 'WAITING' && (
                 <button
                   onClick={() => callPatient(focused.id, 'Room 2')}
-                  className="px-2 py-0.5 bg-[#E7F5F1] text-[#087F6C] text-[10px] font-bold border border-[#99D5C8] hover:bg-[#CBECE4] transition-colors cursor-pointer"
+                  className="px-2 py-0.5 bg-[#FCEBF2] text-[#8C003B] text-[10px] font-bold border border-[#E9B8CC] hover:bg-[#CBECE4] transition-colors cursor-pointer"
                 >
                   Call Room 2 →
                 </button>
@@ -217,7 +217,7 @@ export const ProtoToolbar: React.FC = () => {
               {focused?.status === 'CALLED' && (
                 <button
                   onClick={() => completeVisit(focused.id)}
-                  className="px-2 py-0.5 bg-[#E7F5F1] text-[#087F6C] text-[10px] font-bold border border-[#99D5C8] hover:bg-[#CBECE4] transition-colors cursor-pointer"
+                  className="px-2 py-0.5 bg-[#FCEBF2] text-[#8C003B] text-[10px] font-bold border border-[#E9B8CC] hover:bg-[#CBECE4] transition-colors cursor-pointer"
                 >
                   Complete Visit →
                 </button>
@@ -234,7 +234,7 @@ export const ProtoToolbar: React.FC = () => {
               onClick={() => {
                 addWalkIn({
                   patientName: 'Kofi Mensah',
-                  studentIndex: '20698124',
+                  studentIndex: '2069812400',
                   phone: '024 111 2222',
                   visitType: 'general-opd',
                 });
@@ -310,7 +310,7 @@ export const ProtoToolbar: React.FC = () => {
                         : cState === 'poor'
                         ? 'bg-[#D69E2E] text-black'
                         : cState === 'restored'
-                        ? 'bg-[#087F6C] text-white'
+                        ? 'bg-[#8C003B] text-white'
                         : 'bg-white text-black'
                       : 'text-[#8A948F] hover:text-white'
                   }`}
@@ -333,7 +333,7 @@ export const ProtoToolbar: React.FC = () => {
                         ? 'bg-[#C53030] text-white'
                         : mode === 'unavailable'
                         ? 'bg-[#D69E2E] text-black'
-                        : 'bg-[#087F6C] text-white'
+                        : 'bg-[#8C003B] text-white'
                       : 'text-[#8A948F] hover:text-white'
                   }`}
                 >
@@ -353,49 +353,49 @@ export const ProtoToolbar: React.FC = () => {
               <div className="grid grid-cols-1 gap-1">
                 <button
                   onClick={() => { setActiveShell('PATIENT'); setPatientScreen('P01_HOME'); setIsOpen(false); }}
-                  className={`text-left p-1.5 border transition-colors cursor-pointer ${patientScreen === 'P01_HOME' && activeShell === 'PATIENT' ? 'bg-[#087F6C] text-white font-bold border-[#087F6C]' : 'border-[#333333] hover:border-[#666666] text-[#CCCCCC]'}`}
+                  className={`text-left p-1.5 border transition-colors cursor-pointer ${patientScreen === 'P01_HOME' && activeShell === 'PATIENT' ? 'bg-[#8C003B] text-white font-bold border-[#8C003B]' : 'border-[#333333] hover:border-[#666666] text-[#CCCCCC]'}`}
                 >
                   P01 Home Dashboard
                 </button>
                 <button
                   onClick={() => { setActiveShell('PATIENT'); setPatientScreen('P02_DETAILS'); setIsOpen(false); }}
-                  className={`text-left p-1.5 border transition-colors cursor-pointer ${patientScreen === 'P02_DETAILS' && activeShell === 'PATIENT' ? 'bg-[#087F6C] text-white font-bold border-[#087F6C]' : 'border-[#333333] hover:border-[#666666] text-[#CCCCCC]'}`}
+                  className={`text-left p-1.5 border transition-colors cursor-pointer ${patientScreen === 'P02_DETAILS' && activeShell === 'PATIENT' ? 'bg-[#8C003B] text-white font-bold border-[#8C003B]' : 'border-[#333333] hover:border-[#666666] text-[#CCCCCC]'}`}
                 >
                   P02 Student Details (Step 1/6)
                 </button>
                 <button
                   onClick={() => { setActiveShell('PATIENT'); setPatientScreen('P02B_CLINIC_SITE'); setIsOpen(false); }}
-                  className={`text-left p-1.5 border transition-colors cursor-pointer ${patientScreen === 'P02B_CLINIC_SITE' && activeShell === 'PATIENT' ? 'bg-[#087F6C] text-white font-bold border-[#087F6C]' : 'border-[#333333] hover:border-[#666666] text-[#CCCCCC]'}`}
+                  className={`text-left p-1.5 border transition-colors cursor-pointer ${patientScreen === 'P02B_CLINIC_SITE' && activeShell === 'PATIENT' ? 'bg-[#8C003B] text-white font-bold border-[#8C003B]' : 'border-[#333333] hover:border-[#666666] text-[#CCCCCC]'}`}
                 >
                   P02B Clinic Site (Step 2/6)
                 </button>
                 <button
                   onClick={() => { setActiveShell('PATIENT'); setPatientScreen('P02C_VISIT_TYPE'); setIsOpen(false); }}
-                  className={`text-left p-1.5 border transition-colors cursor-pointer ${patientScreen === 'P02C_VISIT_TYPE' && activeShell === 'PATIENT' ? 'bg-[#087F6C] text-white font-bold border-[#087F6C]' : 'border-[#333333] hover:border-[#666666] text-[#CCCCCC]'}`}
+                  className={`text-left p-1.5 border transition-colors cursor-pointer ${patientScreen === 'P02C_VISIT_TYPE' && activeShell === 'PATIENT' ? 'bg-[#8C003B] text-white font-bold border-[#8C003B]' : 'border-[#333333] hover:border-[#666666] text-[#CCCCCC]'}`}
                 >
                   P02C Visit Type & Emergency (Step 3/6)
                 </button>
                 <button
                   onClick={() => { setActiveShell('PATIENT'); setPatientScreen('P03_DOCTOR'); setIsOpen(false); }}
-                  className={`text-left p-1.5 border transition-colors cursor-pointer ${patientScreen === 'P03_DOCTOR' && activeShell === 'PATIENT' ? 'bg-[#087F6C] text-white font-bold border-[#087F6C]' : 'border-[#333333] hover:border-[#666666] text-[#CCCCCC]'}`}
+                  className={`text-left p-1.5 border transition-colors cursor-pointer ${patientScreen === 'P03_DOCTOR' && activeShell === 'PATIENT' ? 'bg-[#8C003B] text-white font-bold border-[#8C003B]' : 'border-[#333333] hover:border-[#666666] text-[#CCCCCC]'}`}
                 >
                   P03 Choose Doctor (Step 4/6)
                 </button>
                 <button
                   onClick={() => { setActiveShell('PATIENT'); setPatientScreen('P04_05_DATE_TIME'); setIsOpen(false); }}
-                  className={`text-left p-1.5 border transition-colors cursor-pointer ${patientScreen === 'P04_05_DATE_TIME' && activeShell === 'PATIENT' ? 'bg-[#087F6C] text-white font-bold border-[#087F6C]' : 'border-[#333333] hover:border-[#666666] text-[#CCCCCC]'}`}
+                  className={`text-left p-1.5 border transition-colors cursor-pointer ${patientScreen === 'P04_05_DATE_TIME' && activeShell === 'PATIENT' ? 'bg-[#8C003B] text-white font-bold border-[#8C003B]' : 'border-[#333333] hover:border-[#666666] text-[#CCCCCC]'}`}
                 >
                   P04/P05 Date & Time (Step 5/6)
                 </button>
                 <button
                   onClick={() => { setActiveShell('PATIENT'); setPatientScreen('P06_REVIEW'); setIsOpen(false); }}
-                  className={`text-left p-1.5 border transition-colors cursor-pointer ${patientScreen === 'P06_REVIEW' && activeShell === 'PATIENT' ? 'bg-[#087F6C] text-white font-bold border-[#087F6C]' : 'border-[#333333] hover:border-[#666666] text-[#CCCCCC]'}`}
+                  className={`text-left p-1.5 border transition-colors cursor-pointer ${patientScreen === 'P06_REVIEW' && activeShell === 'PATIENT' ? 'bg-[#8C003B] text-white font-bold border-[#8C003B]' : 'border-[#333333] hover:border-[#666666] text-[#CCCCCC]'}`}
                 >
                   P06 Review Booking (Step 6/6)
                 </button>
                 <button
                   onClick={() => { setActiveShell('PATIENT'); setPatientScreen('P07_CONFIRMED'); setIsOpen(false); }}
-                  className={`text-left p-1.5 border transition-colors cursor-pointer ${patientScreen === 'P07_CONFIRMED' && activeShell === 'PATIENT' ? 'bg-[#087F6C] text-white font-bold border-[#087F6C]' : 'border-[#333333] hover:border-[#666666] text-[#CCCCCC]'}`}
+                  className={`text-left p-1.5 border transition-colors cursor-pointer ${patientScreen === 'P07_CONFIRMED' && activeShell === 'PATIENT' ? 'bg-[#8C003B] text-white font-bold border-[#8C003B]' : 'border-[#333333] hover:border-[#666666] text-[#CCCCCC]'}`}
                 >
                   P07 Confirmed (+ SMS Simulation)
                 </button>
@@ -410,43 +410,43 @@ export const ProtoToolbar: React.FC = () => {
               <div className="grid grid-cols-1 gap-1">
                 <button
                   onClick={() => { setActiveShell('PATIENT'); setPatientScreen('P09_FIND'); setIsOpen(false); }}
-                  className={`text-left p-1.5 border transition-colors cursor-pointer ${patientScreen === 'P09_FIND' && activeShell === 'PATIENT' ? 'bg-[#087F6C] text-white font-bold border-[#087F6C]' : 'border-[#333333] hover:border-[#666666] text-[#CCCCCC]'}`}
+                  className={`text-left p-1.5 border transition-colors cursor-pointer ${patientScreen === 'P09_FIND' && activeShell === 'PATIENT' ? 'bg-[#8C003B] text-white font-bold border-[#8C003B]' : 'border-[#333333] hover:border-[#666666] text-[#CCCCCC]'}`}
                 >
                   P09 Find Appointment (Index/Ref/Phone)
                 </button>
                 <button
                   onClick={() => { setActiveShell('PATIENT'); setPatientScreen('P10_CLINIC_ACTIVITY'); setIsOpen(false); }}
-                  className={`text-left p-1.5 border transition-colors cursor-pointer ${patientScreen === 'P10_CLINIC_ACTIVITY' && activeShell === 'PATIENT' ? 'bg-[#087F6C] text-white font-bold border-[#087F6C]' : 'border-[#333333] hover:border-[#666666] text-[#CCCCCC]'}`}
+                  className={`text-left p-1.5 border transition-colors cursor-pointer ${patientScreen === 'P10_CLINIC_ACTIVITY' && activeShell === 'PATIENT' ? 'bg-[#8C003B] text-white font-bold border-[#8C003B]' : 'border-[#333333] hover:border-[#666666] text-[#CCCCCC]'}`}
                 >
                   P10 Clinic Activity (Pre-Check-In)
                 </button>
                 <button
                   onClick={() => { setActiveShell('PATIENT'); setPatientScreen('P11_DETAILS'); setIsOpen(false); }}
-                  className={`text-left p-1.5 border transition-colors cursor-pointer ${patientScreen === 'P11_DETAILS' && activeShell === 'PATIENT' ? 'bg-[#087F6C] text-white font-bold border-[#087F6C]' : 'border-[#333333] hover:border-[#666666] text-[#CCCCCC]'}`}
+                  className={`text-left p-1.5 border transition-colors cursor-pointer ${patientScreen === 'P11_DETAILS' && activeShell === 'PATIENT' ? 'bg-[#8C003B] text-white font-bold border-[#8C003B]' : 'border-[#333333] hover:border-[#666666] text-[#CCCCCC]'}`}
                 >
                   P11 Appointment Details (+ Change Alert)
                 </button>
                 <button
                   onClick={() => { setActiveShell('PATIENT'); setPatientScreen('P18_QUEUE'); setIsOpen(false); }}
-                  className={`text-left p-1.5 border transition-colors cursor-pointer ${patientScreen === 'P18_QUEUE' && activeShell === 'PATIENT' ? 'bg-[#087F6C] text-white font-bold border-[#087F6C]' : 'border-[#333333] hover:border-[#666666] text-white bg-[#087F6C]/20'}`}
+                  className={`text-left p-1.5 border transition-colors cursor-pointer ${patientScreen === 'P18_QUEUE' && activeShell === 'PATIENT' ? 'bg-[#8C003B] text-white font-bold border-[#8C003B]' : 'border-[#333333] hover:border-[#666666] text-white bg-[#8C003B]/20'}`}
                 >
                   P18 Queue Status ({focused?.status || 'no session'})
                 </button>
                 <button
                   onClick={() => { setActiveShell('PATIENT'); setPatientScreen('P19_AFTER_HOURS'); setIsOpen(false); }}
-                  className={`text-left p-1.5 border transition-colors cursor-pointer ${patientScreen === 'P19_AFTER_HOURS' && activeShell === 'PATIENT' ? 'bg-[#087F6C] text-white font-bold border-[#087F6C]' : 'border-[#333333] hover:border-[#666666] text-[#CCCCCC]'}`}
+                  className={`text-left p-1.5 border transition-colors cursor-pointer ${patientScreen === 'P19_AFTER_HOURS' && activeShell === 'PATIENT' ? 'bg-[#8C003B] text-white font-bold border-[#8C003B]' : 'border-[#333333] hover:border-[#666666] text-[#CCCCCC]'}`}
                 >
                   P19 Clinic Closed (After-Hours)
                 </button>
                 <button
                   onClick={() => { setActiveShell('PATIENT'); setPatientScreen('P14_RESCHEDULE_DATE'); setIsOpen(false); }}
-                  className={`text-left p-1.5 border transition-colors cursor-pointer ${patientScreen.startsWith('P14') || patientScreen.startsWith('P15') || patientScreen.startsWith('P16') || patientScreen.startsWith('P17') ? 'bg-[#087F6C] text-white font-bold border-[#087F6C]' : 'border-[#333333] hover:border-[#666666] text-[#CCCCCC]'}`}
+                  className={`text-left p-1.5 border transition-colors cursor-pointer ${patientScreen.startsWith('P14') || patientScreen.startsWith('P15') || patientScreen.startsWith('P16') || patientScreen.startsWith('P17') ? 'bg-[#8C003B] text-white font-bold border-[#8C003B]' : 'border-[#333333] hover:border-[#666666] text-[#CCCCCC]'}`}
                 >
                   P14–17 Reschedule Flow
                 </button>
                 <button
                   onClick={() => { setActiveShell('PATIENT'); setPatientScreen('P12_CANCEL_CONFIRM'); setIsOpen(false); }}
-                  className={`text-left p-1.5 border transition-colors cursor-pointer ${patientScreen === 'P12_CANCEL_CONFIRM' || patientScreen === 'P13_CANCELLED' ? 'bg-[#087F6C] text-white font-bold border-[#087F6C]' : 'border-[#333333] hover:border-[#666666] text-[#CCCCCC]'}`}
+                  className={`text-left p-1.5 border transition-colors cursor-pointer ${patientScreen === 'P12_CANCEL_CONFIRM' || patientScreen === 'P13_CANCELLED' ? 'bg-[#8C003B] text-white font-bold border-[#8C003B]' : 'border-[#333333] hover:border-[#666666] text-[#CCCCCC]'}`}
                 >
                   P12/P13 Cancel Flow
                 </button>
@@ -461,49 +461,49 @@ export const ProtoToolbar: React.FC = () => {
               <div className="grid grid-cols-2 gap-1">
                 <button
                   onClick={() => { setActiveShell('STAFF'); setStaffScreen('S01_SIGN_IN'); setIsOpen(false); }}
-                  className={`text-left p-1.5 border transition-colors cursor-pointer ${staffScreen === 'S01_SIGN_IN' && activeShell === 'STAFF' ? 'bg-[#087F6C] text-white font-bold border-[#087F6C]' : 'border-[#333333] hover:border-[#666666] text-[#CCCCCC]'}`}
+                  className={`text-left p-1.5 border transition-colors cursor-pointer ${staffScreen === 'S01_SIGN_IN' && activeShell === 'STAFF' ? 'bg-[#8C003B] text-white font-bold border-[#8C003B]' : 'border-[#333333] hover:border-[#666666] text-[#CCCCCC]'}`}
                 >
                   S01 Sign In
                 </button>
                 <button
                   onClick={() => { setActiveShell('STAFF'); setStaffScreen('S02_TODAY'); setIsOpen(false); }}
-                  className={`text-left p-1.5 border transition-colors cursor-pointer ${staffScreen === 'S02_TODAY' && activeShell === 'STAFF' ? 'bg-[#087F6C] text-white font-bold border-[#087F6C]' : 'border-[#333333] hover:border-[#666666] text-[#CCCCCC]'}`}
+                  className={`text-left p-1.5 border transition-colors cursor-pointer ${staffScreen === 'S02_TODAY' && activeShell === 'STAFF' ? 'bg-[#8C003B] text-white font-bold border-[#8C003B]' : 'border-[#333333] hover:border-[#666666] text-[#CCCCCC]'}`}
                 >
                   S02 Today
                 </button>
                 <button
                   onClick={() => { setActiveShell('STAFF'); setStaffScreen('S03_APPOINTMENTS'); setIsOpen(false); }}
-                  className={`text-left p-1.5 border transition-colors cursor-pointer ${staffScreen === 'S03_APPOINTMENTS' && activeShell === 'STAFF' ? 'bg-[#087F6C] text-white font-bold border-[#087F6C]' : 'border-[#333333] hover:border-[#666666] text-[#CCCCCC]'}`}
+                  className={`text-left p-1.5 border transition-colors cursor-pointer ${staffScreen === 'S03_APPOINTMENTS' && activeShell === 'STAFF' ? 'bg-[#8C003B] text-white font-bold border-[#8C003B]' : 'border-[#333333] hover:border-[#666666] text-[#CCCCCC]'}`}
                 >
                   S03 Roster
                 </button>
                 <button
                   onClick={() => { setActiveShell('STAFF'); setStaffScreen('S04_APPOINTMENT_DETAIL'); setIsOpen(false); }}
-                  className={`text-left p-1.5 border transition-colors cursor-pointer ${staffScreen === 'S04_APPOINTMENT_DETAIL' && activeShell === 'STAFF' ? 'bg-[#087F6C] text-white font-bold border-[#087F6C]' : 'border-[#333333] hover:border-[#666666] text-[#CCCCCC]'}`}
+                  className={`text-left p-1.5 border transition-colors cursor-pointer ${staffScreen === 'S04_APPOINTMENT_DETAIL' && activeShell === 'STAFF' ? 'bg-[#8C003B] text-white font-bold border-[#8C003B]' : 'border-[#333333] hover:border-[#666666] text-[#CCCCCC]'}`}
                 >
                   S04 Patient
                 </button>
                 <button
                   onClick={() => { setActiveShell('STAFF'); setStaffScreen('S05_LIVE_QUEUE'); setIsOpen(false); }}
-                  className={`text-left p-1.5 border transition-colors cursor-pointer ${staffScreen === 'S05_LIVE_QUEUE' && activeShell === 'STAFF' ? 'bg-[#087F6C] text-white font-bold border-[#087F6C]' : 'border-[#333333] hover:border-[#666666] text-[#CCCCCC]'}`}
+                  className={`text-left p-1.5 border transition-colors cursor-pointer ${staffScreen === 'S05_LIVE_QUEUE' && activeShell === 'STAFF' ? 'bg-[#8C003B] text-white font-bold border-[#8C003B]' : 'border-[#333333] hover:border-[#666666] text-[#CCCCCC]'}`}
                 >
                   S05 Queue
                 </button>
                 <button
                   onClick={() => { setActiveShell('STAFF'); setStaffScreen('S06_WALK_IN'); setIsOpen(false); }}
-                  className={`text-left p-1.5 border transition-colors cursor-pointer ${staffScreen === 'S06_WALK_IN' && activeShell === 'STAFF' ? 'bg-[#087F6C] text-white font-bold border-[#087F6C]' : 'border-[#333333] hover:border-[#666666] text-[#CCCCCC]'}`}
+                  className={`text-left p-1.5 border transition-colors cursor-pointer ${staffScreen === 'S06_WALK_IN' && activeShell === 'STAFF' ? 'bg-[#8C003B] text-white font-bold border-[#8C003B]' : 'border-[#333333] hover:border-[#666666] text-[#CCCCCC]'}`}
                 >
                   S06 Walk-In
                 </button>
                 <button
                   onClick={() => { setActiveShell('STAFF'); setStaffScreen('S08_CHANGE_APPOINTMENT'); setIsOpen(false); }}
-                  className={`text-left p-1.5 border transition-colors cursor-pointer ${staffScreen === 'S08_CHANGE_APPOINTMENT' && activeShell === 'STAFF' ? 'bg-[#087F6C] text-white font-bold border-[#087F6C]' : 'border-[#333333] hover:border-[#666666] text-[#CCCCCC]'}`}
+                  className={`text-left p-1.5 border transition-colors cursor-pointer ${staffScreen === 'S08_CHANGE_APPOINTMENT' && activeShell === 'STAFF' ? 'bg-[#8C003B] text-white font-bold border-[#8C003B]' : 'border-[#333333] hover:border-[#666666] text-[#CCCCCC]'}`}
                 >
                   S08 Change Time
                 </button>
                 <button
                   onClick={() => { setActiveShell('STAFF'); setStaffScreen('S09_NO_SHOW_CONFIRM'); setIsOpen(false); }}
-                  className={`text-left p-1.5 border transition-colors cursor-pointer ${staffScreen === 'S09_NO_SHOW_CONFIRM' && activeShell === 'STAFF' ? 'bg-[#087F6C] text-white font-bold border-[#087F6C]' : 'border-[#333333] hover:border-[#666666] text-[#CCCCCC]'}`}
+                  className={`text-left p-1.5 border transition-colors cursor-pointer ${staffScreen === 'S09_NO_SHOW_CONFIRM' && activeShell === 'STAFF' ? 'bg-[#8C003B] text-white font-bold border-[#8C003B]' : 'border-[#333333] hover:border-[#666666] text-[#CCCCCC]'}`}
                 >
                   S09 No-Show
                 </button>

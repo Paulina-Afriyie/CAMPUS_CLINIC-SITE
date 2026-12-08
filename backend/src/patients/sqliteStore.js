@@ -1,10 +1,10 @@
 import { Patient } from '../models/Patient.js';
 
 /**
- * Persist patients through the existing Mongoose `Patient` model
+ * Persist patients through the SQLite-backed `Patient` model
  * (`phone`, `studentIndex`, `nhisNumber`).
  */
-export function createMongoPatientStore() {
+export function createSqlitePatientStore() {
   return {
     /**
      * @param {string | null | undefined} studentIndex
@@ -76,3 +76,4 @@ function toRecord(doc) {
     updatedAt: json.updatedAt ?? null,
   };
 }
+

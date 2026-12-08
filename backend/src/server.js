@@ -5,14 +5,17 @@ import { fileURLToPath } from "node:url";
 import { connectDb, disconnectDb } from "./db/connection.js";
 import { createApp } from "./http/app.js";
 import { rateLimitDisableRequested } from "./http/security.js";
-import { createMongoCatalog } from "./http/mongoCatalog.js";
+import { createSqliteCatalog } from "./http/sqliteCatalog.js";
 import { assertValidEnv } from "./config/env.js";
 import { assertEventBusFitsDeployment } from "./lib/eventBus.js";
 import { logger } from "./lib/logger.js";
 import { assertProductionSecrets } from "./lib/runtime.js";
 import { Appointment } from "./models/Appointment.js";
-import { createMongoPatientStore } from "./patients/mongoStore.js";
+import { Room } from "./models/Room.js";
+import { createSqlitePatientStore } from "./patients/sqliteStore.js";
 import { createPatientService } from "./patients/service.js";
+import { migrate } from "../scripts/migrate.js";
+import { seed } from "../scripts/seed.js";
 
 import {
   listAppointments,
@@ -82,6 +85,11 @@ assertProductionSmsConfig();
 assertEventBusFitsDeployment();
 
 await connectDb();
+await migrate({ quiet: true });
+
+if ((await Room.countDocuments()) === 0 && process.env.STAFF_SEED_DEMO !== "false" && process.env.NODE_ENV !== "production") {
+  await seed({ quiet: true });
+}
 
 const staffAuth = createStaffAuthService({
   jwtSecret: process.env.JWT_SECRET,
@@ -121,10 +129,10 @@ if (shouldSeedDemo) {
 }
 
 const app = createApp({
-  patientService: createPatientService(createMongoPatientStore()),
+  patientService: createPatientService(createSqlitePatientStore()),
   staffAuth,
 
-  catalog: createMongoCatalog(),
+  catalog: createSqliteCatalog(),
 
   appointmentService: {
     createAppointment,

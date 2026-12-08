@@ -7,7 +7,7 @@
 
 ## Welcome to YɛnCare
 
-**YɛnCare** is an outpatient healthcare management and queue-optimization platform built for clinics across Ghana, centered on the **KNUST University Health Services · Students' Clinic** and the satellite clinic at **Social Science Block GF7**.
+**YɛnCare** is an outpatient healthcare management and queue-optimization platform built for campus clinics in Ghana, configured for **USTED Kumasi Campus Clinic (Tanoso Main Campus)** and **USTED-Mampong Campus Clinic**.
 
 The platform is designed to eliminate congestion in clinical waiting rooms through password-free appointment booking, memorable reference codes (`YC-4821`), SMS notifications, and real-time live virtual queue monitoring.
 
@@ -19,6 +19,7 @@ Explore our comprehensive technical and operational guides:
 
 | Section | Description | Key Documents |
 |---|---|---|
+| **[Week 8 Submission](./submission/01_FINAL_SRS_AND_DESIGN.md)** | Academic capstone deliverables: SRS, UML diagrams, Design Doc, Test Plan & Results, Sprint Plan, Risk Register, 10-Min Demo Script, and Reflection Templates | • [Final SRS, UML & Design](./submission/01_FINAL_SRS_AND_DESIGN.md)<br>• [Test Plan & Results](./submission/02_TEST_PLAN_AND_RESULTS.md)<br>• [Sprint Plans & Role Rotation](./submission/03_SPRINT_PLANS_AND_ROLE_ROTATION.md)<br>• [Risk Register](./submission/04_RISK_REGISTER.md)<br>• [10-Minute Demo & Presentation](./submission/05_10MIN_PRESENTATION_AND_DEMO_SCRIPT.md)<br>• [Individual Reflections Template](./submission/06_INDIVIDUAL_REFLECTIONS_TEMPLATE.md) |
 | **[Architecture](./architecture/overview.md)** | System architecture, system topology, database design, and lifecycle state machines | • [System Overview](./architecture/overview.md)<br>• [Database Architecture](./architecture/database.md)<br>• [Queue & Appointment State Machines](./architecture/state-machine.md) |
 | **[API Reference](./api/reference.md)** | REST API specification, request/response models, status codes, and endpoint documentation | • [REST API Reference](./api/reference.md) |
 | **[Development](./development/setup.md)** | Getting started, local setup, environment configuration, and daily workflows | • [Local Setup Guide](./development/setup.md)<br>• [Environment Variables Reference](./development/environment-variables.md)<br>• [Git & Branch Synchronization](./development/workflow.md) |
@@ -44,9 +45,8 @@ yencare-platform/
 │   ├── operations/           # SMS providers (mNotify/AT/Mock), DB migrations & seeds
 │   └── contributing/         # Contribution standards, branch conventions, PR checklist
 │
-├── backend/                  # Node.js + Express API + MongoDB (Mongoose) + SMS Gateway
-│   ├── docker-compose.yml    # Local MongoDB 7 service
-│   ├── scripts/              # Migration (`migrate.js`), seed (`seed.js`), SMS testing
+├── backend/                  # Node.js + Express API + SQLite (node:sqlite) + SMS Gateway
+│   ├── scripts/              # In-memory runner (`dev-memory.js`), migration (`migrate.js`), seed (`seed.js`)
 │   ├── src/                  # Express app, HTTP routes, models, services, SMS providers
 │   └── test/                 # Node.js native test runner suite (66 passing tests)
 │
@@ -63,13 +63,9 @@ yencare-platform/
 
 ---
 
-## Project Heritage & Foundational Documents
+## Week 8 Submission Package
 
-The `docs/` root directory contains original capstone briefings and product vision artifacts:
-
-- [`AmaliTech_Capstone_Internship_Intern_Briefing.pdf`](./AmaliTech_Capstone_Internship_Intern_Briefing.pdf) — Academic & internship program requirements.
-- [`YenCare_Scope_Sheet.pdf`](./YenCare_Scope_Sheet.pdf) — Gate 1 product scope and functional boundaries.
-- [`YɛnCare_Product_Story_and_Vision.pdf`](./YɛnCare_Product_Story_and_Vision.pdf) — Founding narrative, clinical context, and patient impact vision.
+All final group submission artifacts for the **USTED** campus clinic project are located under [`docs/submission/`](./submission/01_FINAL_SRS_AND_DESIGN.md), including Markdown sources, rendered diagram PNGs (`diagrams/`), Word files (`word/`), and PDF exports (`pdf/`).
 
 ---
 

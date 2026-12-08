@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { after, afterEach, describe, it } from 'node:test';
 import express from 'express';
 import jwt from 'jsonwebtoken';
-import mongoose from 'mongoose';
+import { generateRecordId } from '../src/db/connection.js';
 
 import { createStaffAuthService, DEMO_STAFF_PASSWORD } from '../src/auth/staffAuth.js';
 import { createApp } from '../src/http/app.js';
@@ -20,10 +20,10 @@ import { accraTodayIso } from '../src/lib/accraTime.js';
 const TEST_SECRET = 'student-verification-test-secret';
 const TODAY = accraTodayIso();
 
-const patientId = new mongoose.Types.ObjectId();
-const clinicianId = new mongoose.Types.ObjectId();
-const roomId = new mongoose.Types.ObjectId();
-const appointmentId = new mongoose.Types.ObjectId();
+const patientId = generateRecordId();
+const clinicianId = generateRecordId();
+const roomId = generateRecordId();
+const appointmentId = generateRecordId();
 
 function makeBooking(overrides = {}) {
   const doc = {
@@ -46,7 +46,7 @@ function makeBooking(overrides = {}) {
       id: String(patientId),
       fullName: 'Akosua Boateng',
       phone: '+233241234567',
-      studentIndex: '20612345',
+      studentIndex: '2061234500',
     },
     save: async function () {
       return this;
@@ -179,7 +179,7 @@ describe('Student Status Verification at Clinic Arrival', () => {
           Authorization: `Bearer ${receptionistToken()}`,
         },
         body: JSON.stringify({
-          studentIndex: '20612345',
+          studentIndex: '2061234500',
           method: 'STUDENT_ID_CARD',
         }),
       },
@@ -208,7 +208,7 @@ describe('Student Status Verification at Clinic Arrival', () => {
           Authorization: `Bearer ${receptionistToken()}`,
         },
         body: JSON.stringify({
-          studentIndex: '20699999', // Different index
+          studentIndex: '2069999900', // Different index
           method: 'STUDENT_ID_CARD',
         }),
       },
@@ -220,7 +220,7 @@ describe('Student Status Verification at Clinic Arrival', () => {
     assert.equal(currentBooking.verificationStatus, 'PENDING');
   });
 
-  it('3. Verification fails when student index format is invalid (not 8 digits)', async () => {
+  it('3. Verification fails when student index format is invalid (not 10 digits)', async () => {
     currentBooking = makeBooking();
     stubAppointments(currentBooking);
     const url = await startApp();
@@ -241,7 +241,7 @@ describe('Student Status Verification at Clinic Arrival', () => {
 
     assert.equal(res.status, 400);
     const data = await res.json();
-    assert.match(data.error, /8-digit/i);
+    assert.match(data.error, /10-digit/i);
   });
 
   it('4. Unauthenticated caller is rejected with 401', async () => {
@@ -257,7 +257,7 @@ describe('Student Status Verification at Clinic Arrival', () => {
           'Content-Type': 'application/json',
         },
         body: JSON.stringify({
-          studentIndex: '20612345',
+          studentIndex: '2061234500',
         }),
       },
     );
@@ -279,7 +279,7 @@ describe('Student Status Verification at Clinic Arrival', () => {
           Authorization: `Bearer ${doctorToken()}`,
         },
         body: JSON.stringify({
-          studentIndex: '20612345',
+          studentIndex: '2061234500',
         }),
       },
     );
@@ -301,7 +301,7 @@ describe('Student Status Verification at Clinic Arrival', () => {
           Authorization: `Bearer ${receptionistToken()}`,
         },
         body: JSON.stringify({
-          studentIndex: '20612345',
+          studentIndex: '2061234500',
         }),
       },
     );
@@ -349,7 +349,7 @@ describe('Student Status Verification at Clinic Arrival', () => {
           Authorization: `Bearer ${receptionistToken()}`,
         },
         body: JSON.stringify({
-          studentIndex: '20612345',
+          studentIndex: '2061234500',
           enqueue: true,
         }),
       },

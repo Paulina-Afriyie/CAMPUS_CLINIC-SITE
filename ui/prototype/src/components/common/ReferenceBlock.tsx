@@ -24,7 +24,7 @@ export const ReferenceBlock: React.FC<ReferenceBlockProps> = ({
   return (
     <div className="w-full bg-[#F0F2F1] border border-[#D8DCD9] p-5 md:p-6 text-center my-4">
       <div className="text-[11px] font-semibold uppercase tracking-widest text-[#66706B] mb-2 flex items-center justify-center gap-1.5">
-        <span className="w-1.5 h-1.5 rounded-full bg-[#087F6C]"></span>
+        <span className="w-1.5 h-1.5 rounded-full bg-[#8C003B]"></span>
         <span>Appointment Reference Code</span>
       </div>
       <div className="flex items-center justify-center gap-3">
@@ -54,7 +54,7 @@ export const ReferenceBlock: React.FC<ReferenceBlockProps> = ({
           <span className="material-symbols-outlined text-[18px]">volume_up</span>
         </button>
       </div>
-      <p className="text-[11px] font-medium text-[#087F6C] mt-2 tracking-wide">
+      <p className="text-[11px] font-medium text-[#8C003B] mt-2 tracking-wide">
         Say: {spoken}
       </p>
       {subtext && (

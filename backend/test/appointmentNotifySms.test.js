@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
-import mongoose from 'mongoose';
+import { generateRecordId } from '../src/db/connection.js';
 
 import {
   buildArrivalSms,
@@ -35,7 +35,7 @@ describe('appointment update SMS copy', () => {
     assert.match(message, /New: 2026-09-18, 2:30 PM/);
     assert.match(message, /Booking ID: YC-4821/);
     assert.match(message, /Reason: Clinician delayed/);
-    assert.match(message, /KNUST Students' Clinic/);
+    assert.match(message, /USTED Kumasi Campus Clinic/);
   });
 
   it('uses GSM-safe YenCare Health copy for cancel', () => {
@@ -48,8 +48,8 @@ describe('appointment update SMS copy', () => {
 
     assertGsmSafe(message);
     assert.match(message, /has been cancelled/);
-    assert.match(message, /KNUST Hospital/);
-    assert.doesNotMatch(message, /KNUST KNUST/);
+    assert.match(message, /USTED-Mampong Campus Clinic/);
+    assert.doesNotMatch(message, /USTED USTED/);
   });
 
   it('keeps queue and arrival notices on GSM-safe copy', () => {
@@ -82,7 +82,7 @@ describe('sendAppointmentSms destinations', () => {
     const result = await sendAppointmentSms({
       appointment: {
         referenceCode: 'YC-4821',
-        patientId: new mongoose.Types.ObjectId(),
+        patientId: generateRecordId(),
       },
       requestedPhone: '0241234567',
       message: 'YenCare Health\n\nAppointment updated',

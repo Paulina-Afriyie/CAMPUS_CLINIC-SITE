@@ -1,6 +1,6 @@
 import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
-import mongoose from 'mongoose';
+import { sqliteConnection } from '../db/connection.js';
 import { STAFF_ROLES } from '../db/constants.js';
 import { logger } from '../lib/logger.js';
 import { isProduction } from '../lib/runtime.js';
@@ -157,8 +157,8 @@ export function serializeStaff(user) {
   };
 }
 
-function mongoReady() {
-  return mongoose.connection?.readyState === 1;
+function dbReady() {
+  return sqliteConnection.readyState === 1;
 }
 
 export const STAFF_AUTH_UNAVAILABLE_MESSAGE =
@@ -167,7 +167,7 @@ export const STAFF_AUTH_UNAVAILABLE_MESSAGE =
 /**
  * In-memory demo accounts exist only for local development and evaluator demos.
  * They are reachable when the process has no database at all AND demo seeding is
- * enabled AND this is not production, so a transient Mongo failure in production
+ * enabled AND this is not production, so a transient database failure in production
  * can never turn into an authentication bypass.
  *
  * @param {NodeJS.ProcessEnv} [env]
@@ -213,7 +213,7 @@ export function createStaffAuthService({
     const key = normalizeIdentifier(identifier);
     if (!key) return null;
 
-    if (mongoReady()) {
+    if (dbReady()) {
       try {
         const trimmed = String(identifier || '').trim();
         return await StaffUser.findOne({
@@ -239,7 +239,7 @@ export function createStaffAuthService({
 
     logger.error('staff account lookup attempted without a database connection', {
       subsystem: 'staff-auth',
-      readyState: mongoose.connection?.readyState ?? 0,
+      readyState: sqliteConnection.readyState ?? 0,
     });
     throw new ServiceUnavailableError(STAFF_AUTH_UNAVAILABLE_MESSAGE);
   }
@@ -312,7 +312,7 @@ export function createStaffAuthService({
   }
 
   async function seedDemoStaff() {
-    if (!mongoReady()) {
+    if (!dbReady()) {
       return { ok: true, seeded: 0, skipped: true };
     }
 

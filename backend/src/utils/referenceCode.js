@@ -51,7 +51,7 @@ export async function generateUniqueReferenceCode(existsFn, options = {}) {
 }
 
 /**
- * Allocate a code against the Appointment collection when Mongo is connected;
+ * Allocate a code against the Appointment table when SQLite is connected;
  * otherwise return a freshly generated code (unit tests / dry-run).
  */
 export async function allocateReferenceCode(AppointmentModel, options = {}) {

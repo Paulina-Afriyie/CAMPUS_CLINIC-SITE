@@ -53,7 +53,7 @@ describe('patients HTTP', () => {
       headers: { 'content-type': 'application/json' },
       body: JSON.stringify({
         fullName: 'Efua Darko',
-        studentIndex: '20620111',
+        studentIndex: '2062011100',
         phoneNumber: '024 700 1122',
         nhis: '12345678',
       }),
@@ -66,7 +66,7 @@ describe('patients HTTP', () => {
     const found = await fetch(`${url}/api/patients`, {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ studentIndex: '20620111', phoneNumber: '0247001122' }),
+      body: JSON.stringify({ studentIndex: '2062011100', phoneNumber: '0247001122' }),
     });
     assert.equal(found.status, 200);
     assert.deepEqual(await found.json(), { id: createdBody.id });
@@ -79,14 +79,14 @@ describe('patients HTTP', () => {
       headers: { 'content-type': 'application/json' },
       body: JSON.stringify({
         fullName: 'Yaw Sarpong',
-        studentIndex: '20620222',
+        studentIndex: '2062022200',
         phoneNumber: '020 811 3344',
       }),
     });
 
-    const byIndex = await fetch(`${url}/api/patients/20620222`);
+    const byIndex = await fetch(`${url}/api/patients/2062022200`);
     assert.equal(byIndex.status, 200);
-    assert.equal((await byIndex.json()).studentIndex, '20620222');
+    assert.equal((await byIndex.json()).studentIndex, '2062022200');
 
     const byPhone = await fetch(`${url}/api/patients/${encodeURIComponent('0208113344')}`);
     assert.equal(byPhone.status, 200);
@@ -97,7 +97,7 @@ describe('patients HTTP', () => {
 
   it('GET returns 404 when the patient does not exist', async () => {
     const { url } = await client();
-    const res = await fetch(`${url}/api/patients/20699999`);
+    const res = await fetch(`${url}/api/patients/2069999900`);
     assert.equal(res.status, 404);
     assert.equal((await res.json()).error, 'Patient not found');
   });
@@ -121,7 +121,7 @@ describe('patients HTTP', () => {
       headers: { 'content-type': 'application/json' },
       body: JSON.stringify({
         fullName: 'Akosua Boateng',
-        studentIndex: '20612345',
+        studentIndex: '2061234500',
         phoneNumber: '123',
       }),
     });
@@ -191,8 +191,8 @@ describe('patients HTTP: who may change an existing record', () => {
     });
   }
 
-  const original = { fullName: 'Efua Darko', studentIndex: '20620111', phoneNumber: '024 700 1122' };
-  const takeover = { fullName: 'Someone Else', studentIndex: '20620111', phoneNumber: '027 922 5566' };
+  const original = { fullName: 'Efua Darko', studentIndex: '2062011100', phoneNumber: '024 700 1122' };
+  const takeover = { fullName: 'Someone Else', studentIndex: '2062011100', phoneNumber: '027 922 5566' };
 
   it('refuses a new phone for a known index without a verified reception token', async () => {
     const url = await client();
@@ -208,7 +208,7 @@ describe('patients HTTP: who may change an existing record', () => {
     }
 
     const stored = await (
-      await fetch(`${url}/api/patients/20620111`, {
+      await fetch(`${url}/api/patients/2062011100`, {
         headers: { authorization: `Bearer ${await login(url, 'abena.osei@yencare.gh')}` },
       })
     ).json();
@@ -227,7 +227,7 @@ describe('patients HTTP: who may change an existing record', () => {
         headers: token ? { authorization: `Bearer ${token}` } : {},
       });
 
-    for (const identifier of ['20620111', '20699999', '0247001122']) {
+    for (const identifier of ['2062011100', '2069999900', '0247001122']) {
       for (const [token, status] of [[null, 401], [forged, 401], [doctor, 403]]) {
         const res = await lookup(identifier, token);
         assert.equal(res.status, status, `${identifier} with ${token ? 'a token' : 'no token'}`);
@@ -237,7 +237,7 @@ describe('patients HTTP: who may change an existing record', () => {
       }
     }
 
-    const res = await lookup('20620111', await login(url, 'abena.osei@yencare.gh'));
+    const res = await lookup('2062011100', await login(url, 'abena.osei@yencare.gh'));
     assert.equal(res.status, 200);
     const body = await res.json();
     assert.equal(body.fullName, 'Efua Darko');
@@ -249,9 +249,9 @@ describe('patients HTTP: who may change an existing record', () => {
     assert.equal((await register(url, original)).status, 200);
 
     const probes = [
-      { studentIndex: '20620111' },
-      { studentIndex: '20699999' },
-      { fullName: 'Someone Else', studentIndex: '20620111' },
+      { studentIndex: '2062011100' },
+      { studentIndex: '2069999900' },
+      { fullName: 'Someone Else', studentIndex: '2062011100' },
       takeover,
     ];
     for (const probe of probes) {
@@ -287,13 +287,13 @@ describe('patients HTTP: who may change an existing record', () => {
     const deskBody = await deskFound.json();
     assert.equal(deskBody.id, createdBody.id);
     assert.equal(deskBody.fullName, 'Efua Darko');
-    assert.equal(deskBody.studentIndex, '20620111');
+    assert.equal(deskBody.studentIndex, '2062011100');
     assert.equal(deskBody.phoneNumber, '+233247001122');
     assert.equal(deskBody.nhisNumber, '12345678');
 
     const deskCreated = await register(
       url,
-      { fullName: 'Yaw Sarpong', studentIndex: '20620222', phoneNumber: '020 811 3344' },
+      { fullName: 'Yaw Sarpong', studentIndex: '2062022200', phoneNumber: '020 811 3344' },
       reception,
     );
     assert.equal(deskCreated.status, 201);
@@ -304,10 +304,10 @@ describe('patients HTTP: who may change an existing record', () => {
     const url = await client();
     assert.equal((await register(url, original)).status, 200);
     assert.equal(
-      (await register(url, { fullName: 'Yaw Sarpong', studentIndex: '20620222', phoneNumber: '020 811 3344' })).status,
+      (await register(url, { fullName: 'Yaw Sarpong', studentIndex: '2062022200', phoneNumber: '020 811 3344' })).status,
       200,
     );
-    const crossed = { fullName: 'Abena Kusi', studentIndex: '20620111', phoneNumber: '020 811 3344' };
+    const crossed = { fullName: 'Abena Kusi', studentIndex: '2062011100', phoneNumber: '020 811 3344' };
 
     const mismatch = await register(url, takeover);
     const conflict = await register(url, crossed);

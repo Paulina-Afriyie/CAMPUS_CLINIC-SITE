@@ -26,7 +26,7 @@ export const StaffLayout: React.FC<StaffLayoutProps> = ({ children }) => {
           <YenCareLogo variant="nav" />
         </div>
         <div className="flex items-center gap-2">
-          <span className="px-2 py-0.5 text-[10px] font-semibold uppercase bg-[#E7F5F1] text-[#087F6C] border border-[#99D5C8]">
+          <span className="px-2 py-0.5 text-[10px] font-semibold uppercase bg-[#FCEBF2] text-[#8C003B] border border-[#E9B8CC]">
             {staffUser.role}
           </span>
           <button
@@ -53,14 +53,14 @@ export const StaffLayout: React.FC<StaffLayoutProps> = ({ children }) => {
               }}
               className={`w-full text-left p-3 text-xs font-semibold tracking-wide flex items-center gap-3 border transition-colors ${
                 staffScreen === item.screen
-                  ? 'bg-[#E7F5F1] text-[#087F6C] border-[#99D5C8] font-bold'
+                  ? 'bg-[#FCEBF2] text-[#8C003B] border-[#E9B8CC] font-bold'
                   : 'bg-white text-[#111111] border-[#D8DCD9]'
               }`}
             >
               <span className="material-symbols-outlined text-[18px]">{item.icon}</span>
               <span className="flex-1">{item.label}</span>
               {item.screen === 'S03_APPOINTMENTS' && arrivedCount > 0 && (
-                <span className="ml-auto px-1.5 py-0.5 bg-[#087F6C] text-white text-[9px] font-bold">
+                <span className="ml-auto px-1.5 py-0.5 bg-[#8C003B] text-white text-[9px] font-bold">
                   {arrivedCount}
                 </span>
               )}
@@ -120,7 +120,7 @@ export const StaffLayout: React.FC<StaffLayoutProps> = ({ children }) => {
                     onClick={() => setStaffRole(r)}
                     className={`px-1.5 py-0.5 border text-[9px] font-semibold transition-all cursor-pointer ${
                       staffUser.role === r
-                        ? 'bg-[#087F6C] text-white border-[#087F6C]'
+                        ? 'bg-[#8C003B] text-white border-[#8C003B]'
                         : 'bg-white text-[#66706B] border-[#D8DCD9] hover:border-[#111111]'
                     }`}
                   >
@@ -141,14 +141,14 @@ export const StaffLayout: React.FC<StaffLayoutProps> = ({ children }) => {
                   onClick={() => setStaffScreen(item.screen)}
                   className={`w-full text-left px-3 py-2.5 flex items-center gap-2.5 border transition-all cursor-pointer ${
                     isActive
-                      ? 'bg-[#E7F5F1] text-[#087F6C] border-[#99D5C8] font-semibold shadow-xs'
+                      ? 'bg-[#FCEBF2] text-[#8C003B] border-[#E9B8CC] font-semibold shadow-xs'
                       : 'bg-transparent text-[#66706B] border-transparent hover:bg-[#F0F2F1] hover:text-[#111111]'
                   }`}
                 >
                   <span className="material-symbols-outlined text-[18px]">{item.icon}</span>
                   <span className="flex-1">{item.label}</span>
                   {item.screen === 'S03_APPOINTMENTS' && arrivedCount > 0 && (
-                    <span className="ml-auto px-1.5 py-0.5 bg-[#087F6C] text-white text-[9px] font-bold">
+                    <span className="ml-auto px-1.5 py-0.5 bg-[#8C003B] text-white text-[9px] font-bold">
                       {arrivedCount}
                     </span>
                   )}

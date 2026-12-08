@@ -57,12 +57,12 @@ export const P12CancelConfirm: React.FC = () => {
           </div>
           <div className="flex justify-between items-center">
             <span className="text-[#66706B] font-normal">Clinic:</span>
-            <span className="font-medium text-[#111111]">KNUST {siteName}</span>
+            <span className="font-medium text-[#111111]">{siteName}</span>
           </div>
         </div>
 
         <div className="bg-[#F0F2F1] border border-[#D8DCD9] p-3.5 mb-6 text-left text-xs text-[#66706B] leading-relaxed">
-          Releasing your appointment helps another patient in need of care at KNUST Students' Clinic.
+          Releasing your appointment helps another patient in need of care at USTED Kumasi Campus Clinic.
         </div>
 
         {/* Action Buttons: STITCH COPY LOCK: "Yes, cancel appointment" & "Keep appointment" */}

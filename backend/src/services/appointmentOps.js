@@ -1,4 +1,4 @@
-import mongoose from 'mongoose';
+import { isValidRecordId, runInTransaction } from '../db/connection.js';
 
 import {
   APPOINTMENT_STATUSES,
@@ -45,8 +45,8 @@ export const appointmentEvents = createEventBusFacade();
 
 function clinicSiteLabel(clinicSite) {
   return clinicSite === 'knust-hospital'
-    ? 'KNUST Hospital'
-    : "KNUST Students' Clinic";
+    ? 'USTED-Mampong Campus Clinic'
+    : 'USTED Kumasi Campus Clinic';
 }
 
 function formatHm(hhmm) {
@@ -59,7 +59,6 @@ function formatHm(hhmm) {
 
 function asPatientDoc(value) {
   if (!value || typeof value !== 'object') return null;
-  if (value instanceof mongoose.Types.ObjectId) return null;
   if (value._bsontype === 'ObjectId') return null;
   return value;
 }
@@ -143,7 +142,7 @@ export function buildRescheduleOtpSms(appointment, code) {
 function patientIdOf(appointment) {
   const raw = appointment?.patientId;
   if (!raw) return null;
-  if (raw instanceof mongoose.Types.ObjectId || raw._bsontype === 'ObjectId') {
+  if (raw._bsontype === 'ObjectId') {
     return raw;
   }
   if (typeof raw === 'object') return raw._id || null;
@@ -362,7 +361,7 @@ export async function requestCancelOtp(idOrReference) {
     throw new ValidationError('Appointment id or reference is required');
   }
 
-  const query = mongoose.isValidObjectId(key)
+  const query = isValidRecordId(key)
     ? { _id: key }
     : { referenceCode: key.toUpperCase() };
 
@@ -439,7 +438,7 @@ export async function requestRescheduleOtp(idOrReference) {
     throw new ValidationError('Appointment id or reference is required');
   }
 
-  const query = mongoose.isValidObjectId(key)
+  const query = isValidRecordId(key)
     ? { _id: key }
     : { referenceCode: key.toUpperCase() };
 
@@ -651,7 +650,7 @@ export async function lookupAppointment({
       const index = indexRaw.replace(/\s+/g, '');
       if (!STUDENT_INDEX_PATTERN.test(index)) {
         throw new ValidationError(
-          'Please enter a valid student index number (e.g. 20612345)',
+          'Please enter a valid 10-digit student index number (e.g. 5201010001)',
         );
       }
       patient = await Patient.findOne({ studentIndex: index });
@@ -778,7 +777,11 @@ export async function lookupAppointment({
 function resolvePatientRef(value) {
   if (!value) return { patientId: null, excludeAppointmentId: null };
 
-  if (typeof value === 'string' || value instanceof mongoose.Types.ObjectId) {
+  if (typeof value === 'string') {
+    return { patientId: value, excludeAppointmentId: null };
+  }
+
+  if (value?._bsontype === 'ObjectId') {
     return { patientId: value, excludeAppointmentId: null };
   }
 
@@ -884,7 +887,7 @@ export async function updateAppointmentStatus(idOrReference, status) {
 
   let appointment = null;
 
-  if (mongoose.isValidObjectId(key)) {
+  if (isValidRecordId(key)) {
     appointment = await Appointment.findById(key)
       .populate('patientId', 'fullName phone studentIndex')
       .populate('clinicianId', 'name title specialty roomId')
@@ -1080,7 +1083,7 @@ export async function verifyStudentStatus(
   // Action: VERIFY
   const rawInput = String(studentIndex || '').trim().replace(/\s+/g, '');
   if (!STUDENT_INDEX_PATTERN.test(rawInput)) {
-    throw new ValidationError('Please enter a valid 8-digit KNUST student index number (e.g. 20612345)');
+    throw new ValidationError('Please enter a valid 10-digit USTED student index number (e.g. 5201010001)');
   }
 
   const patient = appointment.patientId;
@@ -1210,6 +1213,15 @@ export async function markPatientArrived(referenceCode, { phone, actorIsStaff = 
 }
 
 /**
+ * Run a database operation inside an atomic SQLite `BEGIN IMMEDIATE` transaction.
+ *
+ * @param {(tx: unknown) => Promise<void>} work
+ */
+async function runWithOptionalTransaction(work) {
+  return runInTransaction(async (db) => work(db));
+}
+
+/**
  * Cancel an appointment and release its slot atomically.
  *
  * @param {string} idOrReference
@@ -1243,13 +1255,10 @@ export async function cancelAppointment(
     );
   }
 
-  const session = await mongoose.startSession();
-
   let result = null;
 
-  try {
-    await session.withTransaction(async () => {
-      const query = mongoose.isValidObjectId(key)
+  await runWithOptionalTransaction(async (session) => {
+      const query = isValidRecordId(key)
         ? { _id: key }
         : { referenceCode: key.toUpperCase() };
 
@@ -1440,7 +1449,7 @@ export async function cancelAppointment(
       };
     });
 
-    // Only notify clients after MongoDB commits successfully.
+    // Only notify clients after SQLite commits successfully.
     appointmentEvents.emit('slotReleased', {
       slotId: String(result.releasedSlotId),
       appointmentId: String(result.appointment._id),
@@ -1457,9 +1466,6 @@ export async function cancelAppointment(
     });
 
     return { ...result, sms };
-  } finally {
-    await session.endSession();
-  }
 }
 
 /**
@@ -1499,19 +1505,16 @@ export async function rescheduleAppointment(
     );
   }
 
-  if (!newSlotId || !mongoose.isValidObjectId(newSlotId)) {
+  if (!newSlotId || !isValidRecordId(newSlotId)) {
     throw new ValidationError(
       'A valid newSlotId is required',
     );
   }
 
-  const session = await mongoose.startSession();
-
   let result = null;
 
-  try {
-    await session.withTransaction(async () => {
-      const query = mongoose.isValidObjectId(key)
+  await runWithOptionalTransaction(async (session) => {
+      const query = isValidRecordId(key)
         ? { _id: key }
         : { referenceCode: key.toUpperCase() };
 
@@ -1793,8 +1796,5 @@ export async function rescheduleAppointment(
     });
 
     return { ...result, sms };
-  } finally {
-    await session.endSession();
-  }
 }
 

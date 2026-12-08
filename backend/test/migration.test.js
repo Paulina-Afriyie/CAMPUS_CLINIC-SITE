@@ -1,23 +1,23 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
-import { COLLECTION_SPECS, findConflictingIndexes, migrate, pickActiveSlotKeeper } from '../scripts/migrate.js';
+import { TABLE_SPECS, findConflictingIndexes, migrate, pickActiveSlotKeeper } from '../scripts/migrate.js';
 import { Appointment, Patient, TimeSlot } from '../src/models/index.js';
 
 function spec(name) {
-  return COLLECTION_SPECS.find((item) => item.name === name);
+  return TABLE_SPECS.find((item) => item.name === name);
 }
 
-function hasIndex(collectionName, keys, { unique = false } = {}) {
-  const found = spec(collectionName).indexes.find(
+function hasIndex(tableName, keys, { unique = false } = {}) {
+  const found = spec(tableName).indexes.find(
     (index) => JSON.stringify(index.keys) === JSON.stringify(keys),
   );
   return Boolean(found && (!unique || found.options.unique === true));
 }
 
-describe('collection specs', () => {
-  it('covers the six core collections', () => {
+describe('SQLite table specs', () => {
+  it('covers the six core tables', () => {
     assert.deepEqual(
-      COLLECTION_SPECS.map((item) => item.name),
+      TABLE_SPECS.map((item) => item.name),
       ['patients', 'rooms', 'clinicians', 'time_slots', 'appointments', 'staff_users'],
     );
   });
@@ -45,7 +45,7 @@ describe('collection specs', () => {
     assert.equal(hasIndex('appointments', { referenceCode: 1 }, { unique: true }), true);
   });
 
-  it('keeps mongoose schema indexes aligned with migration specs', () => {
+  it('keeps SQLite model schema indexes aligned with migration specs', () => {
     const timeSlotKeys = TimeSlot.schema.indexes().map(([key]) => JSON.stringify(key));
     const appointmentKeys = Appointment.schema.indexes().map(([key]) => JSON.stringify(key));
     const patientKeys = Patient.schema.indexes().map(([key]) => JSON.stringify(key));
@@ -57,12 +57,12 @@ describe('collection specs', () => {
 });
 
 describe('migrate dry-run', () => {
-  it('is idempotent and does not require MongoDB', async () => {
-    const first = await migrate({ dryRun: true });
-    const second = await migrate({ dryRun: true });
+  it('is idempotent without modifying a database', async () => {
+    const first = await migrate({ dryRun: true, quiet: true });
+    const second = await migrate({ dryRun: true, quiet: true });
     assert.equal(first.ok, true);
     assert.equal(second.ok, true);
-    assert.deepEqual(first.collections, second.collections);
+    assert.deepEqual(first.tables, second.tables);
   });
 });
 

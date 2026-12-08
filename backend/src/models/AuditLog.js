@@ -1,143 +1,111 @@
-// AuditLog.js
-// Appointment audit log model
-import mongoose from 'mongoose';
+import { sqliteConnection } from '../db/connection.js';
+import { createSqliteModel } from '../db/sqliteModel.js';
+import { EXTRA_TABLE_SPECS } from '../db/tables.js';
 
-const auditLogSchema = new mongoose.Schema(
-  {
+const auditTable = EXTRA_TABLE_SPECS.find((t) => t.name === 'audit_logs');
+
+export const AuditLog = createSqliteModel({
+  name: 'AuditLog',
+  tableName: 'audit_logs',
+  fields: {
     action: {
-      type: String,
+      type: 'string',
       required: true,
       trim: true,
     },
-
     appointmentId: {
-      type: mongoose.Schema.Types.ObjectId,
+      type: 'id',
       ref: 'Appointment',
       required: true,
-      index: true,
     },
-
     actorType: {
-      type: String,
+      type: 'string',
       enum: ['PATIENT', 'STAFF'],
       required: true,
       default: 'PATIENT',
-      index: true,
     },
-
     actorId: {
-      type: String,
+      type: 'string',
       trim: true,
       default: null,
-      index: true,
     },
-
     actingUserId: {
-      type: String,
+      type: 'string',
       trim: true,
       default: null,
     },
-
     oldDate: {
-      type: String,
+      type: 'string',
       trim: true,
       default: null,
     },
-
     oldTime: {
-      type: String,
+      type: 'string',
       trim: true,
       default: null,
     },
-
     newDate: {
-      type: String,
+      type: 'string',
       trim: true,
       default: null,
     },
-
     newTime: {
-      type: String,
+      type: 'string',
       trim: true,
       default: null,
     },
-
     reason: {
-      type: String,
+      type: 'string',
       trim: true,
       default: null,
     },
-
     changeReason: {
-      type: String,
+      type: 'string',
       trim: true,
       default: null,
     },
-
     oldSlotId: {
-      type: mongoose.Schema.Types.ObjectId,
+      type: 'id',
       ref: 'TimeSlot',
       default: null,
     },
-
     newSlotId: {
-      type: mongoose.Schema.Types.ObjectId,
+      type: 'id',
       ref: 'TimeSlot',
       default: null,
     },
-
     cancelledTime: {
-      type: Date,
+      type: 'date',
       default: null,
     },
-
     cancelReason: {
-      type: String,
+      type: 'string',
       trim: true,
       default: null,
     },
-
     rescheduledTime: {
-      type: Date,
+      type: 'date',
       default: null,
     },
-
     performedBy: {
-      type: mongoose.Schema.Types.Mixed,
+      type: 'mixed',
       default: null,
     },
   },
-  {
-    timestamps: true,
-    collection: 'audit_logs',
-  },
-);
-
-auditLogSchema.index({
-  appointmentId: 1,
-  createdAt: -1,
+  indexes: auditTable.indexes.map((idx) => [idx.keys, idx.options]),
 });
 
-auditLogSchema.index({
-  actorType: 1,
-  createdAt: -1,
-});
-
-export const AuditLog =
-  mongoose.models.AuditLog ||
-  mongoose.model('AuditLog', auditLogSchema);
-
-// In-memory buffer for testing, fast verification, and fallback
+// In-memory buffer for testing, fast verification, and offline unit tests.
 const memoryAuditLogs = [];
 
 /**
- * Record an audit log entry to memory and MongoDB (if available).
+ * Record an audit log entry to memory and SQLite (if connected).
  *
  * @param {object} data
- * @param {import('mongoose').ClientSession | null} [session=null]
+ * @param {unknown} [_tx=null]
  * @returns {Promise<object>}
  */
-export async function recordAuditLog(data, session = null) {
+export async function recordAuditLog(data, _tx = null) {
   const entry = {
     action: data.action,
     appointmentId: data.appointmentId,
@@ -165,10 +133,9 @@ export async function recordAuditLog(data, session = null) {
     memoryAuditLogs.pop();
   }
 
-  if (mongoose.connection?.readyState === 1 && AuditLog) {
+  if (sqliteConnection.readyState === 1 && AuditLog) {
     try {
-      const options = session ? { session } : {};
-      await AuditLog.create([entry], options);
+      await AuditLog.create(entry);
     } catch {
       /* fallback to memory store */
     }

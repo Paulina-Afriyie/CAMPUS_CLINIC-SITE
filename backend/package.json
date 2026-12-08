@@ -1,7 +1,7 @@
 {
   "name": "yencare-backend",
   "version": "1.0.0",
-  "description": "YɛnCare backend — Express API, MongoDB patients, and SMS wrapper",
+  "description": "YɛnCare backend — Express API, SQLite database, and SMS wrapper",
   "private": true,
   "type": "module",
   "main": "./src/index.js",
@@ -11,25 +11,26 @@
     "./models": "./src/models/index.js"
   },
   "scripts": {
-    "start": "node src/server.js",
-    "dev": "node --watch src/server.js",
+    "start": "node --disable-warning=ExperimentalWarning src/server.js",
+    "dev": "node --disable-warning=ExperimentalWarning --watch src/server.js",
+    "dev:memory": "node --disable-warning=ExperimentalWarning scripts/dev-memory.js",
     "sms:test": "node scripts/send-test-sms.js",
-    "db:migrate": "node scripts/migrate.js",
-    "db:migrate:dry": "node scripts/migrate.js --dry-run",
-    "db:seed": "node scripts/seed.js",
-    "db:seed:dry": "node scripts/seed.js --dry-run",
-    "ops:slots": "node scripts/ensure-slots.js",
-    "ops:reminders": "node scripts/send-reminders.js",
-    "ops:close-missed": "node scripts/close-missed-appointments.js",
-    "test": "node --test ./test/*.test.js"
+    "db:migrate": "node --disable-warning=ExperimentalWarning scripts/migrate.js",
+    "db:migrate:dry": "node --disable-warning=ExperimentalWarning scripts/migrate.js --dry-run",
+    "db:seed": "node --disable-warning=ExperimentalWarning scripts/seed.js",
+    "db:seed:dry": "node --disable-warning=ExperimentalWarning scripts/seed.js --dry-run",
+    "ops:slots": "node --disable-warning=ExperimentalWarning scripts/ensure-slots.js",
+    "ops:reminders": "node --disable-warning=ExperimentalWarning scripts/send-reminders.js",
+    "ops:close-missed": "node --disable-warning=ExperimentalWarning scripts/close-missed-appointments.js",
+    "test": "node --disable-warning=ExperimentalWarning --test ./test/*.test.js"
   },
   "engines": {
-    "node": ">=18"
+    "node": ">=22.5"
   },
   "keywords": [
     "yencare",
     "sms",
-    "mongodb"
+    "sqlite"
   ],
   "license": "UNLICENSED",
   "dependencies": {
@@ -40,7 +41,6 @@
     "express": "^4.21.2",
     "helmet": "^8.3.0",
     "jsonwebtoken": "^9.0.3",
-    "mongoose": "^8.24.4"
+    "yencare-platform": "file:.."
   }
 }
-

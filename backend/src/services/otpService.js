@@ -1,4 +1,4 @@
-import mongoose from 'mongoose';
+import { isValidRecordId, sqliteConnection } from '../db/connection.js';
 import { AppointmentOtp } from '../models/AppointmentOtp.js';
 import { logger } from '../lib/logger.js';
 
@@ -42,7 +42,7 @@ export function generateOtpCode(length = 4) {
 }
 
 /**
- * Store an OTP token in memory and MongoDB (if connected).
+ * Store an OTP token in memory and SQLite (if connected).
  * Overwrites any pending unconsumed OTP for the same appointment and action.
  *
  * @param {{
@@ -86,18 +86,21 @@ export async function storeOtp({
     memoryOtps.set(key, entry);
   }
 
-  // Persist to MongoDB if connection is ready
-  if (mongoose.connection?.readyState === 1 && AppointmentOtp) {
+  // Persist to SQLite if connection is ready
+  if (sqliteConnection.readyState === 1 && AppointmentOtp) {
     try {
-      await AppointmentOtp.deleteMany({
-        $or: [
-          ...(idStr && mongoose.isValidObjectId(idStr) ? [{ appointmentId: idStr }] : []),
-          ...(refStr ? [{ referenceCode: refStr }] : []),
-        ],
-        action: normAction,
-      });
+      const orClauses = [
+        ...(idStr && isValidRecordId(idStr) ? [{ appointmentId: idStr }] : []),
+        ...(refStr ? [{ referenceCode: refStr }] : []),
+      ];
+      if (orClauses.length > 0) {
+        await AppointmentOtp.deleteMany({
+          $or: orClauses,
+          action: normAction,
+        });
+      }
 
-      if (idStr && mongoose.isValidObjectId(idStr)) {
+      if (idStr && isValidRecordId(idStr)) {
         await AppointmentOtp.create({
           appointmentId: idStr,
           referenceCode: refStr || undefined,
@@ -143,16 +146,18 @@ async function findOtpRecord({ appointmentId, referenceCode, action = 'CANCEL' }
     if (found) return found;
   }
 
-  // Fallback to database
-  if (mongoose.connection?.readyState === 1 && AppointmentOtp) {
+  // Fallback to SQLite database
+  if (sqliteConnection.readyState === 1 && AppointmentOtp) {
     try {
+      const orClauses = [
+        ...(idStr && isValidRecordId(idStr) ? [{ appointmentId: idStr }] : []),
+        ...(refStr ? [{ referenceCode: refStr }] : []),
+      ];
+      if (orClauses.length === 0) return null;
       const query = {
         action: normAction,
         consumed: false,
-        $or: [
-          ...(idStr && mongoose.isValidObjectId(idStr) ? [{ appointmentId: idStr }] : []),
-          ...(refStr ? [{ referenceCode: refStr }] : []),
-        ],
+        $or: orClauses,
       };
       const doc = await AppointmentOtp.findOne(query).sort({ createdAt: -1 });
       if (doc) {

@@ -111,7 +111,7 @@ export const S02Today: React.FC = () => {
             value={deskQuery}
             onChange={(e) => setDeskQuery(e.target.value)}
             placeholder="Desk lookup: YC reference, student index, phone, or name…"
-            className="w-full pl-9 pr-3 py-2 text-xs font-normal text-[#111111] border border-[#C8CDCA] focus:border-[#087F6C] focus:ring-1 focus:ring-[#087F6C] focus:outline-none"
+            className="w-full pl-9 pr-3 py-2 text-xs font-normal text-[#111111] border border-[#C8CDCA] focus:border-[#8C003B] focus:ring-1 focus:ring-[#8C003B] focus:outline-none"
           />
         </div>
         <Button type="submit" variant="accent" size="sm" icon="search">
@@ -133,11 +133,11 @@ export const S02Today: React.FC = () => {
           </div>
         </div>
 
-        <div className="bg-white border border-[#087F6C] p-4 shadow-xs bg-[#E7F5F1]/30">
-          <div className="text-[10px] font-semibold uppercase tracking-wider text-[#087F6C] mb-1">
+        <div className="bg-white border border-[#8C003B] p-4 shadow-xs bg-[#FCEBF2]/30">
+          <div className="text-[10px] font-semibold uppercase tracking-wider text-[#8C003B] mb-1">
             Arrived
           </div>
-          <div className="text-3xl font-bold font-mono text-[#087F6C]">
+          <div className="text-3xl font-bold font-mono text-[#8C003B]">
             {arrivedCount}
           </div>
           <div className="text-[10px] text-[#66706B] mt-1 font-normal">
@@ -158,10 +158,10 @@ export const S02Today: React.FC = () => {
         </div>
 
         <div className="bg-white border border-[#D8DCD9] p-4 shadow-xs">
-          <div className="text-[10px] font-semibold uppercase tracking-wider text-[#087F6C] mb-1">
+          <div className="text-[10px] font-semibold uppercase tracking-wider text-[#8C003B] mb-1">
             In Consult
           </div>
-          <div className="text-3xl font-bold font-mono text-[#087F6C]">
+          <div className="text-3xl font-bold font-mono text-[#8C003B]">
             {inConsultation}
           </div>
           <div className="text-[10px] text-[#66706B] mt-1 font-normal">
@@ -207,10 +207,10 @@ export const S02Today: React.FC = () => {
       </div>
 
       {arrivedCount > 0 && (
-        <div className="bg-[#E7F5F1] border border-[#99D5C8] p-4">
+        <div className="bg-[#FCEBF2] border border-[#E9B8CC] p-4">
           <div className="flex items-center justify-between mb-3">
             <div>
-              <h2 className="text-xs font-bold uppercase tracking-wider text-[#087F6C]">
+              <h2 className="text-xs font-bold uppercase tracking-wider text-[#8C003B]">
                 Waiting at reception ({arrivedCount})
               </h2>
               <p className="text-[11px] text-[#66706B] mt-0.5">
@@ -220,7 +220,7 @@ export const S02Today: React.FC = () => {
           </div>
           <div className="space-y-2">
             {arrivedPatients.map((app) => (
-              <div key={app.id} className="bg-white border border-[#99D5C8] p-3 flex items-center justify-between gap-3">
+              <div key={app.id} className="bg-white border border-[#E9B8CC] p-3 flex items-center justify-between gap-3">
                 <button
                   type="button"
                   onClick={() => {
@@ -237,7 +237,7 @@ export const S02Today: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => checkInPatient(app.id)}
-                  className="px-3 py-1.5 bg-[#087F6C] text-white hover:bg-[#066A5A] font-semibold uppercase text-[11px] border border-[#087F6C] cursor-pointer shrink-0"
+                  className="px-3 py-1.5 bg-[#8C003B] text-white hover:bg-[#AB0048] font-semibold uppercase text-[11px] border border-[#8C003B] cursor-pointer shrink-0"
                 >
                   Check In to Queue
                 </button>
@@ -257,7 +257,7 @@ export const S02Today: React.FC = () => {
             </h2>
             <button
               onClick={() => setStaffScreen('S03_APPOINTMENTS')}
-              className="text-xs font-semibold text-[#087F6C] hover:underline cursor-pointer flex items-center gap-1"
+              className="text-xs font-semibold text-[#8C003B] hover:underline cursor-pointer flex items-center gap-1"
             >
               <span>View all ({totalBooked})</span>
               <span className="material-symbols-outlined text-[14px]">arrow_forward</span>
@@ -311,7 +311,7 @@ export const S02Today: React.FC = () => {
               <span className="text-xs font-bold uppercase tracking-wider text-[#111111]">
                 Active Consultation Rooms
               </span>
-              <span className="px-2 py-0.5 bg-[#E7F5F1] text-[#087F6C] text-[10px] font-semibold uppercase">
+              <span className="px-2 py-0.5 bg-[#FCEBF2] text-[#8C003B] text-[10px] font-semibold uppercase">
                 2 Active
               </span>
             </div>
@@ -319,7 +319,7 @@ export const S02Today: React.FC = () => {
             {/* Room 1 */}
             <div className="p-3 bg-[#F7F8F7] border border-[#D8DCD9] mb-3">
               <div className="flex items-center justify-between mb-1">
-                <span className="text-[10px] font-bold uppercase tracking-wider text-[#087F6C]">
+                <span className="text-[10px] font-bold uppercase tracking-wider text-[#8C003B]">
                   Room 1
                 </span>
                 <span className="text-[10px] text-[#66706B]">General OPD</span>
@@ -333,7 +333,7 @@ export const S02Today: React.FC = () => {
             {/* Room 2 */}
             <div className="p-3 bg-[#F7F8F7] border border-[#D8DCD9] mb-4">
               <div className="flex items-center justify-between mb-1">
-                <span className="text-[10px] font-bold uppercase tracking-wider text-[#087F6C]">
+                <span className="text-[10px] font-bold uppercase tracking-wider text-[#8C003B]">
                   Room 2
                 </span>
                 <span className="text-[10px] text-[#66706B]">Reviews & OPD</span>

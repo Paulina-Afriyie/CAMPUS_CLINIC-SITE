@@ -1,24 +1,24 @@
 import { accraTodayIso, upcomingWeekdays } from "../lib/accraTime";
 
-/** Official KNUST health facilities used by the public booking wizard. */
+/** Official USTED campus health facilities used by the public booking wizard. */
 
 
 export const CLINIC_SITES = [
   {
     id: "students-clinic",
-    name: "KNUST Students' Clinic",
-    location: "Opposite Hall 7, Africa Hall Road",
-    description: "Public health department outpatient clinic for students.",
+    name: "USTED Kumasi Campus Clinic",
+    location: "Tanoso Main Campus, Kumasi (P.O. Box 1277)",
+    description: "Campus Health Services outpatient clinic at USTED's main campus in Tanoso, Kumasi.",
     openTime: "8:00 AM",
     closeTime: "4:00 PM",
     hoursLabel: "Mon–Fri: 8:00 AM – 4:00 PM",
   },
   {
     id: "knust-hospital",
-    name: "KNUST Hospital",
-    location: "North-eastern campus, Kumasi–Accra Highway (N6) · MCPG+GCX",
+    name: "USTED-Mampong Campus Clinic",
+    location: "Asante Mampong Campus (P.O. Box 40, Mampong-Ashanti)",
     description:
-      "University Health Services district-level hospital serving students, staff, and the public.",
+      "Campus Health Services facility serving students, university staff, and the Mampong-Ashanti community.",
     openTime: "12:00 AM",
     closeTime: "11:59 PM",
     hoursLabel: "Open 24 hours",
@@ -171,7 +171,7 @@ export function getArriveByLabel(hhmm) {
 }
 
 export function isValidStudentIndex(value) {
-  return /^\d{8}$/.test(String(value || "").trim());
+  return /^\d{10}$/.test(String(value || "").trim());
 }
 
 /** Accept common Ghana mobile forms used by the prototype / backend. */

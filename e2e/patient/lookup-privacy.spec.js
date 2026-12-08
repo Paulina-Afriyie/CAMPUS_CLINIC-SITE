@@ -1,5 +1,4 @@
 import { expect, test } from '@playwright/test';
-import { ObjectId } from 'mongodb';
 import { RECEPTIONIST } from '../helpers/auth-helper.js';
 import { accraParts } from '../../backend/src/lib/accraTime.js';
 import {
@@ -10,6 +9,7 @@ import {
   dbSkipReason,
   FIXTURE_TAG,
   getDb,
+  newRecordId,
   patientPhone,
   staffToken,
 } from '../helpers/db-helper.js';
@@ -115,7 +115,7 @@ test.describe('appointment lookup privacy (patient pages)', () => {
       start += 1;
     }
     const time = hm(start);
-    const slotId = new ObjectId();
+    const slotId = newRecordId();
     const stamp = new Date();
     await db.collection('time_slots').insertOne({
       _id: slotId,
@@ -140,21 +140,21 @@ test.describe('appointment lookup privacy (patient pages)', () => {
     });
 
     const tail = `${testInfo.repeatEachIndex % 10}${String(Date.now() % 1000).padStart(3, '0')}`;
-    const studentIndex = `2098${tail}`;
+    const studentIndex = `209800${tail}`;
     const subscriber = `2098${tail}7`;
     created.patientIndexes.push(studentIndex);
 
     const calls = recordApiTraffic(page);
     await page.goto('/appointments');
     await page.getByRole('button', { name: /Book an available appointment/i }).click();
-    const afterHours = page.getByRole('button', { name: /Book at KNUST Hospital/i });
+    const afterHours = page.getByRole('button', { name: /Book at USTED-Mampong Campus Clinic/i });
     if (await afterHours.isVisible().catch(() => false)) await afterHours.click();
     await page.getByLabel('Name').fill('Privacy Journey Patient');
     await page.getByLabel('Student Index Number').fill(studentIndex);
     await page.getByLabel('Phone Number').fill(subscriber);
     await page.getByRole('button', { name: 'Continue' }).click();
     await page.getByRole('heading', { name: 'Choose Your Clinic' }).waitFor();
-    await page.getByRole('button', { name: /KNUST Hospital/ }).first().click();
+    await page.getByRole('button', { name: /USTED-Mampong Campus Clinic/ }).first().click();
     await page.getByRole('button', { name: 'Continue' }).click();
     await page.getByRole('button', { name: /General OPD/i }).first().click();
     await page.getByRole('button', { name: 'Continue' }).click();

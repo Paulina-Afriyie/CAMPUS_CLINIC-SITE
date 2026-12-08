@@ -173,13 +173,13 @@ export default function DoctorWorkstation({ staff }) {
           <p className="mb-1 text-[10px] font-semibold uppercase tracking-wider text-gray-500">
             Consultation workstation · {isDoctor ? (staff?.name || "Doctor") : "Staff"}
           </p>
-          <h1 className="mb-1 text-3xl font-bold text-[#173b3a]">Call next patient</h1>
-          <p className="text-sm font-semibold text-[#176b5f]">
+          <h1 className="mb-1 text-3xl font-bold text-[#66012B]">Call next patient</h1>
+          <p className="text-sm font-semibold text-[#8C003B]">
             {selectedDate} · {CLINIC_SITE_LABELS[clinicSite] || clinicSite} · bound to {selectedName}
           </p>
         </div>
         <div className="flex flex-wrap items-end gap-3">
-          <label className="flex flex-col gap-1 text-sm text-[#173b3a]">
+          <label className="flex flex-col gap-1 text-sm text-[#66012B]">
             <span className="font-semibold">Clinic site</span>
             <select
               value={clinicSite}
@@ -187,7 +187,7 @@ export default function DoctorWorkstation({ staff }) {
                 setClinicSite(event.target.value);
                 setSelectedRoomId("");
               }}
-              className="rounded-xl border border-[#dce8df] bg-white px-3 py-2 text-sm outline-none focus:border-[#176b5f]"
+              className="rounded-xl border border-[#EED5DF] bg-white px-3 py-2 text-sm outline-none focus:border-[#8C003B]"
             >
               {Object.entries(CLINIC_SITE_LABELS).map(([value, label]) => (
                 <option key={value} value={value}>
@@ -196,12 +196,12 @@ export default function DoctorWorkstation({ staff }) {
               ))}
             </select>
           </label>
-          <label className="flex flex-col gap-1 text-sm text-[#173b3a]">
+          <label className="flex flex-col gap-1 text-sm text-[#66012B]">
             <span className="font-semibold">Active room</span>
             <select
               value={selectedRoomId}
               onChange={(event) => setSelectedRoomId(event.target.value)}
-              className="rounded-xl border border-[#dce8df] bg-white px-3 py-2 text-sm outline-none focus:border-[#176b5f]"
+              className="rounded-xl border border-[#EED5DF] bg-white px-3 py-2 text-sm outline-none focus:border-[#8C003B]"
             >
               {rooms
                 .filter((room) => room.clinicSite === clinicSite)
@@ -217,8 +217,8 @@ export default function DoctorWorkstation({ staff }) {
             onClick={() => setSelectedDate(accraTodayIso())}
             className={`rounded-xl border px-3 py-2 text-xs font-semibold ${
               selectedDate === accraTodayIso()
-                ? "border-[#176b5f] bg-[#176b5f] text-white"
-                : "border-[#dce8df] bg-white text-[#173b3a]"
+                ? "border-[#8C003B] bg-[#8C003B] text-white"
+                : "border-[#EED5DF] bg-white text-[#66012B]"
             }`}
           >
             Today
@@ -227,12 +227,12 @@ export default function DoctorWorkstation({ staff }) {
       </div>
 
       {notification && (
-        <div className="mb-4 flex items-center justify-between rounded-xl border border-[#99D5C8] bg-[#E7F5F1] px-4 py-3 text-sm text-[#087F6C]">
+        <div className="mb-4 flex items-center justify-between rounded-xl border border-[#E9B8CC] bg-[#FCEBF2] px-4 py-3 text-sm text-[#8C003B]">
           <span>🔔 {notification}</span>
           <button
             type="button"
             onClick={() => setNotification("")}
-            className="text-xs font-semibold underline hover:text-[#066A5A]"
+            className="text-xs font-semibold underline hover:text-[#AB0048]"
           >
             Dismiss
           </button>
@@ -263,7 +263,7 @@ export default function DoctorWorkstation({ staff }) {
       )}
 
       <div className="grid gap-4 lg:grid-cols-[1.2fr_0.8fr]">
-        <section className="rounded-2xl border border-[#dce8df] bg-white p-5 shadow-[0_8px_20px_rgba(23,59,58,0.05)]">
+        <section className="rounded-2xl border border-[#EED5DF] bg-white p-5 shadow-[0_8px_20px_rgba(140, 0, 59,0.05)]">
           <h2 className="text-xs font-bold uppercase tracking-wider text-[#66706B]">
             {isDoctor ? `Now consulting: ${staff?.name || selectedName}` : `Now in ${selectedName}`}
           </h2>
@@ -273,17 +273,17 @@ export default function DoctorWorkstation({ staff }) {
             <div className="mt-4 space-y-4">
               <div className="flex items-start justify-between gap-3">
                 <div>
-                  <p className="font-mono text-3xl font-bold text-[#176b5f]">
+                  <p className="font-mono text-3xl font-bold text-[#8C003B]">
                     {called.queueToken || "—"}
                   </p>
-                  <h3 className="mt-2 text-xl font-bold text-[#173b3a]">{called.patientName}</h3>
+                  <h3 className="mt-2 text-xl font-bold text-[#66012B]">{called.patientName}</h3>
                   <p className="mt-1 text-sm text-gray-500">
                     {called.reference} · {called.service}
                     {called.studentIndex ? ` · Index ${called.studentIndex}` : ""}
                   </p>
-                  <ElapsedTimer resetKey={called.id} className="mt-2 text-sm text-[#176b5f]" />
+                  <ElapsedTimer resetKey={called.id} className="mt-2 text-sm text-[#8C003B]" />
                 </div>
-                <span className="rounded-full bg-[#E7F5F1] px-3 py-1 text-xs font-semibold text-[#176b5f]">
+                <span className="rounded-full bg-[#FCEBF2] px-3 py-1 text-xs font-semibold text-[#8C003B]">
                   CALLED
                 </span>
               </div>
@@ -292,7 +292,7 @@ export default function DoctorWorkstation({ staff }) {
                   type="button"
                   onClick={handleComplete}
                   disabled={busy}
-                  className="rounded-xl bg-[#176b5f] px-3 py-2.5 text-sm font-semibold text-white hover:bg-[#14594f] disabled:opacity-60"
+                  className="rounded-xl bg-[#8C003B] px-3 py-2.5 text-sm font-semibold text-white hover:bg-[#AB0048] disabled:opacity-60"
                 >
                   Complete visit
                 </button>
@@ -313,7 +313,7 @@ export default function DoctorWorkstation({ staff }) {
                 type="button"
                 onClick={() => handleCallNext()}
                 disabled={busy || !selectedRoom}
-                className="mt-4 rounded-xl bg-[#176b5f] px-4 py-3 text-sm font-semibold text-white hover:bg-[#14594f] disabled:opacity-60"
+                className="mt-4 rounded-xl bg-[#8C003B] px-4 py-3 text-sm font-semibold text-white hover:bg-[#AB0048] disabled:opacity-60"
               >
                 {busy ? "Calling…" : "Call next patient"}
               </button>
@@ -325,14 +325,14 @@ export default function DoctorWorkstation({ staff }) {
               type="button"
               onClick={() => handleCallNext({ completePrevious: true })}
               disabled={busy}
-              className="mt-4 w-full rounded-xl border border-[#dce8df] px-4 py-2.5 text-sm font-semibold text-[#173b3a] hover:bg-[#f5faf7] disabled:opacity-60"
+              className="mt-4 w-full rounded-xl border border-[#EED5DF] px-4 py-2.5 text-sm font-semibold text-[#66012B] hover:bg-[#FDF2F6] disabled:opacity-60"
             >
               {busy ? "Working…" : "Call next (after completing current)"}
             </button>
           )}
         </section>
 
-        <section className="rounded-2xl border border-[#dce8df] bg-white p-5">
+        <section className="rounded-2xl border border-[#EED5DF] bg-white p-5">
           <h2 className="text-xs font-bold uppercase tracking-wider text-[#66706B]">
             {isDoctor ? `Waiting for ${staff?.name || selectedName} (${waiting.length})` : `Waiting for ${selectedName} (${waiting.length})`}
           </h2>
@@ -343,10 +343,10 @@ export default function DoctorWorkstation({ staff }) {
               {waiting.map((appt, index) => (
                 <li
                   key={appt.id}
-                  className="flex items-center justify-between rounded-xl border border-[#dce8df] px-3 py-2"
+                  className="flex items-center justify-between rounded-xl border border-[#EED5DF] px-3 py-2"
                 >
                   <div>
-                    <p className="font-mono text-sm font-bold text-[#173b3a]">
+                    <p className="font-mono text-sm font-bold text-[#66012B]">
                       {appt.queueToken || "—"}
                     </p>
                     <p className="text-xs text-gray-500">
@@ -354,7 +354,7 @@ export default function DoctorWorkstation({ staff }) {
                     </p>
                   </div>
                   {index === 0 && (
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-[#176b5f]">
+                    <span className="text-[10px] font-bold uppercase tracking-wider text-[#8C003B]">
                       Next
                     </span>
                   )}

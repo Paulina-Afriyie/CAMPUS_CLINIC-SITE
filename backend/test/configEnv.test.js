@@ -9,7 +9,7 @@ import {
 describe('Startup Environment Validator (config/env.js)', () => {
   const validDevEnv = {
     PORT: '4000',
-    MONGODB_URI: 'mongodb://127.0.0.1:27017/yencare',
+    SQLITE_DB_PATH: './data/yencare.sqlite',
     JWT_SECRET: 'local-dev-jwt-secret-very-secure',
     SMS_PROVIDER: 'mock',
   };
@@ -17,12 +17,11 @@ describe('Startup Environment Validator (config/env.js)', () => {
   const validProdEnv = {
     NODE_ENV: 'production',
     PORT: '4000',
-    MONGODB_URI: 'mongodb+srv://user:pass@cluster.mongodb.net/yencare',
+    SQLITE_DB_PATH: '/var/data/yencare.sqlite',
     JWT_SECRET: 'production-strong-secret-key-32-chars',
     SMS_PROVIDER: 'mnotify',
     MNOTIFY_API_KEY: 'mnotify_api_key_valid_123',
-    MONGO_MIN_POOL_SIZE: '10',
-    MONGO_MAX_POOL_SIZE: '50',
+    SQLITE_BUSY_TIMEOUT_MS: '5000',
   };
 
   describe('validateEnv', () => {
@@ -31,18 +30,18 @@ describe('Startup Environment Validator (config/env.js)', () => {
       assert.equal(res.valid, true);
       assert.equal(res.errors.length, 0);
       assert.equal(res.config.port, 4000);
-      assert.equal(res.config.mongoUri, 'mongodb://127.0.0.1:27017/yencare');
+      assert.equal(res.config.sqliteDbPath, './data/yencare.sqlite');
       assert.equal(res.config.jwtSecret, 'local-dev-jwt-secret-very-secure');
     });
 
-    it('accepts MONGO_URI as an alias for MONGODB_URI', () => {
+    it('accepts :memory: and DATABASE_URL as an alias for SQLITE_DB_PATH', () => {
       const res = validateEnv({
         PORT: '4000',
-        MONGO_URI: 'mongodb://localhost:27017/yencare_test',
+        DATABASE_URL: ':memory:',
         JWT_SECRET: 'dev-secret-valid',
       });
       assert.equal(res.valid, true);
-      assert.equal(res.config.mongoUri, 'mongodb://localhost:27017/yencare_test');
+      assert.equal(res.config.sqliteDbPath, ':memory:');
     });
 
     it('accepts MNOTIFY_KEY as an alias for MNOTIFY_API_KEY', () => {
@@ -64,17 +63,17 @@ describe('Startup Environment Validator (config/env.js)', () => {
       assert.ok(res.errors.some((e) => e.variable === 'PORT'));
     });
 
-    it('rejects a missing or malformed MongoDB connection string', () => {
+    it('rejects a missing or malformed SQLite database path', () => {
       const missing = validateEnv({
         ...validDevEnv,
-        MONGODB_URI: '',
+        SQLITE_DB_PATH: '',
       });
       assert.equal(missing.valid, false);
-      assert.ok(missing.errors.some((e) => e.variable.includes('MONGODB_URI')));
+      assert.ok(missing.errors.some((e) => e.variable.includes('SQLITE_DB_PATH')));
 
       const badProto = validateEnv({
         ...validDevEnv,
-        MONGODB_URI: 'http://localhost:27017/yencare',
+        SQLITE_DB_PATH: 'http://localhost:4000/yencare',
       });
       assert.equal(badProto.valid, false);
       assert.ok(badProto.errors.some((e) => e.message.includes('protocol format')));
@@ -107,27 +106,26 @@ describe('Startup Environment Validator (config/env.js)', () => {
       assert.ok(res.errors.some((e) => e.variable.includes('MNOTIFY')));
     });
 
-    it('rejects inverted connection pool boundaries', () => {
+    it('rejects invalid SQLite busy timeout below 100ms', () => {
       const res = validateEnv({
         ...validDevEnv,
-        MONGO_MIN_POOL_SIZE: '100',
-        MONGO_MAX_POOL_SIZE: '10',
+        SQLITE_BUSY_TIMEOUT_MS: '50',
       });
       assert.equal(res.valid, false);
-      assert.ok(res.errors.some((e) => e.variable === 'MONGO_MIN_POOL_SIZE'));
+      assert.ok(res.errors.some((e) => e.variable === 'SQLITE_BUSY_TIMEOUT_MS'));
     });
   });
 
   describe('formatDiagnosticBanner', () => {
     it('produces formatted ASCII box containing errors and action items', () => {
       const banner = formatDiagnosticBanner(
-        [{ variable: 'MONGODB_URI', message: 'Missing', help: 'Set MONGODB_URI' }],
+        [{ variable: 'SQLITE_DB_PATH', message: 'Missing', help: 'Set SQLITE_DB_PATH' }],
         [{ variable: 'JWT_SECRET', message: 'Using default' }],
       );
       assert.ok(banner.includes('YENCARE BACKEND — STARTUP ENVIRONMENT VALIDATION'));
       assert.ok(banner.includes('CRITICAL CONFIGURATION ERRORS'));
-      assert.ok(banner.includes('[MONGODB_URI]: Missing'));
-      assert.ok(banner.includes('Set MONGODB_URI'));
+      assert.ok(banner.includes('[SQLITE_DB_PATH]: Missing'));
+      assert.ok(banner.includes('Set SQLITE_DB_PATH'));
       assert.ok(banner.includes('[JWT_SECRET]: Using default'));
     });
   });
@@ -136,7 +134,7 @@ describe('Startup Environment Validator (config/env.js)', () => {
     it('returns config object when environment is valid', () => {
       const config = assertValidEnv(validDevEnv, { logWarnings: false });
       assert.equal(config.port, 4000);
-      assert.equal(config.mongoUri, 'mongodb://127.0.0.1:27017/yencare');
+      assert.equal(config.sqliteDbPath, './data/yencare.sqlite');
     });
 
     it('halts and throws detailed Error when critical environment variables are missing', () => {

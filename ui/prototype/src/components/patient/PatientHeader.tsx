@@ -19,8 +19,8 @@ export const PatientHeader: React.FC = () => {
 
       <div className="flex items-center gap-2">
         <span className="hidden sm:flex items-center gap-1.5 text-[11px] font-medium text-[#66706B]">
-          <span className={`w-1.5 h-1.5 rounded-full ${isOpen ? 'bg-[#087F6C]' : 'bg-[#C53030]'}`}></span>
-          <span className={isOpen ? 'text-[#087F6C] font-semibold' : 'text-[#C53030] font-semibold'}>
+          <span className={`w-1.5 h-1.5 rounded-full ${isOpen ? 'bg-[#8C003B]' : 'bg-[#C53030]'}`}></span>
+          <span className={isOpen ? 'text-[#8C003B] font-semibold' : 'text-[#C53030] font-semibold'}>
             {isOpen ? 'Open' : 'Closed'}
           </span>
           <span className="font-mono tabular-nums text-[#66706B]">{time} Accra</span>

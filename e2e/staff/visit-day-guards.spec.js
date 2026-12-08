@@ -260,7 +260,7 @@ test.describe('visit-day check-in and no-show guards', () => {
   test('7 · rescheduling onto a slot that already started is refused', async ({ request }) => {
     test.skip(
       !(await supportsTransactions()),
-      'rescheduleAppointment runs in a Mongo transaction; point E2E_MONGODB_URI at a replica set to cover this guard',
+      'rescheduleAppointment runs inside a SQLite transaction; point E2E_SQLITE_DB_PATH at a seeded e2e SQLite DB to cover this guard',
     );
 
     test.skip(
@@ -305,7 +305,7 @@ test.describe('visit-day check-in and no-show guards', () => {
   test('7b · rescheduling with only the booking phone, and no OTP, is refused', async ({ request }) => {
     test.skip(
       !(await supportsTransactions()),
-      'rescheduleAppointment runs in a Mongo transaction; point E2E_MONGODB_URI at a replica set to cover this guard',
+      'rescheduleAppointment runs inside a SQLite transaction; point E2E_SQLITE_DB_PATH at a seeded e2e SQLite DB to cover this guard',
     );
 
     const appointment = await createAppointmentFixture({

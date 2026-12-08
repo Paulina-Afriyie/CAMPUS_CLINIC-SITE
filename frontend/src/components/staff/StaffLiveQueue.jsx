@@ -43,12 +43,12 @@ export default function StaffLiveQueue({
 
   if (empty) {
     return (
-      <div className="mx-auto max-w-xl rounded-2xl border border-[#dce8df] bg-white p-10 text-center">
-        <h2 className="text-2xl font-bold text-[#173b3a]">No patients in the queue</h2>
-        <p className="mt-2 text-xs font-semibold uppercase tracking-wider text-[#176b5f]">
+      <div className="mx-auto max-w-xl rounded-2xl border border-[#EED5DF] bg-white p-10 text-center">
+        <h2 className="text-2xl font-bold text-[#66012B]">No patients in the queue</h2>
+        <p className="mt-2 text-xs font-semibold uppercase tracking-wider text-[#8C003B]">
           {selectedDateLabel || selectedDate || "Today"}
         </p>
-        <p className="mt-3 text-sm text-[#607672]">
+        <p className="mt-3 text-sm text-[#5A464E]">
           The waiting corridor and consultation rooms are currently clear for
           today&apos;s visits. Arriving patients can be checked in from the
           appointments roster for this date.
@@ -57,14 +57,14 @@ export default function StaffLiveQueue({
           <button
             type="button"
             onClick={onOpenRoster}
-            className="rounded-xl bg-[#176b5f] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#14594f]"
+            className="rounded-xl bg-[#8C003B] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#AB0048]"
           >
             View Appointments
           </button>
           <button
             type="button"
             onClick={onOpenWalkIn}
-            className="rounded-xl border border-[#dce8df] px-4 py-2.5 text-sm font-semibold text-[#173b3a] hover:bg-[#f5faf7]"
+            className="rounded-xl border border-[#EED5DF] px-4 py-2.5 text-sm font-semibold text-[#66012B] hover:bg-[#FDF2F6]"
           >
             + Add Walk-In
           </button>
@@ -75,13 +75,13 @@ export default function StaffLiveQueue({
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col gap-3 border-b border-[#dce8df] pb-4 sm:flex-row sm:items-end sm:justify-between">
+      <div className="flex flex-col gap-3 border-b border-[#EED5DF] pb-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <p className="text-[10px] font-semibold uppercase tracking-wider text-gray-500">
             Clinical Workstation · {clinicLabel}
           </p>
-          <h2 className="text-2xl font-bold text-[#173b3a]">Live Virtual Queue Board</h2>
-          <p className="mt-1 text-sm font-semibold text-[#176b5f]">
+          <h2 className="text-2xl font-bold text-[#66012B]">Live Virtual Queue Board</h2>
+          <p className="mt-1 text-sm font-semibold text-[#8C003B]">
             {selectedDateLabel || selectedDate || "Today"}
           </p>
         </div>
@@ -89,7 +89,7 @@ export default function StaffLiveQueue({
           <button
             type="button"
             onClick={onOpenWalkIn}
-            className="rounded-xl border border-[#dce8df] px-3 py-2 text-xs font-semibold text-[#173b3a] hover:bg-[#f5faf7]"
+            className="rounded-xl border border-[#EED5DF] px-3 py-2 text-xs font-semibold text-[#66012B] hover:bg-[#FDF2F6]"
           >
             + Add Walk-In
           </button>
@@ -97,7 +97,7 @@ export default function StaffLiveQueue({
             {waiting.length} Waiting
           </span>
           {arrived.length > 0 && (
-            <span className="rounded-xl border border-[#99D5C8] bg-[#E7F5F1] px-3 py-1.5 text-xs font-semibold text-[#176b5f]">
+            <span className="rounded-xl border border-[#E9B8CC] bg-[#FCEBF2] px-3 py-1.5 text-xs font-semibold text-[#8C003B]">
               {arrived.length} At desk
             </span>
           )}
@@ -106,7 +106,7 @@ export default function StaffLiveQueue({
 
       <div className="grid gap-6 lg:grid-cols-3">
         <div className="space-y-4">
-          <div className="rounded-2xl border border-[#dce8df] bg-white p-4">
+          <div className="rounded-2xl border border-[#EED5DF] bg-white p-4">
             <div className="mb-3 flex items-center justify-between border-b border-[#e5e7e6] pb-2">
               <span className="text-[11px] font-semibold uppercase tracking-wider text-[#66706B]">
                 Active Consultations
@@ -117,8 +117,8 @@ export default function StaffLiveQueue({
                   SYNC PAUSED · Last sync {lastUpdated}
                 </span>
               ) : (
-                <span className="flex items-center gap-1.5 text-[10px] font-bold text-[#176b5f]">
-                  <span className="h-2 w-2 animate-pulse rounded-full bg-[#176b5f]" />
+                <span className="flex items-center gap-1.5 text-[10px] font-bold text-[#8C003B]">
+                  <span className="h-2 w-2 animate-pulse rounded-full bg-[#8C003B]" />
                   LIVE · {lastUpdated}
                 </span>
               )}
@@ -126,30 +126,30 @@ export default function StaffLiveQueue({
             {called.length > 0 ? (
               <div className="space-y-3">
                 {called.map((appt) => (
-                  <div key={appt.id} className="border-2 border-[#176b5f] bg-[#E7F5F1]/40 p-4">
+                  <div key={appt.id} className="border-2 border-[#8C003B] bg-[#FCEBF2]/40 p-4">
                     <div className="flex items-center justify-between">
-                      <span className="bg-[#176b5f] px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white">
+                      <span className="bg-[#8C003B] px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white">
                         {appt.roomName || "Room"}
                       </span>
                       {appt.bookingType === "WALK_IN" && (
                         <StatusBadge status="WALK_IN" size="sm" />
                       )}
                     </div>
-                    <p className="mt-2 font-mono text-4xl font-bold text-[#173b3a]">
+                    <p className="mt-2 font-mono text-4xl font-bold text-[#66012B]">
                       {appt.queueToken || "—"}
                     </p>
-                    <h3 className="mt-1 text-base font-bold text-[#173b3a]">{appt.patientName}</h3>
+                    <h3 className="mt-1 text-base font-bold text-[#66012B]">{appt.patientName}</h3>
                     <p className="text-xs text-[#66706B]">
                       Ref: {appt.reference}
                       {appt.studentIndex ? ` · Idx: ${appt.studentIndex}` : ""}
                     </p>
-                    <ElapsedTimer resetKey={appt.id} className="mt-1 text-xs font-semibold text-[#176b5f]" />
+                    <ElapsedTimer resetKey={appt.id} className="mt-1 text-xs font-semibold text-[#8C003B]" />
                     {canComplete && (
                       <button
                         type="button"
                         onClick={() => onComplete(appt.id)}
                         disabled={updatingId === appt.id}
-                        className="mt-3 w-full rounded-xl bg-[#176b5f] px-3 py-2 text-xs font-semibold text-white hover:bg-[#14594f] disabled:opacity-60"
+                        className="mt-3 w-full rounded-xl bg-[#8C003B] px-3 py-2 text-xs font-semibold text-white hover:bg-[#AB0048] disabled:opacity-60"
                       >
                         Complete Visit
                       </button>
@@ -163,8 +163,8 @@ export default function StaffLiveQueue({
           </div>
 
           {canCallNext && rooms.length > 0 && (
-            <div className="rounded-2xl border border-[#dce8df] bg-white p-4">
-              <p className="text-xs font-bold text-[#173b3a]">
+            <div className="rounded-2xl border border-[#EED5DF] bg-white p-4">
+              <p className="text-xs font-bold text-[#66012B]">
                 {waiting[0]
                   ? `Call next patient (${waiting[0].patientName})`
                   : "Call next patient"}
@@ -176,7 +176,7 @@ export default function StaffLiveQueue({
                     type="button"
                     onClick={() => onCallNext(room)}
                     disabled={Boolean(busyRoomId)}
-                    className="rounded-xl bg-[#173b3a] px-3 py-2 text-xs font-semibold text-white hover:bg-[#176b5f] disabled:opacity-60"
+                    className="rounded-xl bg-[#66012B] px-3 py-2 text-xs font-semibold text-white hover:bg-[#8C003B] disabled:opacity-60"
                   >
                     {busyRoomId === room.id ? "Calling…" : `→ ${room.name}`}
                   </button>
@@ -186,15 +186,15 @@ export default function StaffLiveQueue({
           )}
 
           {arrived.length > 0 && (
-            <div className="space-y-2 rounded-2xl border border-[#99D5C8] bg-[#E7F5F1] p-4">
-              <p className="text-[11px] font-bold uppercase tracking-wider text-[#176b5f]">
+            <div className="space-y-2 rounded-2xl border border-[#E9B8CC] bg-[#FCEBF2] p-4">
+              <p className="text-[11px] font-bold uppercase tracking-wider text-[#8C003B]">
                 Arrived — not yet queued
               </p>
               {arrived.map((appt) => {
                 const actionState = staffActionState(appt);
                 return (
-                <div key={appt.id} className="rounded-xl border border-[#99D5C8] bg-white p-3">
-                  <p className="text-xs font-semibold text-[#173b3a]">{appt.patientName}</p>
+                <div key={appt.id} className="rounded-xl border border-[#E9B8CC] bg-white p-3">
+                  <p className="text-xs font-semibold text-[#66012B]">{appt.patientName}</p>
                   <p className="text-[10px] text-[#66706B]">
                     {appt.reference} · {appt.time}
                   </p>
@@ -220,9 +220,9 @@ export default function StaffLiveQueue({
           )}
         </div>
 
-        <div className="lg:col-span-2 overflow-hidden rounded-2xl border border-[#dce8df] bg-white">
-          <div className="flex items-center justify-between border-b border-[#dce8df] bg-[#f7f8f7] p-4">
-            <h3 className="text-xs font-bold uppercase tracking-wider text-[#173b3a]">
+        <div className="lg:col-span-2 overflow-hidden rounded-2xl border border-[#EED5DF] bg-white">
+          <div className="flex items-center justify-between border-b border-[#EED5DF] bg-[#f7f8f7] p-4">
+            <h3 className="text-xs font-bold uppercase tracking-wider text-[#66012B]">
               Waiting Corridor ({waiting.length})
             </h3>
             <span className="text-xs text-[#66706B]">Virtual & physical waiting line</span>
@@ -249,7 +249,7 @@ export default function StaffLiveQueue({
                     <tr key={appt.id}>
                       <td className="p-3.5 font-mono text-sm font-bold">{appt.queueToken || "—"}</td>
                       <td className="p-3.5">
-                        <p className="font-semibold text-[#173b3a]">{appt.patientName}</p>
+                        <p className="font-semibold text-[#66012B]">{appt.patientName}</p>
                         <p className="text-[10px] text-[#66706B]">
                           {appt.reference}
                           {appt.studentIndex ? ` · ${appt.studentIndex}` : ""}

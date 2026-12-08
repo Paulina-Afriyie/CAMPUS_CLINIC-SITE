@@ -62,7 +62,7 @@ export const P11AppointmentDetail: React.FC = () => {
 
         <div className="text-center mb-4">
           <div className="text-[11px] font-semibold text-[#66706B] uppercase tracking-wider mb-1">
-            KNUST {siteName}
+            {siteName}
           </div>
           <h1 className="text-2xl font-bold tracking-tight text-[#111111] mb-1">
             Your Appointment
@@ -102,20 +102,20 @@ export const P11AppointmentDetail: React.FC = () => {
           </div>
           <div className="p-3.5 bg-white flex justify-between items-center">
             <span className="text-[#66706B] font-medium">Time</span>
-            <span className="font-bold text-[#087F6C]">{app.time}</span>
+            <span className="font-bold text-[#8C003B]">{app.time}</span>
           </div>
           <div className="p-3.5 bg-[#F7F8F7] flex justify-between items-center">
             <span className="text-[#66706B] font-medium">Clinic Site</span>
-            <span className="font-semibold text-[#111111]">KNUST {siteName}</span>
+            <span className="font-semibold text-[#111111]">{siteName}</span>
           </div>
           <div className="p-3.5 bg-white flex justify-between items-center">
             <span className="text-[#66706B] font-medium">Visit Type</span>
             <span className="font-semibold text-[#111111]">{visitLabel}</span>
           </div>
           {(app.status === 'WAITING' || app.status === 'CALLED') && app.queueToken && (
-            <div className="p-3.5 bg-[#E7F5F1]/30 flex justify-between items-center">
-              <span className="text-[#087F6C] font-semibold">Queue Token</span>
-              <span className="font-bold text-[#087F6C] font-mono text-base">{app.queueToken}</span>
+            <div className="p-3.5 bg-[#FCEBF2]/30 flex justify-between items-center">
+              <span className="text-[#8C003B] font-semibold">Queue Token</span>
+              <span className="font-bold text-[#8C003B] font-mono text-base">{app.queueToken}</span>
             </div>
           )}
         </div>
@@ -123,10 +123,10 @@ export const P11AppointmentDetail: React.FC = () => {
         {/* SMS link */}
         <button
           onClick={() => setSmsOpen(true)}
-          className="w-full text-left bg-[#F0F2F1] border border-[#D8DCD9] p-3 mb-5 text-xs flex items-center justify-between cursor-pointer hover:bg-[#E7F5F1]/30 transition-colors"
+          className="w-full text-left bg-[#F0F2F1] border border-[#D8DCD9] p-3 mb-5 text-xs flex items-center justify-between cursor-pointer hover:bg-[#FCEBF2]/30 transition-colors"
         >
           <div className="flex items-center gap-2 text-[#111111]">
-            <span className="material-symbols-outlined text-[16px] text-[#087F6C]">sms</span>
+            <span className="material-symbols-outlined text-[16px] text-[#8C003B]">sms</span>
             <span className="font-semibold">View SMS Messages</span>
           </div>
           <span className="material-symbols-outlined text-[14px] text-[#8A948F]">chevron_right</span>
@@ -151,7 +151,7 @@ export const P11AppointmentDetail: React.FC = () => {
                   <span className="text-[11px] font-medium text-[#78350F]">Already at the clinic?</span>
                   <button
                     onClick={() => arrivePatient(app.id)}
-                    className="bg-[#087F6C] hover:bg-[#066354] text-white font-bold text-[11px] px-3 py-1.5 transition-colors shadow-2xs cursor-pointer"
+                    className="bg-[#8C003B] hover:bg-[#066354] text-white font-bold text-[11px] px-3 py-1.5 transition-colors shadow-2xs cursor-pointer"
                   >
                     I've arrived
                   </button>
@@ -172,11 +172,11 @@ export const P11AppointmentDetail: React.FC = () => {
 
           {app.status === 'CHECKED_IN' && (
             <>
-              <div className="bg-[#E7F5F1] border border-[#99D5C8] p-3.5 text-left text-xs mb-1 space-y-2">
-                <div className="flex items-start gap-2 text-[#066A5A]">
+              <div className="bg-[#FCEBF2] border border-[#E9B8CC] p-3.5 text-left text-xs mb-1 space-y-2">
+                <div className="flex items-start gap-2 text-[#AB0048]">
                   <span className="material-symbols-outlined text-base mt-0.5 shrink-0">how_to_reg</span>
                   <div>
-                    <strong className="font-semibold block text-[#087F6C]">You've arrived — waiting for reception</strong>
+                    <strong className="font-semibold block text-[#8C003B]">You've arrived — waiting for reception</strong>
                     <p className="text-[11px] mt-0.5 leading-relaxed">
                       Present {app.id} at the desk. Staff will check you into the live queue and assign your token.
                     </p>

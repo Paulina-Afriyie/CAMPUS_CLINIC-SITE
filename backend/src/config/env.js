@@ -16,16 +16,17 @@ export const REQUIRED_VARS = Object.freeze({
     },
     formatError: 'PORT must be an integer between 1 and 65535.',
   },
-  MONGODB_URI: {
-    name: 'MONGODB_URI',
-    aliases: ['MONGO_URI'],
-    description: 'MongoDB connection string (local mongod or Atlas cluster URI)',
+  SQLITE_DB_PATH: {
+    name: 'SQLITE_DB_PATH',
+    aliases: ['DATABASE_URL'],
+    description: 'SQLite database file path (e.g. ./data/yencare.sqlite) or :memory:',
     required: true,
     validate: (val) => {
       const s = String(val || '').trim();
-      return s.startsWith('mongodb://') || s.startsWith('mongodb+srv://');
+      if (!s) return false;
+      return !/^https?:\/\//i.test(s) && !/^mongodb(\+srv)?:\/\//i.test(s);
     },
-    formatError: 'MONGODB_URI must begin with mongodb:// or mongodb+srv://',
+    formatError: 'SQLITE_DB_PATH must be a local file path (e.g. ./data/yencare.sqlite) or :memory:',
   },
   JWT_SECRET: {
     name: 'JWT_SECRET',
@@ -81,20 +82,19 @@ export function validateEnv(env = process.env) {
     });
   }
 
-  // 2. Resolve MONGODB_URI / MONGO_URI
-  const mongoUri = String(env.MONGODB_URI || env.MONGO_URI || '').trim();
-  if (!mongoUri) {
-    // In test runs without MONGODB_TEST_URI, tests use memoryStore/mocks, but server boot requires it.
+  // 2. Resolve SQLITE_DB_PATH / DATABASE_URL
+  const sqliteDbPath = String(env.SQLITE_DB_PATH || env.DATABASE_URL || '').trim();
+  if (!sqliteDbPath) {
     errors.push({
-      variable: 'MONGODB_URI (or MONGO_URI)',
-      message: 'MongoDB connection string is missing.',
-      help: 'Set MONGODB_URI=mongodb://127.0.0.1:27017/yencare or provide an Atlas connection string.',
+      variable: 'SQLITE_DB_PATH (or DATABASE_URL)',
+      message: 'SQLite database path is missing.',
+      help: 'Set SQLITE_DB_PATH=./data/yencare.sqlite or :memory:.',
     });
-  } else if (!mongoUri.startsWith('mongodb://') && !mongoUri.startsWith('mongodb+srv://')) {
+  } else if (/^https?:\/\//i.test(sqliteDbPath) || /^mongodb(\+srv)?:\/\//i.test(sqliteDbPath)) {
     errors.push({
-      variable: 'MONGODB_URI (or MONGO_URI)',
-      message: 'Connection string has invalid protocol format.',
-      help: 'Connection string must start with "mongodb://" or "mongodb+srv://".',
+      variable: 'SQLITE_DB_PATH (or DATABASE_URL)',
+      message: 'SQLite path has invalid URL protocol format.',
+      help: 'Set SQLITE_DB_PATH to a local file path (e.g. ./data/yencare.sqlite) or :memory:.',
     });
   }
 
@@ -147,14 +147,13 @@ export function validateEnv(env = process.env) {
     }
   }
 
-  // 5. Connection pool bounds check
-  const minPool = Number(env.MONGO_MIN_POOL_SIZE || 10);
-  const maxPool = Number(env.MONGO_MAX_POOL_SIZE || 50);
-  if (minPool > maxPool) {
+  // 5. SQLite busy timeout check
+  const busyTimeoutMs = Number(env.SQLITE_BUSY_TIMEOUT_MS || 5000);
+  if (!Number.isFinite(busyTimeoutMs) || busyTimeoutMs < 100) {
     errors.push({
-      variable: 'MONGO_MIN_POOL_SIZE',
-      message: `MONGO_MIN_POOL_SIZE (${minPool}) cannot be greater than MONGO_MAX_POOL_SIZE (${maxPool}).`,
-      help: 'Adjust pool settings so min <= max (default: min 10, max 50).',
+      variable: 'SQLITE_BUSY_TIMEOUT_MS',
+      message: `SQLITE_BUSY_TIMEOUT_MS (${busyTimeoutMs}) must be at least 100ms.`,
+      help: 'Set SQLITE_BUSY_TIMEOUT_MS to 5000 or omit for the default.',
     });
   }
 
@@ -164,12 +163,11 @@ export function validateEnv(env = process.env) {
     warnings,
     config: {
       port: portNum || 4000,
-      mongoUri: mongoUri || 'mongodb://127.0.0.1:27017/yencare',
+      sqliteDbPath: sqliteDbPath || './data/yencare.sqlite',
       jwtSecret: jwtSecret || 'yencare-dev-jwt-secret',
       mnotifyKey: mnotifyKey || null,
       smsProvider,
-      minPool,
-      maxPool,
+      busyTimeoutMs,
       isProduction: inProd,
       isTest: inTest,
     },

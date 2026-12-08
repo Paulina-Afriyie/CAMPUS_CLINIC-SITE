@@ -29,14 +29,13 @@ npm test
 ```
 
 ### 2.2 Suite Metrics
-- **Current Total**: **391 tests** across **94 suites** (`pass 391, fail 0`).
-- **Execution Time**: ~37 seconds.
+- **Current Total**: **474 tests** across **113 suites** (`pass 474, fail 0`, `0` skipped).
 
 ### 2.3 Test Suite Catalog
 
 | Test File | Category | Focus & Test Coverage |
 |---|---|---|
-| `test/configEnv.test.js` | DevOps / Infrastructure | Validates startup environment validator (`PORT`, `MONGODB_URI`, `JWT_SECRET`, `MNOTIFY_KEY`), diagnostic banner formatting, and fail-fast assertions. |
+| `test/configEnv.test.js` | DevOps / Infrastructure | Validates startup environment validator (`PORT`, `SQLITE_DB_PATH`, `JWT_SECRET`, `MNOTIFY_KEY`), diagnostic banner formatting, and fail-fast assertions. |
 | `test/rbac.test.js` | Auth / Security | Validates centralized `hasPermission` helper (e.g. `APPOINTMENTS_CHECKIN`, `QUEUE_CALL_NEXT`, `QUEUE_ADVANCE`) and HTTP middleware permission enforcement. |
 | `test/appointmentOwnership.test.js` | Security / Auth Bypass | Verifies rejection of forged/unverified tokens on cancel and reschedule; asserts actor identity is server-derived only. |
 | `test/rateLimit.test.js` | Security / Anti-Abuse | Verifies per-IP rate limiting on public lookup endpoints and arrival brute-force protection (5 attempts / 15 min). |

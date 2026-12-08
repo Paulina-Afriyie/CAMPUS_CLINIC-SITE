@@ -3,7 +3,7 @@ const Benefits = () => {
     {
       id: 1,
       title: "Choose a facility",
-      description: "Pick the Students' Clinic or KNUST Hospital based on your needs.",
+      description: "Pick the USTED Kumasi Campus Clinic or Mampong Campus Clinic based on your needs.",
     },
     {
       id: 2,
@@ -23,12 +23,12 @@ const Benefits = () => {
   ];
 
   return (
-    <section id="how-it-works" className="border-t border-[#dce8df] bg-white/65 px-5 py-16 sm:px-8 lg:px-10 lg:py-20">
+    <section id="how-it-works" className="border-t border-[#EED5DF] bg-white/65 px-5 py-16 sm:px-8 lg:px-10 lg:py-20">
       <div className="mx-auto max-w-7xl">
         <div className="mb-10 flex flex-col justify-between gap-4 md:flex-row md:items-end">
           <div>
-            <p className="mb-3 text-xs font-bold uppercase tracking-[0.2em] text-[#c37d32]"> get started</p>
-            <h2 className="display-font max-w-lg text-3xl font-bold leading-tight text-[#173b3a] sm:text-4xl">How it works.</h2>
+            <p className="mb-3 text-xs font-bold uppercase tracking-[0.2em] text-[#B7791F]"> get started</p>
+            <h2 className="display-font max-w-lg text-3xl font-bold leading-tight text-[#8C003B] sm:text-4xl">How it works.</h2>
           </div>
          
         </div>
@@ -36,11 +36,11 @@ const Benefits = () => {
         {benefits.map((benefit) => (
           <div
             key={benefit.id}
-            className="rounded-2xl border border-[#e0e9e1] bg-[#f8faf6] p-5 transition hover:-translate-y-1 hover:border-[#a8c8b2] hover:bg-white hover:shadow-[0_14px_30px_rgba(23,59,58,0.07)]"
+            className="rounded-2xl border border-[#EED5DF] bg-[#FDF7F9] p-5 transition hover:-translate-y-1 hover:border-[#E9B8CC] hover:bg-white hover:shadow-[0_14px_30px_rgba(140,0,59,0.08)]"
           >
-            <span className="display-font text-3xl font-bold text-[#c7d9ca]">0{benefit.id}</span>
-            <h3 className="mt-6 text-lg font-bold text-[#173b3a]">{benefit.title}</h3>
-            <p className="mt-2 text-sm leading-6 text-[#728681]">{benefit.description}</p>
+            <span className="display-font text-3xl font-bold text-[#D8A8BC]">0{benefit.id}</span>
+            <h3 className="mt-6 text-lg font-bold text-[#8C003B]">{benefit.title}</h3>
+            <p className="mt-2 text-sm leading-6 text-[#6E5861]">{benefit.description}</p>
           </div>
         ))}
         </div>

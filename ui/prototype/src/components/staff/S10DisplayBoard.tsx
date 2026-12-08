@@ -28,7 +28,7 @@ export const S10DisplayBoard: React.FC = () => {
             <YenCareLogo variant="nav" />
           </div>
           <div className="text-[11px] uppercase tracking-wider text-[#8A948F]">
-            KNUST {siteLabel} · Corridor display
+            {siteLabel} · Corridor display
           </div>
         </div>
 
@@ -41,7 +41,7 @@ export const S10DisplayBoard: React.FC = () => {
                 site === 'students-clinic' ? 'bg-white text-black' : 'text-[#8A948F] hover:text-white'
               }`}
             >
-              Students' Clinic
+              Kumasi Clinic
             </button>
             <button
               type="button"
@@ -50,13 +50,13 @@ export const S10DisplayBoard: React.FC = () => {
                 site === 'knust-hospital' ? 'bg-white text-black' : 'text-[#8A948F] hover:text-white'
               }`}
             >
-              KNUST Hospital
+              Mampong Clinic
             </button>
           </div>
           <div className="px-3 py-1.5 font-mono text-lg tabular-nums">{time}</div>
           <span
             className={`px-2 py-1 text-[10px] font-bold uppercase tracking-wider ${
-              isOpen ? 'bg-[#087F6C] text-white' : 'bg-[#9B2C2C] text-white'
+              isOpen ? 'bg-[#8C003B] text-white' : 'bg-[#9B2C2C] text-white'
             }`}
           >
             {isOpen ? 'Open' : 'Closed'}
@@ -102,7 +102,7 @@ export const S10DisplayBoard: React.FC = () => {
                 key={app.id}
                 className={`px-4 py-2 font-mono font-bold text-lg border ${
                   idx === 0
-                    ? 'bg-[#087F6C] border-[#087F6C] text-white'
+                    ? 'bg-[#8C003B] border-[#8C003B] text-white'
                     : 'bg-[#1A1A1A] border-[#333333] text-white'
                 }`}
               >
@@ -132,13 +132,13 @@ const NowServingCard: React.FC<{
 }> = ({ room, doctor, token, serving }) => (
   <div
     className={`border p-6 md:p-10 flex flex-col justify-between min-h-[280px] ${
-      serving ? 'border-[#087F6C] bg-[#087F6C]/10 call-flash' : 'border-[#2A2A2A] bg-[#161616]'
+      serving ? 'border-[#8C003B] bg-[#8C003B]/10 call-flash' : 'border-[#2A2A2A] bg-[#161616]'
     }`}
   >
     <div className="flex items-center justify-between">
       <span className="text-xs font-bold uppercase tracking-widest text-[#8A948F]">{room}</span>
-      <span className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-[#087F6C]">
-        <span className="w-2 h-2 rounded-full bg-[#087F6C] animate-pulse"></span>
+      <span className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-[#8C003B]">
+        <span className="w-2 h-2 rounded-full bg-[#8C003B] animate-pulse"></span>
         Live
       </span>
     </div>

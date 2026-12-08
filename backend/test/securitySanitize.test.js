@@ -9,7 +9,7 @@ import { createStaffAuthService } from '../src/auth/staffAuth.js';
 import { maskPhone, maskStudentIndex } from '../src/sms/normalizePhone.js';
 
 describe('sanitizeNoSql unit tests', () => {
-  it('strips top-level MongoDB operator keys starting with $', () => {
+  it('strips top-level operator keys starting with $', () => {
     const payload = {
       $gt: '',
       $ne: null,
@@ -39,20 +39,20 @@ describe('sanitizeNoSql unit tests', () => {
 
   it('strips prototype pollution keys', () => {
     const payload = JSON.parse(
-      '{"__proto__": {"polluted": true}, "constructor": "malicious", "prototype": "malicious", "studentIndex": "20612345"}'
+      '{"__proto__": {"polluted": true}, "constructor": "malicious", "prototype": "malicious", "studentIndex": "2061234500"}'
     );
     const sanitized = sanitizeNoSql(payload);
     assert.equal(Object.prototype.hasOwnProperty.call(sanitized, '__proto__'), false);
     assert.equal(Object.prototype.hasOwnProperty.call(sanitized, 'constructor'), false);
     assert.equal(Object.prototype.hasOwnProperty.call(sanitized, 'prototype'), false);
-    assert.equal(sanitized.studentIndex, '20612345');
+    assert.equal(sanitized.studentIndex, '2061234500');
   });
 
   it('recursively sanitizes deeply nested objects', () => {
     const payload = {
       query: {
         filter: {
-          $or: [{ studentIndex: '20612345' }, { $gt: '' }],
+          $or: [{ studentIndex: '2061234500' }, { $gt: '' }],
           target: { $ne: null },
           name: 'Akosua',
         },
@@ -166,11 +166,11 @@ describe('HTTP End-to-End NoSQL Operator Sanitization & Privacy Guards', () => {
             id: 'app-001',
             referenceCode: 'YC-4821',
             status: 'BOOKED',
-            studentIndex: '20612345',
+            studentIndex: '2061234500',
             patientId: {
               fullName: 'Kofi Mensah',
               phone: '+233241234567',
-              studentIndex: '20612345',
+              studentIndex: '2061234500',
             },
           };
         },
@@ -178,11 +178,11 @@ describe('HTTP End-to-End NoSQL Operator Sanitization & Privacy Guards', () => {
           id: 'app-001',
           referenceCode: 'YC-4821',
           status: 'BOOKED',
-          studentIndex: '20612345',
+          studentIndex: '2061234500',
           patientId: {
             fullName: 'Kofi Mensah',
             phone: '+233241234567',
-            studentIndex: '20612345',
+            studentIndex: '2061234500',
           },
         }),
         ...overrides,
@@ -211,7 +211,7 @@ describe('HTTP End-to-End NoSQL Operator Sanitization & Privacy Guards', () => {
     const payload = {
       fullName: 'Akosua Mensah',
       phone: '0241234567',
-      studentIndex: '20612345',
+      studentIndex: '2061234500',
       $gt: '',
       $where: 'sleep(1000)',
       'malicious.field': 'injected',
@@ -249,7 +249,7 @@ describe('HTTP End-to-End NoSQL Operator Sanitization & Privacy Guards', () => {
     // Student index privacy verification:
     assert.equal(body.studentIndex, '2061****');
     assert.equal(body.patientId.studentIndex, '2061****');
-    assert.notEqual(JSON.stringify(body).includes('20612345'), true);
+    assert.notEqual(JSON.stringify(body).includes('2061234500'), true);
   });
 
   it('masks student index (2061****) and phone in public reference GET', async () => {
@@ -270,9 +270,9 @@ describe('HTTP End-to-End NoSQL Operator Sanitization & Privacy Guards', () => {
 });
 
 describe('maskStudentIndex helper tests', () => {
-  it('masks 8-digit student index preserving first 4 digits', () => {
-    assert.equal(maskStudentIndex('20612345'), '2061****');
-    assert.equal(maskStudentIndex('20620111'), '2062****');
+  it('masks 10-digit student index preserving first 4 digits', () => {
+    assert.equal(maskStudentIndex('2061234500'), '2061****');
+    assert.equal(maskStudentIndex('2062011100'), '2062****');
   });
 
   it('returns empty string for null, undefined, or empty', () => {

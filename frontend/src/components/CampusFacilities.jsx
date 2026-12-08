@@ -61,13 +61,13 @@ const CampusFacilities = () => {
     >
       <div className="mx-auto max-w-7xl">
         <div className="max-w-2xl">
-          <p className="type-label-micro text-warning">KNUST campus</p>
+          <p className="type-label-micro text-warning">USTED campuses</p>
           <h2 className="display-font mt-3 text-3xl font-bold leading-tight text-primary sm:text-4xl">
             Key medical facilities
           </h2>
           <p className="mt-4 text-sm leading-6 text-text-muted sm:text-base">
-            YɛnCare books visits at both official campus sites: KNUST Hospital
-            and the Students&apos; Clinic opposite Hall 7.
+            YɛnCare books visits at both official USTED health facilities: the
+            Kumasi Main Campus Clinic at Tanoso and the Mampong Campus Clinic.
           </p>
         </div>
 
@@ -86,7 +86,29 @@ const CampusFacilities = () => {
                     loading="lazy"
                   />
                 </div>
-              ) : null}
+              ) : (
+                <div className="flex aspect-[16/10] flex-col justify-between border-b border-clinic-border bg-gradient-to-br from-[#AB0048] via-[#8C003B] to-[#66012B] p-6 text-white sm:p-8">
+                  <div className="flex items-center justify-between gap-3">
+                    <span className="border border-[#FFC712]/50 bg-[#FFC712]/15 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-[#FFC712]">
+                      {facility.org}
+                    </span>
+                    <span className="text-xs font-semibold text-[#F5D0DF]">
+                      {facility.status}
+                    </span>
+                  </div>
+                  <div>
+                    <p className="text-xs font-semibold uppercase tracking-widest text-[#FFC712]">
+                      Asante Mampong Campus
+                    </p>
+                    <p className="display-font mt-1 text-2xl font-bold leading-tight text-white sm:text-3xl">
+                      {facility.name}
+                    </p>
+                    <p className="mt-2 max-w-md text-xs leading-5 text-[#F5D0DF]">
+                      24-hour campus medical care serving students, university staff, and the Mampong-Ashanti community.
+                    </p>
+                  </div>
+                </div>
+              )}
               <div className="flex flex-1 flex-col p-6 sm:p-8">
                 <div className="flex flex-wrap items-start justify-between gap-3">
                 <div>

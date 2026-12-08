@@ -1,6 +1,6 @@
 # YɛnCare backend
 
-Express API + MongoDB for Gate 2, plus the SMS wrapper. Patient registration follows the interactive prototype: **P02 Your Details** (register) and **P09 Find** (lookup by student index or Ghana phone). It writes to the Mongoose `Patient` collection (`phone`, `studentIndex`, `nhisNumber`).
+Express API + SQLite (`node:sqlite`) for Gate 2, plus the SMS wrapper. Patient registration follows the interactive prototype: **P02 Your Details** (register) and **P09 Find** (lookup by student index or Ghana phone). It writes to the SQLite `patients` table (`phone`, `studentIndex`, `nhisNumber`).
 
 Schema, indexes, and booking write path: [`docs/DATABASE_ARCHITECTURE.md`](./docs/DATABASE_ARCHITECTURE.md).
 
@@ -10,7 +10,7 @@ Schema, indexes, and booking write path: [`docs/DATABASE_ARCHITECTURE.md`](./doc
 
 | Method | Path | Behaviour |
 |---|---|---|
-| `GET` | `/health` | Readiness. **200** when Mongo pings; **503** if the database is down. Body includes `db` and `latencyMs`. |
+| `GET` | `/health` | Readiness. **200** when SQLite responds to `SELECT 1`; **503** if the database is down. Body includes `engine`, `db`, and `latencyMs`. |
 | `POST` | `/api/auth/staff-login` | Staff JWT login (email or Staff ID + password) |
 | `POST` | `/api/auth/staff-refresh` | Exchange a still-valid staff token for a fresh 12h one (**Bearer token**) |
 | `GET` | `/api/auth/staff-me` | Current staff profile (**Bearer token**) |
@@ -79,7 +79,7 @@ To prevent patient impersonation (e.g. an impostor quoting someone else's refere
      - `action` (`'VERIFY'` | `'FAIL'`): Allows reception to record discrepancies / failures.
      - `reason` (string): Explains discrepancies when `action: 'FAIL'`.
      - `enqueue` (boolean): When `true`, verifies and admits directly to the live waiting queue in a single atomic step.
-3. **Audit Trail**: Every verification action writes an immutable audit record to MongoDB (`AuditLog` collection) capturing timestamp, receptionist staff ID, actor name, action, and verification method.
+3. **Audit Trail**: Every verification action writes an immutable audit record to SQLite (`audit_logs` table) capturing timestamp, receptionist staff ID, actor name, action, and verification method.
 4. **Staff UI**:
    - `StaffRoster` displays verification badges (`ID Verified`, `ID Pending`, `ID Failed`). Arrived students display a prominent "Verify Student ID" action.
    - `StudentVerificationModal` provides an ergonomic card challenge modal with photo inspection confirmation, 8-digit numeric validation, one-click "Verify & Admit to Queue", and discrepancy flagging.
@@ -87,9 +87,9 @@ To prevent patient impersonation (e.g. an impostor quoting someone else's refere
 
 ### Field mapping
 
-JSON (frontend / Postman) uses camelCase. MongoDB uses the Mongoose names.
+JSON (frontend / Postman) uses camelCase. SQLite rows map cleanly through the Patient model.
 
-| JSON (request aliases) | MongoDB / populate / SMS | Rules |
+| JSON (request aliases) | SQLite / populate / SMS | Rules |
 |---|---|---|
 | `fullName`, `full_name`, `patientName` | `fullName` | Required **to create**. 2–120 characters |
 | `studentIndex`, `student_index` | `studentIndex` | Optional for walk-ins. If present: **exactly 8 digits** |
@@ -139,43 +139,24 @@ copy .env.example .env
 cp .env.example .env
 ```
 
-In `backend/.env`, choose how MongoDB will run:
-- **Local Docker (recommended for offline dev)**:
+In `backend/.env`, configure the local SQLite database path:
+- **Persistent SQLite File (`npm run dev` / `npm run dev:api`)**: Uses `./data/yencare.sqlite` automatically (auto-migrates & auto-seeds on first boot):
   ```env
-  MONGODB_URI=mongodb://127.0.0.1:27017/yencare
+  SQLITE_DB_PATH=./data/yencare.sqlite
   SMS_PROVIDER=mock
   PORT=4000
   ```
-- **MongoDB Atlas (cloud)**: paste your Atlas connection string as `MONGODB_URI`.
+- **In-Memory SQLite (`npm run dev:memory`)**: Uses `:memory:` for ephemeral sessions without touching disk.
 
 > [!NOTE]
 > Setting `SMS_PROVIDER=mock` allows appointments to be booked without sending real SMS or requiring live mNotify credentials.
 
-#### 2. Start local MongoDB with Docker Compose
-`docker-compose.yml` is located inside the `backend/` directory.
-
-**If you are in the `backend/` directory:**
-```bash
-docker compose up -d
-```
-
-**If you are in the project root directory:**
-```bash
-docker compose -f backend/docker-compose.yml up -d
-```
-
-> [!WARNING]
-> Running `docker compose up` from the root directory without `-f backend/docker-compose.yml` will fail with:
-> `no configuration file provided: not found`.
-
-To check that MongoDB is healthy and running:
-```bash
-docker compose ps
-```
-*(To stop MongoDB later: `docker compose down` inside `backend/`)*
-
-#### 3. Install dependencies, migrate, and seed data
-Seeding is **essential** for the frontend booking flow so rooms, clinicians, and time slots exist in the database:
+#### 2. Migrate & seed data (optional — server auto-seeds when empty)
+- For **in-memory development** (`SQLITE_DB_PATH=:memory:`):
+  ```bash
+  npm run dev:memory
+  ```
+- To explicitly initialize or reset the SQLite schema and demo seed:
 ```bash
 # Inside backend/
 npm install
@@ -194,7 +175,7 @@ npm run dev:api
 ```
 
 Verify the server is running by visiting:
-- [http://localhost:4000/health](http://localhost:4000/health) → `{ "ok": true, "service": "yencare-api", "db": "connected", "latencyMs": … }` when Mongo is up
+- [http://localhost:4000/health](http://localhost:4000/health) → `{ "ok": true, "service": "yencare-api", "engine": "sqlite", "db": "connected", "latencyMs": … }` when SQLite is ready
 
 #### 5. Configure the Frontend
 In `frontend/`:
@@ -217,7 +198,7 @@ Now the frontend booking form can register patients and book appointments withou
 This repository includes a Render blueprint at `../render.yaml` that deploys this API from `backend/`.
 
 Configure these required environment variables in the Render dashboard for the staging service:
-- `MONGODB_URI` (staging Atlas URI)
+- `SQLITE_DB_PATH` (e.g. `./data/yencare.sqlite` or mounted persistent disk path)
 - `MNOTIFY_API_KEY` (mNotify API v2 key)
 - `MNOTIFY_SENDER_ID` (approved sender ID, max 11 chars)
 - `JWT_SECRET` (Render can generate this from the blueprint; if the service already exists, add it under Environment)
@@ -227,8 +208,7 @@ Recommended defaults for staging:
 - `NODE_ENV=production`
 - `SMS_PROVIDER=mnotify`
 - `PORT=4000`
-- `MONGO_MIN_POOL_SIZE=10`
-- `MONGO_MAX_POOL_SIZE=50`
+- `SQLITE_BUSY_TIMEOUT_MS=5000`
 
 Verification checklist:
 1. Trigger a Render deploy from `main`.
@@ -296,9 +276,9 @@ Create an appointment and automatically dispatch an SMS confirmation to the pati
 
 | Field | Required | Description |
 |---|---|---|
-| `patientId` | Yes | MongoDB ObjectId of the patient (`POST /api/patients`) |
-| `clinicianId` | Yes | MongoDB ObjectId of the clinician (`GET /api/clinicians`) |
-| `roomId` | Yes | MongoDB ObjectId of the consultation room (`GET /api/rooms`) |
+| `patientId` | Yes | Record ID of the patient (`POST /api/patients`) |
+| `clinicianId` | Yes | Record ID of the clinician (`GET /api/clinicians`) |
+| `roomId` | Yes | Record ID of the consultation room (`GET /api/rooms`) |
 | `clinicSite` | Yes | `students-clinic` or `knust-hospital` |
 | `visitType` | Yes | `general-opd`, `follow-up`, `dressing`, or `other` |
 | `appointmentDate` | Yes | Date string formatted as `YYYY-MM-DD` |
@@ -329,7 +309,7 @@ Create an appointment and automatically dispatch an SMS confirmation to the pati
 
 **Lookup Booking (`GET /api/appointments/:reference`)**:
 
-Retrieve an existing booking by its speakable reference code (e.g., `YC-4821`) or MongoDB ObjectId.
+Retrieve an existing booking by its speakable reference code (e.g., `YC-4821`) or record ID.
 
 Public callers (no staff token) must send the phone number used for the booking in the **`X-Booking-Phone`** request header. The phone is never sent in the URL, so it does not end up in access logs; a `?phone=` query parameter is **ignored** for public callers.
 
@@ -383,7 +363,7 @@ BOOKED ──(reception check-in)──> CHECKED_IN ──(enter queue)──> W
   └───(no-show/cancel)────────────────┴───────(no-show)───────────┴───────(no-show)────────┴───────(no-show)──> NO_SHOW
 ```
 
-- **Daily Non-Colliding Tokens**: When an appointment transitions to `CHECKED_IN`, an incremental daily token is assigned (e.g. `A-01` for Room 1, `B-04` for Room 2). Sequence numbers reset at 00:00 **Africa/Accra** daily via atomic MongoDB `$inc` on `QueueCounter`.
+- **Daily Non-Colliding Tokens**: When an appointment transitions to `CHECKED_IN`, an incremental daily token is assigned (e.g. `A-01` for Room 1, `B-04` for Room 2). Sequence numbers reset at 00:00 **Africa/Accra** daily via an atomic SQLite transaction on `queue_counters`.
 - **Dynamic Estimated Wait Time**: Calculated dynamically as:
   $$\text{Estimated Wait (min)} = (\text{Remaining patients ahead in room}) \times 15\text{ min}$$
 - **Automated Call SMS Alert**: When a patient is called (`call-next`), a notification SMS is immediately dispatched alerting them to proceed to their consultation room.
@@ -580,7 +560,7 @@ Set `SMS_PROVIDER=mock`, then `npm test` and `npm run sms:test`.
 | Variable | Default | Purpose |
 |---|---|---|
 | `PORT` | `4000` | Express listen port |
-| `MONGODB_URI` | `mongodb://127.0.0.1:27017/yencare` | MongoDB connection string (required to start the API) |
+| `SQLITE_DB_PATH` | `./data/yencare.sqlite` | SQLite database file path or `:memory:` |
 | `SMS_PROVIDER` | `mock` | `mock`, `mnotify`, or `africastalking` |
 | `MNOTIFY_API_KEY` | empty | mNotify API v2 key |
 | `MNOTIFY_SENDER_ID` | `YenCare` | Max 11 chars; must be registered |
@@ -609,9 +589,8 @@ Share keys with Able and Emmanuella privately. Do not put them in git. `backend/
 | Symptom | What to check |
 |---|---|
 | Frontend: `"Unable to connect to the server"` | Backend server is not running on port 4000. Run `npm run dev` in `backend/` and verify `frontend/.env` has `VITE_API_BASE_URL=http://localhost:4000/api`. |
-| Docker: `no configuration file provided: not found` | You are running `docker compose` from the project root instead of `backend/`. Run `cd backend && docker compose up -d` or `docker compose -f backend/docker-compose.yml up -d`. |
-| Frontend: Empty rooms, clinicians, or slots | The database has not been seeded. Run `npm run db:migrate && npm run db:seed` in `backend/`. |
-| API will not start / `[db] connection error` | `MONGODB_URI` in `backend/.env`. Atlas SRV needs network DNS; local: `docker compose up -d` |
+| Frontend: Empty rooms, clinicians, or slots | The database has not been seeded. Run `npm run db:migrate && npm run db:seed` in `backend/`, or start with `npm run dev:memory`. |
+| API will not start / SQLite path error | Check `SQLITE_DB_PATH` in `backend/.env` or use `npm run dev:memory`. |
 | Falls back to mock | `MNOTIFY_API_KEY` is empty |
 | mNotify 401 / invalid key | Generate the key under **API v2**, not an old v1 key |
 | Sender ID rejected | Register `YenCare` in the dashboard and wait for approval |
@@ -627,15 +606,15 @@ Share keys with Able and Emmanuella privately. Do not put them in git. `backend/
 backend/
 ├── README.md
 ├── .env.example
-├── docker-compose.yml          # optional local MongoDB
+├── scripts/dev-memory.js         # zero-setup in-memory SQLite + Express runner
 ├── docs/DATABASE_ARCHITECTURE.md
 ├── scripts/migrate.js
 ├── scripts/seed.js
 ├── scripts/send-test-sms.js
-├── src/server.js               # Express entry (connect Mongo + listen)
+├── src/server.js               # Express entry (connect SQLite, migrate, listen)
 ├── src/http/                   # app, /api/patients, /api/appointments, /api/queue, catalog
 ├── src/services/               # queueEngine (FIFO & tokens), bookAppointment, appointmentOps
-├── src/db/                     # mongoose connection + collection specs
+├── src/db/                     # node:sqlite connection, table specs, SQLite model engine
 ├── src/models/                 # Patient, Appointment, Clinician, Room, TimeSlot, QueueCounter
 ├── src/patients/               # validate + find-or-create + phone/NHIS field aliases
 ├── src/sms/sendSms.js

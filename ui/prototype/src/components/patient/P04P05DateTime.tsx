@@ -69,7 +69,7 @@ export const P04P05DateTime: React.FC = () => {
             <span className="material-symbols-outlined text-[16px]">arrow_back</span>
             <span>Back</span>
           </button>
-          <span className="text-[11px] font-semibold tracking-wider text-[#087F6C] bg-[#E7F5F1] px-2.5 py-0.5 uppercase">
+          <span className="text-[11px] font-semibold tracking-wider text-[#8C003B] bg-[#FCEBF2] px-2.5 py-0.5 uppercase">
             Step 5 of 6
           </span>
         </div>
@@ -139,8 +139,8 @@ export const P04P05DateTime: React.FC = () => {
                     !isAvailable
                       ? 'bg-[#F0F2F1] text-[#8A948F] border-[#E5E7E6] cursor-not-allowed line-through opacity-70'
                       : isSelected
-                        ? 'bg-[#087F6C] text-white border-[#087F6C] font-semibold shadow-sm'
-                        : 'bg-white text-[#111111] border-[#D8DCD9] hover:border-[#087F6C] hover:bg-[#E7F5F1]/30 font-medium cursor-pointer'
+                        ? 'bg-[#8C003B] text-white border-[#8C003B] font-semibold shadow-sm'
+                        : 'bg-white text-[#111111] border-[#D8DCD9] hover:border-[#8C003B] hover:bg-[#FCEBF2]/30 font-medium cursor-pointer'
                   }`}
                 >
                   <span className="text-sm">{time}</span>
@@ -163,7 +163,7 @@ export const P04P05DateTime: React.FC = () => {
         {/* Selected Summary Pill */}
         <div className="bg-[#F0F2F1] border border-[#D8DCD9] p-3.5 flex items-center justify-between text-xs mb-6">
           <div className="flex items-center gap-2">
-            <span className="material-symbols-outlined text-[18px] text-[#087F6C]">
+            <span className="material-symbols-outlined text-[18px] text-[#8C003B]">
               schedule
             </span>
             <span className="text-[#66706B]">Selected:</span>
@@ -171,7 +171,7 @@ export const P04P05DateTime: React.FC = () => {
               {selectedDate}, {selectedTime}
             </strong>
           </div>
-          <span className="text-[11px] font-medium text-[#087F6C]">
+          <span className="text-[11px] font-medium text-[#8C003B]">
             Arrive by {getArriveBy(selectedTime)}
           </span>
         </div>
@@ -182,7 +182,7 @@ export const P04P05DateTime: React.FC = () => {
               type="checkbox"
               checked={simulateSlotTaken}
               onChange={(e) => setSimulateSlotTaken(e.target.checked)}
-              className="accent-[#087F6C]"
+              className="accent-[#8C003B]"
             />
             <span>Simulate slot clash (P08)</span>
           </label>

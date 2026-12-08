@@ -6,7 +6,7 @@ import { resolveNhis, resolvePatientPhone, resolveSmsDestination } from '../src/
 import { serializePatient } from '../src/patients/serialize.js';
 
 describe('resolvePatientPhone', () => {
-  it('prefers Mongo `phone` then HTTP `phoneNumber`', () => {
+  it('prefers SQLite `phone` then HTTP `phoneNumber`', () => {
     assert.equal(resolvePatientPhone({ phone: '+233241234567' }), '+233241234567');
     assert.equal(resolvePatientPhone({ phoneNumber: '+233247001122' }), '+233247001122');
     assert.equal(
@@ -38,18 +38,18 @@ describe('resolveSmsDestination', () => {
 });
 
 describe('serializePatient aliases', () => {
-  it('emits both Mongo and HTTP names so SMS cannot read undefined', () => {
-    const fromMongo = serializePatient({
+  it('emits both SQLite and HTTP names so SMS cannot read undefined', () => {
+    const fromDb = serializePatient({
       id: 'p1',
       fullName: 'Efua Darko',
-      studentIndex: '20620111',
+      studentIndex: '2062011100',
       phone: '+233247001122',
       nhisNumber: '12345678',
     });
-    assert.equal(fromMongo.phone, '+233247001122');
-    assert.equal(fromMongo.phoneNumber, '+233247001122');
-    assert.equal(fromMongo.nhisNumber, '12345678');
-    assert.equal(fromMongo.nhis, '12345678');
+    assert.equal(fromDb.phone, '+233247001122');
+    assert.equal(fromDb.phoneNumber, '+233247001122');
+    assert.equal(fromDb.nhisNumber, '12345678');
+    assert.equal(fromDb.nhis, '12345678');
 
     const fromHttpStore = serializePatient({
       id: 'p2',

@@ -1,9 +1,13 @@
 import dotenv from 'dotenv';
-import { fileURLToPath } from 'node:url';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { connectDb, disconnectDb } from '../src/db/connection.js';
-import { COLLECTION_SPECS, findConflictingIndexes } from '../src/db/collections.js';
 import { ACTIVE_SLOT_STATUSES } from '../src/db/constants.js';
+import {
+  EXTRA_TABLE_SPECS,
+  TABLE_SPECS,
+  findConflictingIndexes,
+} from '../src/db/tables.js';
 
 const SLOT_STATUS_RANK = Object.freeze({
   CALLED: 4,
@@ -26,163 +30,130 @@ export function pickActiveSlotKeeper(docs) {
 }
 
 const backendRoot = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
-dotenv.config({ path: path.join(backendRoot, '.env') });
+dotenv.config({ path: path.join(backendRoot, '.env'), quiet: true });
 
-export { COLLECTION_SPECS, findConflictingIndexes };
+export { TABLE_SPECS, EXTRA_TABLE_SPECS, findConflictingIndexes };
 
-async function ensureCollection(db, spec, { dryRun }) {
-  const existing = await db.listCollections({ name: spec.name }).toArray();
-  const validator = {
-    $jsonSchema: spec.validator.$jsonSchema,
-  };
-
-  if (dryRun) {
-    console.log(`[migrate] ${existing.length ? 'would update' : 'would create'} ${spec.name}`);
-    return;
-  }
-
-  if (existing.length === 0) {
-    try {
-      await db.createCollection(spec.name, {
-        validator,
-        validationLevel: 'moderate',
-        validationAction: 'error',
-      });
-      console.log(`[migrate] created ${spec.name}`);
-      return;
-    } catch (err) {
-      if (err?.code !== 48 && err?.codeName !== 'NamespaceExists') {
-        throw err;
-      }
-      // The collection was created concurrently; fall through to update its validator.
-    }
-  }
-
-  await db.command({
-    collMod: spec.name,
-    validator,
-    validationLevel: 'moderate',
-    validationAction: 'error',
-  });
-  console.log(`[migrate] updated validator on ${spec.name}`);
+function tableExists(db, tableName) {
+  const row = db
+    .prepare("SELECT name FROM sqlite_master WHERE type = 'table' AND name = ?")
+    .get(tableName);
+  return Boolean(row);
 }
 
-async function ensureIndexes(db, spec, { dryRun }) {
-  const collection = db.collection(spec.name);
-  for (const { keys, options } of spec.indexes) {
-    if (dryRun) {
-      console.log(`[migrate] would ensure index ${options.name} on ${spec.name}`);
-      continue;
-    }
-    await collection.createIndex(keys, options);
-    console.log(`[migrate] ensured index ${options.name} on ${spec.name}`);
-  }
-}
-
-export async function resolveDuplicateActiveSlots(db, { dryRun = false } = {}) {
-  const existing = await db.listCollections({ name: 'appointments' }).toArray();
-  if (existing.length === 0) {
+export async function resolveDuplicateActiveSlots(db, { dryRun = false, quiet = false } = {}) {
+  if (!tableExists(db, 'appointments')) {
     return { groups: 0, cancelled: 0 };
   }
 
-  const collection = db.collection('appointments');
-  const groups = await collection
-    .aggregate([
-      { $match: { status: { $in: [...ACTIVE_SLOT_STATUSES] } } },
-      {
-        $group: {
-          _id: {
-            clinicianId: '$clinicianId',
-            appointmentDate: '$appointmentDate',
-            appointmentTime: '$appointmentTime',
-          },
-          count: { $sum: 1 },
-          docs: {
-            $push: {
-              _id: '$_id',
-              referenceCode: '$referenceCode',
-              status: '$status',
-              createdAt: '$createdAt',
-            },
-          },
-        },
-      },
-      { $match: { count: { $gt: 1 } } },
-    ])
-    .toArray();
+  const placeholders = ACTIVE_SLOT_STATUSES.map(() => '?').join(', ');
+  const activeRows = db
+    .prepare(
+      `SELECT _id, referenceCode, status, createdAt, clinicianId, appointmentDate, appointmentTime
+       FROM appointments
+       WHERE status IN (${placeholders})`,
+    )
+    .all(...ACTIVE_SLOT_STATUSES);
 
+  const bySlot = new Map();
+  for (const row of activeRows) {
+    const key = `${row.clinicianId}|${row.appointmentDate}|${row.appointmentTime}`;
+    if (!bySlot.has(key)) bySlot.set(key, []);
+    bySlot.get(key).push(row);
+  }
+
+  const groups = [...bySlot.values()].filter((docs) => docs.length > 1);
   if (groups.length === 0) {
     return { groups: 0, cancelled: 0 };
   }
 
   let cancelled = 0;
-  const now = new Date();
+  const nowIso = new Date().toISOString();
 
-  for (const group of groups) {
-    const keeper = pickActiveSlotKeeper(group.docs);
-    const extras = group.docs.filter((doc) => String(doc._id) !== String(keeper._id));
+  for (const docs of groups) {
+    const keeper = pickActiveSlotKeeper(docs);
+    const extras = docs.filter((doc) => String(doc._id) !== String(keeper._id));
     const extraIds = extras.map((doc) => doc._id);
     const extraRefs = extras.map((doc) => doc.referenceCode || String(doc._id)).join(', ');
 
     if (dryRun) {
-      console.log(
-        `[migrate] would cancel duplicate slots ${extraRefs} (kept ${keeper.referenceCode || keeper._id})`,
-      );
+      if (!quiet) {
+        console.log(
+          `[migrate] would cancel duplicate slots ${extraRefs} (kept ${keeper.referenceCode || keeper._id})`,
+        );
+      }
       cancelled += extraIds.length;
       continue;
     }
 
-    const result = await collection.updateMany(
-      { _id: { $in: extraIds }, status: { $in: [...ACTIVE_SLOT_STATUSES] } },
-      {
-        $set: {
-          status: 'CANCELLED',
-          cancelReason: DUPLICATE_SLOT_CANCEL_REASON,
-          cancelledTime: now,
-        },
-      },
-    );
-    cancelled += result.modifiedCount;
-    console.log(
-      `[migrate] cancelled ${result.modifiedCount} duplicate slot(s) ${extraRefs} (kept ${keeper.referenceCode || keeper._id})`,
-    );
+    const idPlaceholders = extraIds.map(() => '?').join(', ');
+    const info = db
+      .prepare(
+        `UPDATE appointments
+         SET status = 'CANCELLED', cancelReason = ?, cancelledTime = ?, updatedAt = ?
+         WHERE _id IN (${idPlaceholders}) AND status IN (${placeholders})`,
+      )
+      .run(
+        DUPLICATE_SLOT_CANCEL_REASON,
+        nowIso,
+        nowIso,
+        ...extraIds,
+        ...ACTIVE_SLOT_STATUSES,
+      );
+    const count = Number(info.changes || 0);
+    cancelled += count;
+    if (!quiet) {
+      console.log(
+        `[migrate] cancelled ${count} duplicate slot(s) ${extraRefs} (kept ${keeper.referenceCode || keeper._id})`,
+      );
+    }
   }
 
   return { groups: groups.length, cancelled };
 }
 
-export async function migrate({ dryRun = false } = {}) {
-  const conflicts = findConflictingIndexes(COLLECTION_SPECS);
+export async function migrate({ dryRun = false, quiet = false } = {}) {
+  const allSpecs = [...TABLE_SPECS, ...EXTRA_TABLE_SPECS];
+  const conflicts = findConflictingIndexes(TABLE_SPECS);
   if (conflicts.length > 0) {
     throw new Error(`Index conflicts:\n${conflicts.join('\n')}`);
   }
 
   if (dryRun) {
-    for (const spec of COLLECTION_SPECS) {
-      console.log(`[migrate] dry-run ${spec.name} (${spec.indexes.length} indexes)`);
+    for (const spec of TABLE_SPECS) {
+      if (!quiet) console.log(`[migrate] dry-run ${spec.name} (${spec.indexes.length} indexes)`);
       for (const { options } of spec.indexes) {
-        console.log(`[migrate] would ensure index ${options.name} on ${spec.name}`);
+        if (!quiet) console.log(`[migrate] would ensure index ${options.name} on ${spec.name}`);
       }
     }
-    return { ok: true, dryRun: true, collections: COLLECTION_SPECS.map((s) => s.name) };
+    return { ok: true, dryRun: true, tables: TABLE_SPECS.map((s) => s.name) };
   }
 
   const connection = await connectDb();
   const db = connection.db;
 
-  const duplicates = await resolveDuplicateActiveSlots(db, { dryRun: false });
-  if (duplicates.cancelled > 0) {
+  const duplicates = await resolveDuplicateActiveSlots(db, { dryRun: false, quiet });
+  if (duplicates.cancelled > 0 && !quiet) {
     console.log(
       `[migrate] resolved ${duplicates.cancelled} duplicate active slot(s) across ${duplicates.groups} group(s)`,
     );
   }
 
-  for (const spec of COLLECTION_SPECS) {
-    await ensureCollection(db, spec, { dryRun: false });
-    await ensureIndexes(db, spec, { dryRun: false });
+  for (const spec of allSpecs) {
+    const existed = tableExists(db, spec.name);
+    db.exec(spec.ddl);
+    if (!quiet) {
+      console.log(`[migrate] ${existed ? 'verified' : 'created'} table ${spec.name}`);
+    }
+    for (const idx of spec.indexes) {
+      db.exec(idx.sql);
+      if (!quiet) {
+        console.log(`[migrate] ensured index ${idx.options.name} on ${spec.name}`);
+      }
+    }
   }
 
-  return { ok: true, dryRun: false, collections: COLLECTION_SPECS.map((s) => s.name) };
+  return { ok: true, dryRun: false, tables: TABLE_SPECS.map((s) => s.name) };
 }
 
 const isCli = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);

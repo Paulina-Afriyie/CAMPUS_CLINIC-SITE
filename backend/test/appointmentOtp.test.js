@@ -37,7 +37,7 @@ const mockAppointment = {
     _id: '68bf2c0e9c1a2b0012345670',
     fullName: 'Kofi Mensah',
     phone: '+233241234567',
-    studentIndex: '20612345',
+    studentIndex: '2061234500',
   },
   timeSlotId: '68bf2c0e9c1a2b0099999999',
 };

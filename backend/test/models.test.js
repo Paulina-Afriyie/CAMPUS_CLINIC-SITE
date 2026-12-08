@@ -1,16 +1,16 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
-import mongoose from 'mongoose';
+import { generateRecordId } from '../src/db/connection.js';
 import { Appointment, Clinician, Patient, Room, TimeSlot } from '../src/models/index.js';
 
-const oid = () => new mongoose.Types.ObjectId();
+const oid = () => generateRecordId();
 
 describe('Patient', () => {
-  it('normalises Ghana phones and accepts an 8-digit student index', async () => {
+  it('normalises Ghana phones and accepts a 10-digit student index', async () => {
     const patient = new Patient({
       fullName: 'Akosua Boateng',
       phone: '024 123 4567',
-      studentIndex: '20612345',
+      studentIndex: '2061234500',
     });
     await patient.validate();
     assert.equal(patient.phone, '+233241234567');
@@ -21,7 +21,7 @@ describe('Patient', () => {
     await assert.rejects(() => patient.validate(), /Invalid Ghana phone/);
   });
 
-  it('rejects a non-8-digit student index', async () => {
+  it('rejects a non-10-digit student index', async () => {
     const patient = new Patient({
       fullName: 'Bad Index',
       phone: '+233241234567',

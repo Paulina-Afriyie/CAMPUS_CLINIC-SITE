@@ -1,5 +1,6 @@
-import mongoose from 'mongoose';
 import { STUDENT_INDEX_PATTERN } from '../db/constants.js';
+import { createSqliteModel } from '../db/sqliteModel.js';
+import { TABLE_SPECS } from '../db/tables.js';
 import { normalizeGhanaPhone } from '../sms/normalizePhone.js';
 
 function emptyToUndefined(value) {
@@ -8,17 +9,21 @@ function emptyToUndefined(value) {
   return trimmed === '' ? undefined : trimmed;
 }
 
-const patientSchema = new mongoose.Schema(
-  {
+const patientTable = TABLE_SPECS.find((t) => t.name === 'patients');
+
+export const Patient = createSqliteModel({
+  name: 'Patient',
+  tableName: 'patients',
+  fields: {
     fullName: {
-      type: String,
+      type: 'string',
       required: [true, 'fullName is required'],
       trim: true,
       minlength: 2,
       maxlength: 120,
     },
     phone: {
-      type: String,
+      type: 'string',
       required: [true, 'phone is required'],
       set(value) {
         try {
@@ -40,35 +45,24 @@ const patientSchema = new mongoose.Schema(
       },
     },
     studentIndex: {
-      type: String,
+      type: 'string',
       trim: true,
       set: emptyToUndefined,
       validate: {
         validator(value) {
           return value == null || STUDENT_INDEX_PATTERN.test(value);
         },
-        message: 'studentIndex must be 8 digits',
+        message: 'studentIndex must be 10 digits',
       },
     },
     nhisNumber: {
-      type: String,
+      type: 'string',
       trim: true,
       set: emptyToUndefined,
     },
   },
-  { timestamps: true, collection: 'patients' },
-);
-
-patientSchema.index({ phone: 1 }, { unique: true, name: 'patients_phone_unique' });
-patientSchema.index(
-  { studentIndex: 1 },
-  { unique: true, sparse: true, name: 'patients_studentIndex_unique' },
-);
-
-patientSchema.set('toJSON', {
-  virtuals: true,
-  versionKey: false,
-  transform(_doc, ret) {
+  indexes: patientTable.indexes.map((idx) => [idx.keys, idx.options]),
+  toJSONTransform(_doc, ret) {
     ret.id = String(ret._id);
     // Aliases so HTTP clients and populate() consumers agree.
     ret.phoneNumber = ret.phone ?? ret.phoneNumber ?? null;
@@ -76,5 +70,3 @@ patientSchema.set('toJSON', {
     return ret;
   },
 });
-
-export const Patient = mongoose.models.Patient || mongoose.model('Patient', patientSchema);

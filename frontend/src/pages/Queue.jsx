@@ -163,24 +163,24 @@ const Queue = () => {
   return (
     <main className="mx-auto flex min-h-[calc(100vh-80px)] w-full max-w-3xl flex-col px-5 pb-16 pt-28 sm:px-8">
       {!view ? (
-        <section className="rounded-3xl border border-[#dce8df] bg-white p-6 shadow-[0_20px_50px_rgba(23,59,58,0.09)] sm:p-8">
-          <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#dcebe1] text-xl text-[#176b5f]">
+        <section className="rounded-3xl border border-[#EED5DF] bg-white p-6 shadow-[0_20px_50px_rgba(140, 0, 59,0.09)] sm:p-8">
+          <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#FCEBF2] text-xl text-[#8C003B]">
             <FaUsers />
           </span>
-          <p className="mt-6 text-xs font-bold uppercase tracking-[0.2em] text-[#c37d32]">
+          <p className="mt-6 text-xs font-bold uppercase tracking-[0.2em] text-[#B7791F]">
             Live queue
           </p>
-          <h1 className="display-font mt-3 text-3xl font-bold text-[#173b3a] sm:text-4xl">
+          <h1 className="display-font mt-3 text-3xl font-bold text-[#66012B] sm:text-4xl">
             Know your place in line.
           </h1>
-          <p className="mt-3 text-sm leading-6 text-[#607672]">
+          <p className="mt-3 text-sm leading-6 text-[#5A464E]">
             Enter your YC reference and the phone number on your booking to see
             your token, wait time, and who is being served.
           </p>
 
           <form onSubmit={handleLookup} className="mt-6 space-y-4">
             <div>
-              <label htmlFor="queue-reference" className="text-sm font-bold text-[#173b3a]">
+              <label htmlFor="queue-reference" className="text-sm font-bold text-[#66012B]">
                 Appointment Reference Code
               </label>
               <input
@@ -188,12 +188,12 @@ const Queue = () => {
                 value={referenceValue}
                 onChange={(e) => setReferenceValue(e.target.value.toUpperCase())}
                 autoComplete="off"
-                className="mt-2 w-full rounded-xl border border-[#cbdcd3] bg-[#fbfdfc] px-4 py-3 text-sm text-[#173b3a] outline-none focus:border-[#176b5f] focus:ring-4 focus:ring-[#176b5f]/10"
+                className="mt-2 w-full rounded-xl border border-[#cbdcd3] bg-[#fbfdfc] px-4 py-3 text-sm text-[#66012B] outline-none focus:border-[#8C003B] focus:ring-4 focus:ring-[#8C003B]/10"
                 placeholder="e.g. YC-4821"
               />
             </div>
             <div>
-              <label htmlFor="queue-phone" className="text-sm font-bold text-[#173b3a]">
+              <label htmlFor="queue-phone" className="text-sm font-bold text-[#66012B]">
                 Booking Phone Number
               </label>
               <input
@@ -202,7 +202,7 @@ const Queue = () => {
                 value={phoneValue}
                 onChange={(e) => setPhoneValue(e.target.value)}
                 autoComplete="tel-national"
-                className="mt-2 w-full rounded-xl border border-[#cbdcd3] bg-[#fbfdfc] px-4 py-3 text-sm text-[#173b3a] outline-none focus:border-[#176b5f] focus:ring-4 focus:ring-[#176b5f]/10"
+                className="mt-2 w-full rounded-xl border border-[#cbdcd3] bg-[#fbfdfc] px-4 py-3 text-sm text-[#66012B] outline-none focus:border-[#8C003B] focus:ring-4 focus:ring-[#8C003B]/10"
                 placeholder="e.g. 024 123 4567"
               />
             </div>
@@ -214,7 +214,7 @@ const Queue = () => {
             <button
               type="submit"
               disabled={isLookingUp}
-              className="mt-6 flex w-full items-center justify-center gap-2 rounded-xl bg-[#176b5f] px-6 py-4 text-sm font-semibold text-white transition hover:bg-[#14594f] disabled:opacity-70"
+              className="mt-6 flex w-full items-center justify-center gap-2 rounded-xl bg-[#8C003B] px-6 py-4 text-sm font-semibold text-white transition hover:bg-[#AB0048] disabled:opacity-70"
             >
               <FaSearch size={13} />
               {isLookingUp ? "Looking up…" : "Check queue"}
@@ -222,7 +222,7 @@ const Queue = () => {
           </form>
         </section>
       ) : (
-        <section className="rounded-3xl border border-[#dce8df] bg-white p-6 shadow-[0_20px_50px_rgba(23,59,58,0.09)] sm:p-8">
+        <section className="rounded-3xl border border-[#EED5DF] bg-white p-6 shadow-[0_20px_50px_rgba(140, 0, 59,0.09)] sm:p-8">
           <div className="flex items-center justify-between border-b border-[#e5e7e6] pb-4">
             <button
               type="button"
@@ -232,11 +232,11 @@ const Queue = () => {
                 setPhoneValue("");
                 setParams({});
               }}
-              className="text-sm font-semibold text-[#607672] hover:text-[#173b3a]"
+              className="text-sm font-semibold text-[#5A464E] hover:text-[#66012B]"
             >
               New search
             </button>
-            <span className="text-[11px] font-bold uppercase tracking-wider text-[#607672]">
+            <span className="text-[11px] font-bold uppercase tracking-wider text-[#5A464E]">
               Live Queue · 15s refresh
             </span>
           </div>
@@ -255,17 +255,17 @@ const Queue = () => {
                     <div
                       className={`flex h-11 w-11 items-center justify-center text-[10px] font-bold ${
                         isPast
-                          ? "bg-[#176b5f] text-white"
+                          ? "bg-[#8C003B] text-white"
                           : isActive
-                            ? "bg-[#173b3a] text-white"
-                            : "border border-[#dce8df] bg-[#f0f2f1] text-[#8a948f]"
+                            ? "bg-[#66012B] text-white"
+                            : "border border-[#EED5DF] bg-[#f0f2f1] text-[#8a948f]"
                       }`}
                     >
                       {index + 1}
                     </div>
                     <span
                       className={`mt-1 text-center text-[9px] font-bold uppercase tracking-wider ${
-                        isActive ? "text-[#173b3a]" : "text-[#8a948f]"
+                        isActive ? "text-[#66012B]" : "text-[#8a948f]"
                       }`}
                     >
                       {step.label}
@@ -273,7 +273,7 @@ const Queue = () => {
                   </div>
                   {index < QUEUE_STEPS.length - 1 && (
                     <div
-                      className={`mb-4 h-0.5 flex-1 ${isPast ? "bg-[#176b5f]" : "bg-[#e5e7e6]"}`}
+                      className={`mb-4 h-0.5 flex-1 ${isPast ? "bg-[#8C003B]" : "bg-[#e5e7e6]"}`}
                     />
                   )}
                 </div>
@@ -287,25 +287,25 @@ const Queue = () => {
             </p>
           )}
 
-          <p className="mt-6 text-center text-[11px] font-bold uppercase tracking-[0.18em] text-[#c37d32]">
+          <p className="mt-6 text-center text-[11px] font-bold uppercase tracking-[0.18em] text-[#B7791F]">
             {view.clinic}
           </p>
 
           {status === "CALLED" ? (
-            <div className="mt-3 animate-pulse rounded-2xl border-2 border-[#176b5f] bg-[#e7f5f1] p-6 text-center">
-              <p className="text-xs font-bold uppercase tracking-wider text-[#176b5f]">
+            <div className="mt-3 animate-pulse rounded-2xl border-2 border-[#8C003B] bg-[#FCEBF2] p-6 text-center">
+              <p className="text-xs font-bold uppercase tracking-wider text-[#8C003B]">
                 It&apos;s your turn
               </p>
-              <p className="mt-2 font-mono text-5xl font-bold text-[#173b3a]">
+              <p className="mt-2 font-mono text-5xl font-bold text-[#66012B]">
                 {token || view.referenceCode}
               </p>
               {view.fullName ? (
-                <h2 className="mt-3 text-lg font-bold text-[#173b3a]">{view.fullName}</h2>
+                <h2 className="mt-3 text-lg font-bold text-[#66012B]">{view.fullName}</h2>
               ) : null}
-              <p className="mt-1 text-sm font-semibold text-[#176b5f]">
+              <p className="mt-1 text-sm font-semibold text-[#8C003B]">
                 Please proceed to {roomLabel}
               </p>
-              <p className="mt-1 text-xs text-[#607672]">
+              <p className="mt-1 text-xs text-[#5A464E]">
                 {clinicianName} is ready for you.
               </p>
               <button
@@ -313,7 +313,7 @@ const Queue = () => {
                 onClick={() =>
                   announcePatientCall(view.fullName || "Patient", roomLabel, token)
                 }
-                className="mt-4 rounded-xl border border-[#176b5f] bg-white px-4 py-2 text-xs font-semibold text-[#176b5f] hover:bg-[#e7f5f1]"
+                className="mt-4 rounded-xl border border-[#8C003B] bg-white px-4 py-2 text-xs font-semibold text-[#8C003B] hover:bg-[#FCEBF2]"
               >
                 Replay call
               </button>
@@ -323,18 +323,18 @@ const Queue = () => {
               <p className="text-xs font-bold uppercase tracking-wider text-[#b7791f]">
                 Your queue token
               </p>
-              <p className="mt-2 font-mono text-5xl font-bold text-[#173b3a]">
+              <p className="mt-2 font-mono text-5xl font-bold text-[#66012B]">
                 {token || "Pending"}
               </p>
               {view.fullName ? (
-                <h2 className="mt-3 text-lg font-bold text-[#173b3a]">{view.fullName}</h2>
+                <h2 className="mt-3 text-lg font-bold text-[#66012B]">{view.fullName}</h2>
               ) : null}
               <div className="mt-4 flex items-center justify-center gap-6 border-t border-[#fcd34d]/40 pt-4">
                 <div>
                   <p className="font-mono text-2xl font-bold text-[#b7791f]">
                     {patientsAhead ?? "—"}
                   </p>
-                  <p className="text-[10px] font-bold uppercase tracking-wider text-[#607672]">
+                  <p className="text-[10px] font-bold uppercase tracking-wider text-[#5A464E]">
                     Ahead
                   </p>
                 </div>
@@ -342,7 +342,7 @@ const Queue = () => {
                   <p className="font-mono text-2xl font-bold text-[#b7791f]">
                     ~{waitMins ?? 15}m
                   </p>
-                  <p className="text-[10px] font-bold uppercase tracking-wider text-[#607672]">
+                  <p className="text-[10px] font-bold uppercase tracking-wider text-[#5A464E]">
                     Est. wait
                   </p>
                 </div>
@@ -354,7 +354,7 @@ const Queue = () => {
                 {nowServing ? ` · Now serving ${nowServing}` : ""}
               </p>
               {patientsAhead >= 2 ? (
-                <p className="mt-3 text-left text-xs leading-5 text-[#066a5a]">
+                <p className="mt-3 text-left text-xs leading-5 text-[#AB0048]">
                   You can wait nearby. Come back when 1 person remains. We will also text you.
                 </p>
               ) : patientsAhead === 1 ? (
@@ -368,15 +368,15 @@ const Queue = () => {
               )}
             </div>
           ) : status === "CHECKED_IN" ? (
-            <div className="mt-3 rounded-2xl border border-[#99d5c8] bg-[#e7f5f1] p-6 text-center">
-              <p className="inline-flex items-center gap-1.5 border border-[#99d5c8] bg-white px-2.5 py-1 text-xs font-bold uppercase tracking-wider text-[#176b5f]">
-                <span className="h-2 w-2 rounded-full bg-[#176b5f]" />
+            <div className="mt-3 rounded-2xl border border-[#E9B8CC] bg-[#FCEBF2] p-6 text-center">
+              <p className="inline-flex items-center gap-1.5 border border-[#E9B8CC] bg-white px-2.5 py-1 text-xs font-bold uppercase tracking-wider text-[#8C003B]">
+                <span className="h-2 w-2 rounded-full bg-[#8C003B]" />
                 Arrived · awaiting reception
               </p>
-              <h2 className="mt-3 text-lg font-bold text-[#173b3a]">
+              <h2 className="mt-3 text-lg font-bold text-[#66012B]">
                 Reception will add you to the queue
               </h2>
-              <p className="mx-auto mt-2 max-w-sm text-sm text-[#607672]">
+              <p className="mx-auto mt-2 max-w-sm text-sm text-[#5A464E]">
                 You&apos;ve told YɛnCare you&apos;re here. Present this reference at the desk.
                 Staff check-in assigns your live queue token.
               </p>
@@ -389,32 +389,32 @@ const Queue = () => {
               <div className="mt-4 flex flex-col gap-2.5 sm:flex-row">
                 <Link
                   to={`/clinic-activity?ref=${encodeURIComponent(view.referenceCode)}`}
-                  className="flex flex-1 items-center justify-center rounded-xl border border-[#dce8df] bg-white px-4 py-3 text-sm font-semibold text-[#173b3a] hover:bg-[#f5faf7]"
+                  className="flex flex-1 items-center justify-center rounded-xl border border-[#EED5DF] bg-white px-4 py-3 text-sm font-semibold text-[#66012B] hover:bg-[#FDF2F6]"
                 >
                   Clinic activity
                 </Link>
                 <Link
                   to={`/appointments?ref=${encodeURIComponent(view.referenceCode)}`}
-                  className="flex flex-1 items-center justify-center rounded-xl bg-[#176b5f] px-4 py-3 text-sm font-semibold text-white hover:bg-[#14594f]"
+                  className="flex flex-1 items-center justify-center rounded-xl bg-[#8C003B] px-4 py-3 text-sm font-semibold text-white hover:bg-[#AB0048]"
                 >
                   Appointment details
                 </Link>
               </div>
             </div>
           ) : status === "COMPLETED" ? (
-            <div className="mt-3 rounded-2xl border border-[#99d5c8] bg-[#e7f5f1] p-6 text-center">
-              <h2 className="text-lg font-bold text-[#173b3a]">Visit completed</h2>
-              <p className="mt-1 text-sm text-[#607672]">Your consultation is complete. Take care.</p>
+            <div className="mt-3 rounded-2xl border border-[#E9B8CC] bg-[#FCEBF2] p-6 text-center">
+              <h2 className="text-lg font-bold text-[#66012B]">Visit completed</h2>
+              <p className="mt-1 text-sm text-[#5A464E]">Your consultation is complete. Take care.</p>
             </div>
           ) : (
-            <div className="mt-3 rounded-2xl border border-[#dce8df] bg-[#f0f2f1] p-6 text-center">
+            <div className="mt-3 rounded-2xl border border-[#EED5DF] bg-[#f0f2f1] p-6 text-center">
               <p className="text-xs font-bold uppercase tracking-wider text-amber-800">
                 Booked · not arrived
               </p>
-              <h2 className="mt-2 text-lg font-bold text-[#173b3a]">
+              <h2 className="mt-2 text-lg font-bold text-[#66012B]">
                 Queue position pending check-in
               </h2>
-              <p className="mt-2 text-sm text-[#607672]">
+              <p className="mt-2 text-sm text-[#5A464E]">
                 Personal queue numbers are assigned when reception checks you in.
                 You do not have a queue number yet.
               </p>
@@ -422,7 +422,7 @@ const Queue = () => {
                 const arrivalStatus = arrivalState(view);
                 if (!arrivalStatus.canArrive) {
                   return (
-                    <div className="mt-4 rounded-xl border border-[#dce8df] bg-[#f7f8f7] p-3 text-xs text-[#607672]">
+                    <div className="mt-4 rounded-xl border border-[#EED5DF] bg-[#f7f8f7] p-3 text-xs text-[#5A464E]">
                       {arrivalStatus.reason}
                     </div>
                   );
@@ -445,36 +445,36 @@ const Queue = () => {
                         setArriving(false);
                       }
                     }}
-                    className="mt-4 rounded-xl bg-[#176b5f] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#14594f] disabled:opacity-60"
+                    className="mt-4 rounded-xl bg-[#8C003B] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#AB0048] disabled:opacity-60"
                   >
                     {arriving ? "Recording…" : "I've arrived"}
                   </button>
                 );
               })()}
               {nowServing && (
-                <p className="mt-3 text-sm font-semibold text-[#173b3a]">
+                <p className="mt-3 text-sm font-semibold text-[#66012B]">
                   Clinic is now serving {nowServing}
                 </p>
               )}
             </div>
           )}
 
-          <div className="mt-5 divide-y divide-[#e5e7e6] overflow-hidden rounded-2xl border border-[#dce8df] text-sm">
+          <div className="mt-5 divide-y divide-[#e5e7e6] overflow-hidden rounded-2xl border border-[#EED5DF] text-sm">
             <div className="flex justify-between bg-[#f7f8f7] px-4 py-3">
-              <span className="text-[#607672]">Clinician</span>
-              <span className="font-semibold text-[#173b3a]">{clinicianName}</span>
+              <span className="text-[#5A464E]">Clinician</span>
+              <span className="font-semibold text-[#66012B]">{clinicianName}</span>
             </div>
             <div className="flex justify-between px-4 py-3">
-              <span className="text-[#607672]">Room</span>
-              <span className="font-semibold text-[#173b3a]">{roomLabel}</span>
+              <span className="text-[#5A464E]">Room</span>
+              <span className="font-semibold text-[#66012B]">{roomLabel}</span>
             </div>
             <div className="flex justify-between bg-[#f7f8f7] px-4 py-3">
-              <span className="text-[#607672]">Scheduled time</span>
-              <span className="font-semibold text-[#173b3a]">{view.timeLabel}</span>
+              <span className="text-[#5A464E]">Scheduled time</span>
+              <span className="font-semibold text-[#66012B]">{view.timeLabel}</span>
             </div>
             <div className="flex justify-between px-4 py-3">
-              <span className="text-[#607672]">Reference</span>
-              <span className="font-semibold text-[#173b3a]">{view.referenceCode}</span>
+              <span className="text-[#5A464E]">Reference</span>
+              <span className="font-semibold text-[#66012B]">{view.referenceCode}</span>
             </div>
           </div>
         </section>

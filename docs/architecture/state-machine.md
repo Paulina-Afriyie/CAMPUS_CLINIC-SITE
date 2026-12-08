@@ -96,7 +96,7 @@ YɛnCare employs two complementary identification token systems:
 - **Format**: `YC-` followed by exactly 4 digits (e.g., `YC-4821`, `YC-9104`).
 - **Generation**: Generated on initial web booking via `src/utils/referenceCode.js`.
 - **Purpose**: Permanent identifier used by the student for lookup, reschedule, oral reception verification, and SMS confirmation.
-- **Uniqueness**: Enforced via MongoDB unique index `appointments_reference_unique`.
+- **Uniqueness**: Enforced via SQLite unique index `appointments_reference_unique`.
 
 ### 3.2 Live Queue Tokens (`#X` and `W-XXX`)
 - **Scheduled Appointments**: Upon reception check-in, scheduled students receive a sequential position token (e.g., `#1`, `#2`, `#3`, `#4`).

@@ -413,7 +413,7 @@ describe('public patient registration rate limiting', () => {
     });
     const reception = (await login.json()).token;
     const forged = jwt.sign({ sub: 'x', staffId: 'stf_01', role: 'RECEPTIONIST' }, 'attacker-chosen-secret');
-    const patient = { fullName: 'Efua Darko', studentIndex: '20620111', phoneNumber: '024 700 1122' };
+    const patient = { fullName: 'Efua Darko', studentIndex: '2062011100', phoneNumber: '024 700 1122' };
     const register = (token) =>
       fetch(`${url}/api/patients`, {
         method: 'POST',

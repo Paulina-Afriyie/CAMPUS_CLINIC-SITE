@@ -1,7 +1,7 @@
 import { Clinician, Room, TimeSlot } from '../models/index.js';
 
-/** Live Mongo catalog used by GET /api/rooms, /clinicians, /time-slots. */
-export function createMongoCatalog() {
+/** Live SQLite catalog used by GET /api/rooms, /clinicians, /time-slots. */
+export function createSqliteCatalog() {
   return {
     async listRooms() {
       return Room.find().sort({ clinicSite: 1, name: 1 }).exec();
@@ -37,3 +37,4 @@ export function createMongoCatalog() {
     },
   };
 }
+

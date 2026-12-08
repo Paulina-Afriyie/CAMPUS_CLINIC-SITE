@@ -46,12 +46,12 @@ export const S06AddWalkIn: React.FC = () => {
       </div>
 
       {createdToken ? (
-        <div className="bg-white border-2 border-[#087F6C] p-6 md:p-8 text-center space-y-4 shadow-xs">
-          <div className="w-12 h-12 bg-[#E7F5F1] text-[#087F6C] rounded-full mx-auto flex items-center justify-center">
+        <div className="bg-white border-2 border-[#8C003B] p-6 md:p-8 text-center space-y-4 shadow-xs">
+          <div className="w-12 h-12 bg-[#FCEBF2] text-[#8C003B] rounded-full mx-auto flex items-center justify-center">
             <span className="material-symbols-outlined text-2xl">check</span>
           </div>
 
-          <span className="text-[11px] font-semibold text-[#087F6C] uppercase tracking-wider block">
+          <span className="text-[11px] font-semibold text-[#8C003B] uppercase tracking-wider block">
             Walk-in Successfully Queued
           </span>
 
@@ -61,7 +61,7 @@ export const S06AddWalkIn: React.FC = () => {
 
           <div className="p-4 bg-[#F7F8F7] border border-[#D8DCD9] inline-block min-w-[200px] my-2">
             <div className="text-[10px] text-[#66706B] font-semibold uppercase">Assigned Token</div>
-            <div className="text-4xl font-bold font-mono text-[#087F6C] mt-1">
+            <div className="text-4xl font-bold font-mono text-[#8C003B] mt-1">
               {createdToken}
             </div>
           </div>
@@ -104,7 +104,7 @@ export const S06AddWalkIn: React.FC = () => {
               Register Walk-In Student
             </h1>
             <p className="text-xs text-[#66706B] mt-1">
-              For unscheduled students presenting physically at KNUST Students' Clinic reception.
+              For unscheduled students presenting physically at USTED Kumasi Campus Clinic reception.
             </p>
           </div>
 
@@ -119,7 +119,7 @@ export const S06AddWalkIn: React.FC = () => {
                 value={patientName}
                 onChange={(e) => setPatientName(e.target.value)}
                 placeholder="e.g. Kwame Ofori Atta"
-                className="w-full px-3.5 py-2.5 text-xs font-normal text-[#111111] border border-[#C8CDCA] focus:border-[#087F6C] focus:ring-1 focus:ring-[#087F6C] focus:outline-none"
+                className="w-full px-3.5 py-2.5 text-xs font-normal text-[#111111] border border-[#C8CDCA] focus:border-[#8C003B] focus:ring-1 focus:ring-[#8C003B] focus:outline-none"
                 required
               />
             </div>
@@ -131,10 +131,12 @@ export const S06AddWalkIn: React.FC = () => {
               </label>
               <input
                 type="text"
+                inputMode="numeric"
+                maxLength={10}
                 value={studentIndex}
-                onChange={(e) => setStudentIndex(e.target.value)}
-                placeholder="e.g. 20689412"
-                className="w-full px-3.5 py-2.5 text-xs font-normal text-[#111111] border border-[#C8CDCA] focus:border-[#087F6C] focus:ring-1 focus:ring-[#087F6C] focus:outline-none font-mono"
+                onChange={(e) => setStudentIndex(e.target.value.replace(/\D/g, '').slice(0, 10))}
+                placeholder="e.g. 5201010001"
+                className="w-full px-3.5 py-2.5 text-xs font-normal text-[#111111] border border-[#C8CDCA] focus:border-[#8C003B] focus:ring-1 focus:ring-[#8C003B] focus:outline-none font-mono"
               />
             </div>
 
@@ -157,7 +159,7 @@ export const S06AddWalkIn: React.FC = () => {
               <select
                 value={visitType}
                 onChange={(e) => setVisitType(e.target.value as VisitType)}
-                className="w-full px-3.5 py-2.5 text-xs font-normal text-[#111111] border border-[#C8CDCA] focus:border-[#087F6C] focus:ring-1 focus:ring-[#087F6C] focus:outline-none bg-white"
+                className="w-full px-3.5 py-2.5 text-xs font-normal text-[#111111] border border-[#C8CDCA] focus:border-[#8C003B] focus:ring-1 focus:ring-[#8C003B] focus:outline-none bg-white"
               >
                 {(Object.entries(VISIT_TYPE_LABELS) as [VisitType, string][]).map(([key, label]) => (
                   <option key={key} value={key}>
@@ -177,7 +179,7 @@ export const S06AddWalkIn: React.FC = () => {
                 onChange={(e) => setNotes(e.target.value)}
                 rows={2}
                 placeholder="Brief triage note, e.g. headache since morning, vitals recorded..."
-                className="w-full px-3.5 py-2 text-xs font-normal text-[#111111] border border-[#C8CDCA] focus:border-[#087F6C] focus:ring-1 focus:ring-[#087F6C] focus:outline-none"
+                className="w-full px-3.5 py-2 text-xs font-normal text-[#111111] border border-[#C8CDCA] focus:border-[#8C003B] focus:ring-1 focus:ring-[#8C003B] focus:outline-none"
               />
             </div>
 

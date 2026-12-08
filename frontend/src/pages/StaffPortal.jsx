@@ -266,12 +266,12 @@ const StaffPortal = () => {
     >
       {view !== "walkin" && view !== "room" && view !== "queue" && (
           <div className="mb-5 flex flex-wrap items-end gap-3">
-            <label className="flex flex-col gap-1 text-sm text-[#173b3a]">
+            <label className="flex flex-col gap-1 text-sm text-[#66012B]">
               <span className="font-semibold">Clinic site</span>
               <select
                 value={clinicSite}
                 onChange={(event) => setClinicSite(event.target.value)}
-                className="rounded-xl border border-[#dce8df] bg-white px-3 py-2 text-sm outline-none focus:border-[#176b5f]"
+                className="rounded-xl border border-[#EED5DF] bg-white px-3 py-2 text-sm outline-none focus:border-[#8C003B]"
               >
                 {Object.entries(CLINIC_SITE_LABELS).map(([value, label]) => (
                   <option key={value} value={value}>
@@ -280,7 +280,7 @@ const StaffPortal = () => {
                 ))}
               </select>
             </label>
-            <label className="flex flex-col gap-1 text-sm text-[#173b3a]">
+            <label className="flex flex-col gap-1 text-sm text-[#66012B]">
               <span className="font-semibold">Visit date</span>
               <input
                 type="date"
@@ -289,7 +289,7 @@ const StaffPortal = () => {
                   setFollowToday(false);
                   setSelectedDate(event.target.value);
                 }}
-                className="rounded-xl border border-[#dce8df] bg-white px-3 py-2 text-sm outline-none focus:border-[#176b5f]"
+                className="rounded-xl border border-[#EED5DF] bg-white px-3 py-2 text-sm outline-none focus:border-[#8C003B]"
               />
             </label>
             <button
@@ -300,8 +300,8 @@ const StaffPortal = () => {
               }}
               className={`rounded-xl border px-3 py-2 text-xs font-semibold ${
                 isSelectedToday
-                  ? "border-[#176b5f] bg-[#176b5f] text-white"
-                  : "border-[#dce8df] bg-white text-[#173b3a]"
+                  ? "border-[#8C003B] bg-[#8C003B] text-white"
+                  : "border-[#EED5DF] bg-white text-[#66012B]"
               }`}
             >
               Today
@@ -314,8 +314,8 @@ const StaffPortal = () => {
               }}
               className={`rounded-xl border px-3 py-2 text-xs font-semibold ${
                 selectedDate === "upcoming"
-                  ? "border-[#176b5f] bg-[#176b5f] text-white"
-                  : "border-[#dce8df] bg-white text-[#173b3a]"
+                  ? "border-[#8C003B] bg-[#8C003B] text-white"
+                  : "border-[#EED5DF] bg-white text-[#66012B]"
               }`}
             >
               Upcoming (Next 14 Days)
@@ -350,7 +350,7 @@ const StaffPortal = () => {
           <>
             <form
               onSubmit={handleDeskLookup}
-              className="mb-5 flex flex-col gap-2.5 rounded-2xl border border-[#dce8df] bg-white p-3.5 sm:flex-row"
+              className="mb-5 flex flex-col gap-2.5 rounded-2xl border border-[#EED5DF] bg-white p-3.5 sm:flex-row"
             >
               <input
                 type="search"
@@ -361,11 +361,11 @@ const StaffPortal = () => {
                   if (!event.target.value.trim()) setHighlightedId(null);
                 }}
                 placeholder="Desk lookup: YC reference, student index, phone, or name…"
-                className="w-full rounded-xl border border-[#dce8df] px-3 py-2.5 text-sm outline-none focus:border-[#176b5f]"
+                className="w-full rounded-xl border border-[#EED5DF] px-3 py-2.5 text-sm outline-none focus:border-[#8C003B]"
               />
               <button
                 type="submit"
-                className="shrink-0 rounded-xl bg-[#176b5f] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#14594f]"
+                className="shrink-0 rounded-xl bg-[#8C003B] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#AB0048]"
               >
                 Find & open record
               </button>

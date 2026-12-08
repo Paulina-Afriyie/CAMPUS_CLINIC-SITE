@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { after, describe, it } from 'node:test';
-import { mongoPoolOptions } from '../src/db/connection.js';
+import { sqlitePragmas } from '../src/db/connection.js';
 import { createApp } from '../src/http/app.js';
 import {
   isOriginAllowed,
@@ -43,18 +43,17 @@ describe('staging CORS, pool, and health', () => {
     );
   });
 
-  it('defaults the Mongo pool to min 10 / max 50', () => {
-    assert.deepEqual(mongoPoolOptions({}), {
-      minPoolSize: 10,
-      maxPoolSize: 50,
+  it('configures WAL mode for file SQLite databases and MEMORY for in-memory runs', () => {
+    assert.deepEqual(sqlitePragmas('./data/yencare.sqlite'), {
+      journalMode: 'WAL',
+      foreignKeys: 'ON',
+      busyTimeoutMs: 5000,
     });
-    assert.deepEqual(
-      mongoPoolOptions({
-        MONGO_MIN_POOL_SIZE: '10',
-        MONGO_MAX_POOL_SIZE: '50',
-      }),
-      { minPoolSize: 10, maxPoolSize: 50 },
-    );
+    assert.deepEqual(sqlitePragmas(':memory:'), {
+      journalMode: 'MEMORY',
+      foreignKeys: 'ON',
+      busyTimeoutMs: 5000,
+    });
   });
 
   it('allows the staging Vercel origin and blocks unknown sites', () => {
@@ -105,7 +104,7 @@ describe('staging CORS, pool, and health', () => {
     assert.equal(typeof body.latencyMs, 'number');
   });
 
-  it('GET /health returns 503 when MongoDB is down', async () => {
+  it('GET /health returns 503 when SQLite is down', async () => {
     const health = await getHealthStatus({
       ping: async () => {
         throw new Error('not connected');

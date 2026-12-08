@@ -12,15 +12,15 @@ services:
     autoDeployTrigger: commit
     envVars:
       - key: NODE_VERSION
-        value: "20"
+        value: "22"
       - key: NODE_ENV
         value: production
       - key: SMS_PROVIDER
         value: mnotify
       - key: MNOTIFY_SENDER_ID
         value: YenCare
-      - key: MONGODB_URI
-        sync: false
+      - key: SQLITE_DB_PATH
+        value: ./data/yencare.sqlite
       - key: MNOTIFY_API_KEY
         sync: false
       - key: JWT_SECRET
@@ -29,7 +29,5 @@ services:
         value: https://yencare-platform.vercel.app
       - key: CORS_ALLOW_VERCEL_PREVIEWS
         value: "true"
-      - key: MONGO_MIN_POOL_SIZE
-        value: "10"
-      - key: MONGO_MAX_POOL_SIZE
-        value: "50"
+      - key: SQLITE_BUSY_TIMEOUT_MS
+        value: "5000"

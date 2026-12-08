@@ -62,7 +62,7 @@ export default function StaffWalkIn({ clinicSite, onBack, onQueued }) {
       return;
     }
     if (form.studentIndex && !isValidStudentIndex(form.studentIndex)) {
-      setError("Student index must be 8 digits, or leave it blank.");
+      setError("Student index must be 10 digits, or leave it blank.");
       return;
     }
     if (!isValidGhanaPhone(form.phoneNumber)) {
@@ -141,20 +141,20 @@ export default function StaffWalkIn({ clinicSite, onBack, onQueued }) {
 
   if (created) {
     return (
-      <div className="mx-auto max-w-2xl rounded-2xl border-2 border-[#176b5f] bg-white p-8 text-center">
-        <p className="text-[11px] font-semibold uppercase tracking-wider text-[#176b5f]">
+      <div className="mx-auto max-w-2xl rounded-2xl border-2 border-[#8C003B] bg-white p-8 text-center">
+        <p className="text-[11px] font-semibold uppercase tracking-wider text-[#8C003B]">
           Walk-in successfully queued
         </p>
-        <h2 className="mt-2 text-2xl font-bold text-[#173b3a]">
+        <h2 className="mt-2 text-2xl font-bold text-[#66012B]">
           {created.patientName} added to the live queue
         </h2>
-        <div className="mx-auto mt-5 inline-block min-w-[200px] border border-[#dce8df] bg-[#f7f8f7] p-4">
+        <div className="mx-auto mt-5 inline-block min-w-[200px] border border-[#EED5DF] bg-[#f7f8f7] p-4">
           <p className="text-[10px] font-semibold uppercase text-[#66706B]">Assigned token</p>
-          <p className="mt-1 font-mono text-4xl font-bold text-[#176b5f]">
+          <p className="mt-1 font-mono text-4xl font-bold text-[#8C003B]">
             {created.token || created.reference}
           </p>
         </div>
-        <p className="mx-auto mt-4 max-w-sm text-sm text-[#607672]">
+        <p className="mx-auto mt-4 max-w-sm text-sm text-[#5A464E]">
           Reference {created.reference}. A confirmation SMS was sent to {created.phone}.
         </p>
         <div className="mt-6 flex justify-center gap-3">
@@ -164,14 +164,14 @@ export default function StaffWalkIn({ clinicSite, onBack, onQueued }) {
               setCreated(null);
               setForm({ ...emptyForm, clinicianId: clinicians[0]?.id || "" });
             }}
-            className="rounded-xl border border-[#dce8df] px-4 py-2.5 text-sm font-semibold text-[#173b3a]"
+            className="rounded-xl border border-[#EED5DF] px-4 py-2.5 text-sm font-semibold text-[#66012B]"
           >
             Add another walk-in
           </button>
           <button
             type="button"
             onClick={onBack}
-            className="rounded-xl bg-[#176b5f] px-4 py-2.5 text-sm font-semibold text-white"
+            className="rounded-xl bg-[#8C003B] px-4 py-2.5 text-sm font-semibold text-white"
           >
             Go to Live Queue
           </button>
@@ -181,45 +181,48 @@ export default function StaffWalkIn({ clinicSite, onBack, onQueued }) {
   }
 
   return (
-    <div className="mx-auto max-w-2xl rounded-2xl border border-[#dce8df] bg-white p-6 sm:p-8">
+    <div className="mx-auto max-w-2xl rounded-2xl border border-[#EED5DF] bg-white p-6 sm:p-8">
       <div className="mb-6 flex items-center justify-between">
         <button
           type="button"
           onClick={onBack}
-          className="text-xs font-semibold text-[#66706B] hover:text-[#173b3a]"
+          className="text-xs font-semibold text-[#66706B] hover:text-[#66012B]"
         >
           ← Back to Live Queue
         </button>
         <StatusBadge status="WALK_IN" size="sm" />
       </div>
-      <h1 className="text-2xl font-bold text-[#173b3a]">Register Walk-In Student</h1>
-      <p className="mt-1 text-sm text-[#607672]">
+      <h1 className="text-2xl font-bold text-[#66012B]">Register Walk-In Student</h1>
+      <p className="mt-1 text-sm text-[#5A464E]">
         For unscheduled students presenting at reception. They are added straight to the live queue.
       </p>
 
       <form onSubmit={handleSubmit} className="mt-6 space-y-4">
-        <label className="block text-sm font-semibold text-[#173b3a]">
+        <label className="block text-sm font-semibold text-[#66012B]">
           Student full name
           <input
             value={form.fullName}
             onChange={(event) => setForm((prev) => ({ ...prev, fullName: event.target.value }))}
-            className="mt-1.5 w-full rounded-xl border border-[#dce8df] px-3 py-2.5 text-sm outline-none focus:border-[#176b5f]"
+            className="mt-1.5 w-full rounded-xl border border-[#EED5DF] px-3 py-2.5 text-sm outline-none focus:border-[#8C003B]"
             placeholder="e.g. Kwame Ofori Atta"
             required
           />
         </label>
-        <label className="block text-sm font-semibold text-[#173b3a]">
+        <label className="block text-sm font-semibold text-[#66012B]">
           Student index (optional)
           <input
+            type="text"
+            inputMode="numeric"
+            maxLength={10}
             value={form.studentIndex}
             onChange={(event) =>
               setForm((prev) => ({
                 ...prev,
-                studentIndex: event.target.value.replace(/\D/g, "").slice(0, 8),
+                studentIndex: event.target.value.replace(/\D/g, "").slice(0, 10),
               }))
             }
-            className="mt-1.5 w-full rounded-xl border border-[#dce8df] px-3 py-2.5 font-mono text-sm outline-none focus:border-[#176b5f]"
-            placeholder="e.g. 20689412"
+            className="mt-1.5 w-full rounded-xl border border-[#EED5DF] px-3 py-2.5 font-mono text-sm outline-none focus:border-[#8C003B]"
+            placeholder="e.g. 5201010001"
           />
         </label>
         <GhanaPhoneInput
@@ -227,12 +230,12 @@ export default function StaffWalkIn({ clinicSite, onBack, onQueued }) {
           helpText={null}
           onChange={(nextValue) => setForm((prev) => ({ ...prev, phoneNumber: nextValue }))}
         />
-        <label className="block text-sm font-semibold text-[#173b3a]">
+        <label className="block text-sm font-semibold text-[#66012B]">
           Visit type
           <select
             value={form.visitType}
             onChange={(event) => setForm((prev) => ({ ...prev, visitType: event.target.value }))}
-            className="mt-1.5 w-full rounded-xl border border-[#dce8df] px-3 py-2.5 text-sm outline-none focus:border-[#176b5f]"
+            className="mt-1.5 w-full rounded-xl border border-[#EED5DF] px-3 py-2.5 text-sm outline-none focus:border-[#8C003B]"
           >
             {VISIT_TYPES.map((visit) => (
               <option key={visit.id} value={visit.id}>
@@ -241,12 +244,12 @@ export default function StaffWalkIn({ clinicSite, onBack, onQueued }) {
             ))}
           </select>
         </label>
-        <label className="block text-sm font-semibold text-[#173b3a]">
+        <label className="block text-sm font-semibold text-[#66012B]">
           Assign clinician
           <select
             value={form.clinicianId}
             onChange={(event) => setForm((prev) => ({ ...prev, clinicianId: event.target.value }))}
-            className="mt-1.5 w-full rounded-xl border border-[#dce8df] px-3 py-2.5 text-sm outline-none focus:border-[#176b5f]"
+            className="mt-1.5 w-full rounded-xl border border-[#EED5DF] px-3 py-2.5 text-sm outline-none focus:border-[#8C003B]"
           >
             {clinicians.map((doctor) => (
               <option key={doctor.id} value={doctor.id}>
@@ -261,7 +264,7 @@ export default function StaffWalkIn({ clinicSite, onBack, onQueued }) {
         <button
           type="submit"
           disabled={submitting}
-          className="w-full rounded-xl bg-[#176b5f] px-4 py-3 text-sm font-semibold text-white hover:bg-[#14594f] disabled:opacity-60"
+          className="w-full rounded-xl bg-[#8C003B] px-4 py-3 text-sm font-semibold text-white hover:bg-[#AB0048] disabled:opacity-60"
         >
           {submitting ? "Adding to queue…" : "Add to live queue"}
         </button>

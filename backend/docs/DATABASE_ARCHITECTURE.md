@@ -1,13 +1,13 @@
 # YɛnCare database architecture
 
-MongoDB + Mongoose for KNUST University Health Services (Students' Clinic and Social Science Block GF7). This is the source of truth for patients, clinicians, rooms, bookable time slots, and appointments. The React prototype's in-memory `ClinicContext` is **not** this store.
+SQLite (`node:sqlite`) database for USTED Campus Health Services (Kumasi Students' Clinic and Mampong Clinic). This is the source of truth for patients, clinicians, rooms, bookable time slots, and appointments. The React prototype's in-memory `ClinicContext` is **not** this store.
 
-MongoDB does not have SQL foreign keys. Integrity is enforced with:
+Relational integrity is enforced natively in SQLite with:
 
-- Mongoose `ObjectId` refs + `populate` helpers
-- Pre-save existence checks (when a connection is open)
-- Unique compound indexes that prevent double-booking a clinician or room
-- Collection JSON Schema validators applied by `npm run db:migrate`
+- SQLite `FOREIGN KEY` constraints (`PRAGMA foreign_keys = ON`) + `sqliteModel.js` `populate()` helpers
+- Pre-save existence checks (when connected)
+- Unique composite and partial indexes preventing clinician or room double-booking
+- `CHECK` constraints and DDL definitions applied by `npm run db:migrate`
 
 ---
 
@@ -67,20 +67,20 @@ erDiagram
   }
 ```
 
-| Collection | Model | Role |
+| Table | Model | Role |
 |---|---|---|
-| `patients` | `Patient` | Name, Ghana phone (E.164), optional 8-digit student index, optional NHIS |
-| `rooms` | `Room` | Room 1 / Room 2 / GF7, partitioned by `clinicSite` |
+| `patients` | `Patient` | Name, Ghana phone (E.164), optional 10-digit student index, optional NHIS |
+| `rooms` | `Room` | Room 1 / Room 2 / OPD rooms, partitioned by `clinicSite` |
 | `clinicians` | `Clinician` | Dr. Kwame Boateng, Dr. Ama Serwaa; `roomId` → `Room` |
 | `time_slots` | `TimeSlot` | 30-minute offer of a clinician + room on a date |
 | `appointments` | `Appointment` | Speakable `YC-XXXX`, status machine, queue fields (`queueToken`, `queueDate`, `queueSequence`) |
-| `queue_counters` | `QueueCounter` | Room daily sequence counter (`nextSequence`, `activeAppointmentId`), reset at 00:00 UTC |
+| `queue_counters` | `QueueCounter` | Room daily sequence counter (`nextSequence`, `activeAppointmentId`), reset at 00:00 Accra |
 
 ---
 
 ## Foreign-key modelling
 
-Every relationship is an `ObjectId` plus `ref`. Routes should use the statics rather than ad-hoc populate:
+Every relationship references a 24-hex record `_id` string (`TEXT PRIMARY KEY`). Routes should use the statics rather than ad-hoc joins:
 
 ```js
 import { Appointment } from '../src/models/index.js';
@@ -106,7 +106,7 @@ const queue = await Appointment.populateQueue({
 | `QueueCounter.roomId` | `Room` | Yes | Counter scope |
 | `QueueCounter.activeAppointmentId` | `Appointment` | No | Currently `CALLED` patient in room |
 
-When Mongo is connected, `Appointment` pre-save verifies that those ids exist. Document `deleteOne` and `findOneAndDelete` release the linked time slot.
+When SQLite is connected, `Appointment` pre-save verifies that those IDs exist alongside SQLite foreign keys. Document `deleteOne` and `findOneAndDelete` release the linked time slot.
 
 ---
 
@@ -119,7 +119,7 @@ When Mongo is connected, `Appointment` pre-save verifies that those ids exist. D
 | `{ clinicianId, date, startTime }` | The same doctor at the same clock time |
 | `{ roomId, date, startTime }` | Two consultations in the same room at the same clock time |
 
-A second insert that collides returns Mongo `11000`. Booking routes should map that to the P08 “slot taken” response.
+A second insert that collides throws `UNIQUE constraint failed` (normalized with `code: 11000`). Booking routes map that to the P08 “slot taken” response.
 
 Walk-ins (`bookingType: WALK_IN`) may omit `timeSlotId` so they do not consume a reserved slot.
 
@@ -157,7 +157,7 @@ Implemented in `src/utils/referenceCode.js`.
 - Default format: `YC-` + 4 digits (`YC-4821`, `YC-7913`).
 - Optional speakable alphabet (no `0 1 I O L`) via `charset: 'speakable'`.
 - `generateUniqueReferenceCode(existsFn)` retries on collision.
-- `allocateReferenceCode(Appointment)` checks the collection when Mongo is connected.
+- `allocateReferenceCode(Appointment)` checks the table when SQLite is connected.
 - Appointment `pre('validate')` allocates a code if missing.
 - Unique index `appointments_reference_unique` is the last line of defence.
 
@@ -167,7 +167,7 @@ Lookup is by `referenceCode`, not by `_id`, so reception can confirm a code read
 
 ## Index strategy
 
-| Collection | Index | Unique | Why |
+| Table | Index | Unique | Why |
 |---|---|---|---|
 | patients | `phone` | Yes | Identity / SMS destination |
 | patients | `studentIndex` | Yes, sparse | Optional KNUST index |
@@ -191,11 +191,11 @@ Lookup is by `referenceCode`, not by `_id`, so reception can confirm a code read
 ```bash
 cd backend
 copy .env.example .env
-# set MONGODB_URI if not using mongodb://127.0.0.1:27017/yencare
+# SQLITE_DB_PATH defaults to ./data/yencare.sqlite
 npm install
-npm run db:migrate:dry      # print planned collections/indexes (no Mongo required)
-npm run db:migrate          # idempotent collections + validators + indexes
-npm run db:seed             # KNUST rooms, doctors, 2026-09-15 demo day
+npm run db:migrate:dry      # print planned tables/indexes (no DB write)
+npm run db:migrate          # idempotent tables + CHECK constraints + indexes
+npm run db:seed             # USTED rooms, doctors, demo schedule
 npm test
 ```
 
@@ -205,7 +205,7 @@ npm test
 
 | Variable | Default | Purpose |
 |---|---|---|
-| `MONGODB_URI` | `mongodb://127.0.0.1:27017/yencare` | Database connection |
+| `SQLITE_DB_PATH` | `./data/yencare.sqlite` | SQLite file path or `:memory:` |
 
 ---
 
@@ -216,9 +216,9 @@ Implemented in `src/http/` + `src/patients/`. This is the Gate 2 registration/ve
 | Method | Path | Result |
 |---|---|---|
 | `POST /api/patients` | Find-or-create by `studentIndex` and/or Ghana `phoneNumber` | Public: **200** `{ id }` whether found or created, rate-limited to 10 per 15 minutes per IP (`PATIENT_REGISTER_RATE_MAX`). Receptionist/admin: **200** existing, **201** created, full record |
-| `GET /api/patients/:identifier` | Lookup by 8-digit index or Ghana phone — receptionist/admin only | **200**, **401**/**403**, or **404** |
+| `GET /api/patients/:identifier` | Lookup by 10-digit index or Ghana phone — receptionist/admin only | **200**, **401**/**403**, or **404** |
 
-Mongo / `Appointment.populate()` use **`phone`** and **`nhisNumber`**. The full HTTP record repeats aliases (`phoneNumber`, `nhis`) with the same values so SMS never reads `undefined`. Catalog: `GET /api/rooms`, `GET /api/clinicians`, `GET /api/time-slots`. Full contract: [`README.md`](../README.md#patient-registration--verification).
+SQLite / `Appointment.populate()` use **`phone`** and **`nhisNumber`**. The full HTTP record repeats aliases (`phoneNumber`, `nhis`) with the same values so SMS never reads `undefined`. Catalog: `GET /api/rooms`, `GET /api/clinicians`, `GET /api/time-slots`. Full contract: [`README.md`](../README.md#patient-registration--verification).
 
 ---
 
@@ -237,13 +237,14 @@ Mongo / `Appointment.populate()` use **`phone`** and **`nhisNumber`**. The full 
 
 | Path | Responsibility |
 |---|---|
-| `src/server.js` | Express entry: connect Mongo, listen on `PORT` |
+| `src/server.js` | Express entry: connect SQLite, migrate, listen on `PORT` |
 | `src/http/` | App, CORS, JSON, `/health`, `/api/patients`, `/api/rooms`, `/api/clinicians`, `/api/time-slots` |
-| `src/patients/` | Validation, find-or-create, Mongo store adapter, `phone`/`phoneNumber` aliases |
-| `src/db/connection.js` | Pool, reconnect logs, graceful shutdown |
+| `src/patients/` | Validation, find-or-create, SQLite store adapter, `phone`/`phoneNumber` aliases |
+| `src/db/connection.js` | `node:sqlite` connection, pragmas, serialized `BEGIN IMMEDIATE` transactions, shutdown |
 | `src/db/constants.js` | Enums, date/time/code regexes, status transitions |
-| `src/db/collections.js` | JSON Schema validators + index specs |
-| `src/models/*.js` | Mongoose models and hooks |
+| `src/db/tables.js` | SQLite DDL, CHECK constraints, foreign keys, and partial/unique index specs |
+| `src/db/sqliteModel.js` | Active-record SQLite query builder, hooks, validation & `.populate()` engine |
+| `src/models/*.js` | SQLite models and hooks |
 | `src/utils/referenceCode.js` | `YC-XXXX` generator |
 | `scripts/migrate.js` | `npm run db:migrate` |
 | `scripts/seed.js` | `npm run db:seed` |

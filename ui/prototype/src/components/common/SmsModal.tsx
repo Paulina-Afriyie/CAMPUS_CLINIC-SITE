@@ -47,7 +47,7 @@ export const SmsModal: React.FC<SmsModalProps> = ({ appointmentId, isOpen, onClo
         {/* Header */}
         <div className="px-5 py-4 border-b border-[#E5E7E6] flex items-center justify-between">
           <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 bg-[#E7F5F1] text-[#087F6C] flex items-center justify-center">
+            <div className="w-8 h-8 bg-[#FCEBF2] text-[#8C003B] flex items-center justify-center">
               <span className="material-symbols-outlined text-[18px]">sms</span>
             </div>
             <div>
@@ -79,7 +79,7 @@ export const SmsModal: React.FC<SmsModalProps> = ({ appointmentId, isOpen, onClo
                 {/* Message header */}
                 <div className="px-3.5 py-2 bg-[#F0F2F1] border-b border-[#E5E7E6] flex items-center justify-between">
                   <div className="flex items-center gap-2 text-[11px] font-semibold text-[#111111]">
-                    <span className="material-symbols-outlined text-[14px] text-[#087F6C]">
+                    <span className="material-symbols-outlined text-[14px] text-[#8C003B]">
                       {typeIcons[msg.type] || 'sms'}
                     </span>
                     <span>{typeLabels[msg.type] || msg.type}</span>

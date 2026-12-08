@@ -109,7 +109,7 @@ export function maskPhone(raw) {
 }
 
 /**
- * Mask KNUST 8-digit student index number for public display (e.g. `2061****`).
+ * Mask USTED 10-digit student index number for public display (e.g. `2061****`).
  * Protects student privacy in public lookup and queue endpoints.
  *
  * @param {unknown} raw

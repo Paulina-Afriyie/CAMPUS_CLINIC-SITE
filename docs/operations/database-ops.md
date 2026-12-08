@@ -1,29 +1,19 @@
 # Database Operations & Maintenance Runbook
 
-> **MongoDB Lifecycle, Schema Migrations, Connection Pooling & Startup Validation**
+> **SQLite Lifecycle, Schema Migrations, WAL Pragmas & Startup Validation**
 
 ---
 
 ## 1. Local Database Management
 
-### 1.1 Starting MongoDB via Docker Compose
-The backend includes a pre-configured `docker-compose.yml` file running official `mongo:7`:
+### 1.1 Starting Local SQLite (`dev:api` & `dev:api:memory`)
+By default, `npm run dev:api` uses a persistent local SQLite database at `backend/data/yencare.sqlite`, automatically applying migrations and seeding demo clinics when empty.
+
+For an ephemeral in-memory database (`:memory:`), run `backend/scripts/dev-memory.js`:
 
 ```bash
-# Start MongoDB in the background
-docker compose -f backend/docker-compose.yml up -d
-
-# Check status and healthcheck
-docker compose -f backend/docker-compose.yml ps
-
-# View database container logs
-docker compose -f backend/docker-compose.yml logs -f mongo
-
-# Stop MongoDB container
-docker compose -f backend/docker-compose.yml down
+npm run dev:api:memory
 ```
-
-Data is stored persistently in the Docker volume `backend_yencare_mongo`.
 
 ---
 
@@ -35,39 +25,34 @@ The YenCare backend enforces fail-fast configuration verification on startup:
 | Variable | Required | Description & Validation |
 |---|---|---|
 | `PORT` | Optional (default: 4000) | Valid integer between 1 and 65535. |
-| `MONGODB_URI` / `MONGO_URI` | **Required** | Must start with `mongodb://` or `mongodb+srv://`. |
+| `SQLITE_DB_PATH` / `DATABASE_URL` | **Required** | Local file path (e.g. `./data/yencare.sqlite`) or `:memory:`. |
 | `JWT_SECRET` | **Required** | Secret for signing staff JWTs. In production, placeholder strings (`change-me-in-staging`, `yencare-dev-jwt-secret`) are strictly rejected. |
 | `MNOTIFY_API_KEY` / `MNOTIFY_KEY` | Required in Prod | Valid mNotify Ghana SMS API v2 Key. Required when `SMS_PROVIDER=mnotify` or in production. |
-| `MONGO_MIN_POOL_SIZE` | Optional (default: 10) | Minimum sockets maintained in the connection pool. |
-| `MONGO_MAX_POOL_SIZE` | Optional (default: 50) | Maximum sockets allocated under concurrency. |
+| `SQLITE_BUSY_TIMEOUT_MS` | Optional (default: 5000) | SQLite `busy_timeout` pragma in milliseconds (>= 100ms). |
 
 If critical settings are missing or malformed, the process halts immediately with a formatted ASCII diagnostic banner showing exact error details and required remediation actions.
 
 ---
 
-## 3. Connection Pooling Architecture
+## 3. SQLite Pragma & Transaction Architecture
 
-To prevent socket starvation under clinic peak traffic (such as morning check-in rushes):
+To prevent lock contention under clinic peak traffic (such as morning check-in rushes):
 
 ```javascript
 // backend/src/db/connection.js
-const min = Number(process.env.MONGO_MIN_POOL_SIZE || 10);
-const max = Number(process.env.MONGO_MAX_POOL_SIZE || 50);
-
-await mongoose.connect(uri, {
-  minPoolSize: min,
-  maxPoolSize: max,
-  serverSelectionTimeoutMS: 5000,
-});
+db.exec('PRAGMA busy_timeout = 5000;');
+db.exec('PRAGMA foreign_keys = ON;');
+db.exec('PRAGMA journal_mode = WAL;');
 ```
 
-- **Health Probe**: `GET /health` executes a lightweight `ping` command against the active connection pool, reporting latency in milliseconds (`latencyMs`).
+- **Atomic Writes**: `runInTransaction()` serializes async writes inside SQLite `BEGIN IMMEDIATE ... COMMIT` transactions.
+- **Health Probe**: `GET /health` executes a lightweight `SELECT 1` query against the active SQLite handle, reporting latency in milliseconds (`latencyMs`).
 
 ---
 
 ## 4. Running Schema Migrations (`migrate.js`)
 
-Database migrations apply formal collection JSON Schema validators and ensure all required unique, compound, and sparse indexes are registered in MongoDB.
+Database migrations create SQLite tables (`CREATE TABLE IF NOT EXISTS`) with `CHECK` constraints, `FOREIGN KEY` references, and partial/composite `UNIQUE INDEX` guards.
 
 ### 4.1 Dry-Run Verification
 To inspect planned index changes without touching the database:
@@ -90,9 +75,9 @@ The migration runner is **strictly idempotent**: running it multiple times will 
 The seed script loads realistic clinical demonstration data:
 
 ### Seed Content
-- **Facilities & Rooms**: Room 1, Room 2 (KNUST Students' Clinic); OPD Room 1, OPD Room 2 (KNUST Hospital).
+- **Facilities & Rooms**: Room 1, Room 2 (USTED Kumasi Clinic); OPD Room 1, OPD Room 2 (USTED-Mampong Clinic).
 - **Clinicians**: Dr. Kwame Boateng (Senior Medical Officer · Room 1 / OPD Room 1), Dr. Ama Serwaa (Medical Officer · Room 2 / OPD Room 2).
-- **Demo Patients**: Akosua Boateng, Yaw Boateng, Kweku Mensah.
+- **Demo Patients**: Akosua Boateng, Yaw Boateng, Kweku Mensah, Ama Agyei, Kojo Asante.
 - **Time Slots**: 30-minute consultation slots across current and upcoming weekdays.
 
 ### Executing Seed
@@ -100,6 +85,6 @@ The seed script loads realistic clinical demonstration data:
 # Verify seed payloads
 npm run db:seed:dry
 
-# Apply seed data to MongoDB
+# Apply seed data to SQLite
 npm run db:seed
 ```

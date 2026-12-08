@@ -1,36 +1,33 @@
-import mongoose from 'mongoose';
+import { DATE_PATTERN } from '../db/constants.js';
+import { createSqliteModel } from '../db/sqliteModel.js';
+import { EXTRA_TABLE_SPECS } from '../db/tables.js';
 
-const queueCounterSchema = new mongoose.Schema(
-  {
+const counterTable = EXTRA_TABLE_SPECS.find((t) => t.name === 'queue_counters');
+
+export const QueueCounter = createSqliteModel({
+  name: 'QueueCounter',
+  tableName: 'queue_counters',
+  fields: {
     roomId: {
-      type: mongoose.Schema.Types.ObjectId,
+      type: 'id',
       ref: 'Room',
       required: true,
     },
     queueDate: {
-      type: String,
+      type: 'string',
       required: true,
-      match: /^\d{4}-\d{2}-\d{2}$/,
+      match: [DATE_PATTERN, 'queueDate must be YYYY-MM-DD'],
     },
     nextSequence: {
-      type: Number,
+      type: 'number',
       default: 0,
       min: 0,
     },
     activeAppointmentId: {
-      type: mongoose.Schema.Types.ObjectId,
+      type: 'id',
       ref: 'Appointment',
       default: null,
     },
   },
-  { timestamps: true, collection: 'queue_counters' },
-);
-
-queueCounterSchema.index(
-  { roomId: 1, queueDate: 1 },
-  { unique: true, name: 'queue_counters_room_day_unique' },
-);
-
-export const QueueCounter =
-  mongoose.models.QueueCounter ||
-  mongoose.model('QueueCounter', queueCounterSchema);
+  indexes: counterTable.indexes.map((idx) => [idx.keys, idx.options]),
+});

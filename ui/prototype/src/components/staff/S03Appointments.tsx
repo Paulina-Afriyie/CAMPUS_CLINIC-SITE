@@ -82,7 +82,7 @@ export const S03Appointments: React.FC = () => {
             Appointments Roster
           </h1>
           <p className="text-xs font-normal text-[#66706B] mt-0.5">
-            Tuesday 15 September 2026 · KNUST Students' Clinic
+            Tuesday 15 September 2026 · USTED Kumasi Campus Clinic
           </p>
         </div>
 
@@ -118,8 +118,8 @@ export const S03Appointments: React.FC = () => {
               type="text"
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              placeholder="Search by student name, index number (e.g. 20612345), phone, or reference..."
-              className="w-full pl-9 pr-3 py-2 text-xs font-normal text-[#111111] border border-[#C8CDCA] focus:border-[#087F6C] focus:ring-1 focus:ring-[#087F6C] focus:outline-none transition-all"
+              placeholder="Search by student name, index number (e.g. 5201010001), phone, or reference..."
+              className="w-full pl-9 pr-3 py-2 text-xs font-normal text-[#111111] border border-[#C8CDCA] focus:border-[#8C003B] focus:ring-1 focus:ring-[#8C003B] focus:outline-none transition-all"
             />
           </div>
 
@@ -206,7 +206,7 @@ export const S03Appointments: React.FC = () => {
                   <tr
                     key={app.id}
                     className={`hover:bg-[#F7F8F7] transition-colors ${
-                      app.status === 'CHECKED_IN' ? 'bg-[#E7F5F1]/50' : ''
+                      app.status === 'CHECKED_IN' ? 'bg-[#FCEBF2]/50' : ''
                     }`}
                   >
                     {/* Ref */}
@@ -224,7 +224,7 @@ export const S03Appointments: React.FC = () => {
                       <div className="flex items-center gap-2">
                         <button
                           onClick={() => handleOpenDetail(app.id)}
-                          className="font-semibold text-[#111111] hover:text-[#087F6C] hover:underline text-left block cursor-pointer"
+                          className="font-semibold text-[#111111] hover:text-[#8C003B] hover:underline text-left block cursor-pointer"
                         >
                           {app.patientName}
                         </button>
@@ -272,7 +272,7 @@ export const S03Appointments: React.FC = () => {
                           <>
                             <button
                               onClick={() => checkInPatient(app.id)}
-                              className="px-2.5 py-1 bg-[#087F6C] text-white hover:bg-[#066A5A] font-semibold uppercase text-[11px] border border-[#087F6C] transition-colors cursor-pointer shadow-xs inline-flex items-center gap-1"
+                              className="px-2.5 py-1 bg-[#8C003B] text-white hover:bg-[#AB0048] font-semibold uppercase text-[11px] border border-[#8C003B] transition-colors cursor-pointer shadow-xs inline-flex items-center gap-1"
                               title="Check in to live queue"
                             >
                               <span className="material-symbols-outlined text-[13px]">check</span>

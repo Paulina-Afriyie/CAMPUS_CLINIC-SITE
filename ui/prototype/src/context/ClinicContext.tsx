@@ -52,7 +52,7 @@ export const INITIAL_APPOINTMENTS: Appointment[] = [
     id: 'YC-4821',
     patientName: 'Akosua Boateng',
     phone: '024 XXX XXXX',
-    studentIndex: '20612345',
+    studentIndex: '2061234500',
     doctor: DR_KWAME_BOATENG,
     date: 'Tuesday 15 September 2026',
     time: '9:30 AM',
@@ -68,7 +68,7 @@ export const INITIAL_APPOINTMENTS: Appointment[] = [
     id: 'YC-4822',
     patientName: 'Yaw Boateng',
     phone: '024 555 0000',
-    studentIndex: '20615500',
+    studentIndex: '2061550000',
     doctor: DR_AMA_SERWAA,
     date: 'Tuesday 15 September 2026',
     time: '10:00 AM',
@@ -83,7 +83,7 @@ export const INITIAL_APPOINTMENTS: Appointment[] = [
     id: 'YC-2001',
     patientName: 'Kweku Mensah',
     phone: '024 444 1122',
-    studentIndex: '20619022',
+    studentIndex: '2061902200',
     doctor: DR_KWAME_BOATENG,
     date: 'Tuesday 15 September 2026',
     time: '9:00 AM',
@@ -102,7 +102,7 @@ export const INITIAL_APPOINTMENTS: Appointment[] = [
     id: 'YC-2002',
     patientName: 'Ama Agyei',
     phone: '020 777 8899',
-    studentIndex: '20617711',
+    studentIndex: '2061771100',
     doctor: DR_AMA_SERWAA,
     date: 'Tuesday 15 September 2026',
     time: '8:45 AM',
@@ -121,7 +121,7 @@ export const INITIAL_APPOINTMENTS: Appointment[] = [
     id: 'YC-3003',
     patientName: 'Kofi Addo',
     phone: '024 555 1234',
-    studentIndex: '20618901',
+    studentIndex: '2061890100',
     doctor: DR_KWAME_BOATENG,
     date: 'Tuesday 15 September 2026',
     time: '9:15 AM',
@@ -137,7 +137,7 @@ export const INITIAL_APPOINTMENTS: Appointment[] = [
     id: 'YC-3004',
     patientName: 'Yaw Osei',
     phone: '020 987 6543',
-    studentIndex: '20617654',
+    studentIndex: '2061765400',
     doctor: DR_AMA_SERWAA,
     date: 'Tuesday 15 September 2026',
     time: '9:20 AM',
@@ -153,7 +153,7 @@ export const INITIAL_APPOINTMENTS: Appointment[] = [
     id: 'YC-3005',
     patientName: 'Abena Frimpong',
     phone: '027 444 8899',
-    studentIndex: '20614455',
+    studentIndex: '2061445500',
     doctor: DR_KWAME_BOATENG,
     date: 'Tuesday 15 September 2026',
     time: '9:25 AM',
@@ -169,7 +169,7 @@ export const INITIAL_APPOINTMENTS: Appointment[] = [
     id: 'YC-3006',
     patientName: 'Kojo Asante',
     phone: '050 222 3344',
-    studentIndex: '20619933',
+    studentIndex: '2061993300',
     doctor: DR_AMA_SERWAA,
     date: 'Tuesday 15 September 2026',
     time: '9:30 AM',
@@ -185,7 +185,7 @@ export const INITIAL_APPOINTMENTS: Appointment[] = [
     id: 'YC-3007',
     patientName: 'Esi Mansa',
     phone: '024 666 7788',
-    studentIndex: '20613377',
+    studentIndex: '2061337700',
     doctor: DR_KWAME_BOATENG,
     date: 'Tuesday 15 September 2026',
     time: '9:35 AM',
@@ -201,7 +201,7 @@ export const INITIAL_APPOINTMENTS: Appointment[] = [
     id: 'YC-3008',
     patientName: 'Kwabena Darko',
     phone: '026 888 9900',
-    studentIndex: '20618800',
+    studentIndex: '2061880000',
     doctor: DR_AMA_SERWAA,
     date: 'Tuesday 15 September 2026',
     time: '9:40 AM',
@@ -217,7 +217,7 @@ export const INITIAL_APPOINTMENTS: Appointment[] = [
     id: 'YC-9101',
     patientName: 'Efua Sutherland',
     phone: '050 333 2211',
-    studentIndex: '20613322',
+    studentIndex: '2061332200',
     doctor: DR_KWAME_BOATENG,
     date: 'Tuesday 15 September 2026',
     time: '9:15 AM',
@@ -235,7 +235,7 @@ export const INITIAL_APPOINTMENTS: Appointment[] = [
     id: 'YC-9102',
     patientName: 'Nana Yeboah',
     phone: '024 123 9988',
-    studentIndex: '20619911',
+    studentIndex: '2061991100',
     doctor: DR_KWAME_BOATENG,
     date: 'Tuesday 15 September 2026',
     time: '9:30 AM',
@@ -251,7 +251,7 @@ export const INITIAL_APPOINTMENTS: Appointment[] = [
     id: 'YC-9103',
     patientName: 'Adwoa Sarfo',
     phone: '020 444 3322',
-    studentIndex: '20614422',
+    studentIndex: '2061442200',
     doctor: DR_KWAME_BOATENG,
     date: 'Tuesday 15 September 2026',
     time: '9:45 AM',
@@ -267,7 +267,7 @@ export const INITIAL_APPOINTMENTS: Appointment[] = [
     id: 'YC-9104',
     patientName: 'Kweku Baah',
     phone: '027 111 6655',
-    studentIndex: '20611155',
+    studentIndex: '2061115500',
     doctor: DR_KWAME_BOATENG,
     date: 'Tuesday 15 September 2026',
     time: '10:00 AM',
@@ -284,7 +284,7 @@ export const INITIAL_APPOINTMENTS: Appointment[] = [
     id: 'YC-5104',
     patientName: 'Kojo Antwi',
     phone: '024 777 6655',
-    studentIndex: '20619988',
+    studentIndex: '2061998800',
     doctor: DR_KWAME_BOATENG,
     date: 'Tuesday 15 September 2026',
     time: '8:30 AM',
@@ -300,7 +300,7 @@ export const INITIAL_APPOINTMENTS: Appointment[] = [
     id: 'YC-8834',
     patientName: 'Nana Akufo',
     phone: '024 999 0011',
-    studentIndex: '20612200',
+    studentIndex: '2061220000',
     doctor: DR_KWAME_BOATENG,
     date: 'Tuesday 15 September 2026',
     time: '9:15 AM',
@@ -318,7 +318,7 @@ const INITIAL_SMS: SmsMessage[] = [
     appointmentId: 'YC-4821',
     type: 'confirmation',
     phone: '024 XXX XXXX',
-    body: `YɛnCare\n\nAppointment Confirmed\nTue 15 Sep, 9:30 AM\nRef: YC-4821\nArrive by 9:15 AM\n\nDr. Kwame Boateng · Room 1\nGeneral OPD\nKNUST Students' Clinic`,
+    body: `YɛnCare\n\nAppointment Confirmed\nTue 15 Sep, 9:30 AM\nRef: YC-4821\nArrive by 9:15 AM\n\nDr. Kwame Boateng · Room 1\nGeneral OPD\nUSTED Kumasi Campus Clinic`,
     timestamp: '2026-09-14 14:22',
   },
   {
@@ -326,7 +326,7 @@ const INITIAL_SMS: SmsMessage[] = [
     appointmentId: 'YC-4821',
     type: 'reminder',
     phone: '024 XXX XXXX',
-    body: `YɛnCare Reminder\n\nYour appointment is tomorrow.\nTue 15 Sep, 9:30 AM\nRef: YC-4821\n\nArrive by 9:15 AM at KNUST Students' Clinic.`,
+    body: `YɛnCare Reminder\n\nYour appointment is tomorrow.\nTue 15 Sep, 9:30 AM\nRef: YC-4821\n\nArrive by 9:15 AM at USTED Kumasi Campus Clinic.`,
     timestamp: '2026-09-14 18:00',
   },
 ];
@@ -434,7 +434,7 @@ export const ClinicProvider: React.FC<{ children: React.ReactNode }> = ({ childr
     id: 'staff-01',
     name: 'Abena Osei',
     role: 'Receptionist',
-    clinic: "KNUST Students' Clinic",
+    clinic: "USTED Kumasi Campus Clinic",
   });
 
   const [draftBooking, setDraftBooking] = useState<DraftBooking>({ ...DEFAULT_DRAFT });
@@ -524,7 +524,7 @@ export const ClinicProvider: React.FC<{ children: React.ReactNode }> = ({ childr
       appointmentId: newRef,
       type: 'confirmation',
       phone: newAppointment.phone,
-      body: `YɛnCare\n\nAppointment Confirmed\n${newAppointment.date.split(' ').slice(0, 3).join(' ')}, ${newAppointment.time}\nRef: ${newRef}\nArrive by ${getArriveBy(newAppointment.time)}\n\n${newAppointment.doctor.name} · ${newAppointment.doctor.room}\n${visitLabel}\nKNUST ${newAppointment.clinicSite === 'knust-hospital' ? 'Hospital' : "Students' Clinic"}`,
+      body: `YɛnCare\n\nAppointment Confirmed\n${newAppointment.date.split(' ').slice(0, 3).join(' ')}, ${newAppointment.time}\nRef: ${newRef}\nArrive by ${getArriveBy(newAppointment.time)}\n\n${newAppointment.doctor.name} · ${newAppointment.doctor.room}\n${visitLabel}\n${newAppointment.clinicSite === 'knust-hospital' ? 'USTED-Mampong Campus Clinic' : 'USTED Kumasi Campus Clinic'}`,
     });
 
     setActivePatientAppointmentId(newRef);
@@ -557,7 +557,7 @@ export const ClinicProvider: React.FC<{ children: React.ReactNode }> = ({ childr
         appointmentId: activePatientAppointmentId,
         type: 'time-changed',
         phone: oldApp.phone,
-        body: `YɛnCare Update\n\nYour appointment has been rescheduled.\n\nNew: ${rescheduleDraft.newDate.split(' ').slice(0, 3).join(' ')}, ${rescheduleDraft.newTime}\nRef: ${activePatientAppointmentId}\n\nKNUST Students' Clinic`,
+        body: `YɛnCare Update\n\nYour appointment has been rescheduled.\n\nNew: ${rescheduleDraft.newDate.split(' ').slice(0, 3).join(' ')}, ${rescheduleDraft.newTime}\nRef: ${activePatientAppointmentId}\n\nUSTED Kumasi Campus Clinic`,
       });
     }
 
@@ -596,7 +596,7 @@ export const ClinicProvider: React.FC<{ children: React.ReactNode }> = ({ childr
       appointmentId: id,
       type: 'arrived',
       phone: target.phone,
-      body: `YɛnCare\n\nWe've noted your arrival at ${target.clinicSite === 'knust-hospital' ? 'KNUST Hospital' : "KNUST Students' Clinic"}.\n\nPresent Ref ${id} at reception.\nReception will add you to the live queue.`,
+      body: `YɛnCare\n\nWe've noted your arrival at ${target.clinicSite === 'knust-hospital' ? 'USTED-Mampong Campus Clinic' : "USTED Kumasi Campus Clinic"}.\n\nPresent Ref ${id} at reception.\nReception will add you to the live queue.`,
     });
 
     showToast(`${target.patientName} has arrived. Reception can now check them into the live queue.`);
@@ -730,7 +730,7 @@ export const ClinicProvider: React.FC<{ children: React.ReactNode }> = ({ childr
         appointmentId: id,
         type: 'cancelled',
         phone: target.phone,
-        body: `YɛnCare\n\nYour appointment ${id} has been cancelled.\n\nIf you need medical attention, please book a new appointment.\n\nKNUST Students' Clinic`,
+        body: `YɛnCare\n\nYour appointment ${id} has been cancelled.\n\nIf you need medical attention, please book a new appointment.\n\nUSTED Kumasi Campus Clinic`,
       });
     }
 
@@ -778,7 +778,7 @@ export const ClinicProvider: React.FC<{ children: React.ReactNode }> = ({ childr
       appointmentId: token,
       type: 'walk-in-confirmation',
       phone: draft.phone,
-      body: `YɛnCare\n\nWalk-In Registered\nToken: ${token}\n\nYou have been added to the queue at KNUST Students' Clinic.\nEstimated wait: ~${newAppointment.estimatedWaitMinutes} min`,
+      body: `YɛnCare\n\nWalk-In Registered\nToken: ${token}\n\nYou have been added to the queue at USTED Kumasi Campus Clinic.\nEstimated wait: ~${newAppointment.estimatedWaitMinutes} min`,
     });
 
     showToast(`Walk-in ${draft.patientName} added to queue as ${token}`);
@@ -810,7 +810,7 @@ export const ClinicProvider: React.FC<{ children: React.ReactNode }> = ({ childr
         appointmentId: id,
         type: 'time-changed',
         phone: target.phone,
-        body: `YɛnCare Update\n\nYour appointment has been updated by the clinic.\n\nNew Time: ${nextDate.split(' ').slice(0, 3).join(' ')}, ${newTime}\nRef: ${id}\nReason: ${reason}\n\nKNUST Students' Clinic`,
+        body: `YɛnCare Update\n\nYour appointment has been updated by the clinic.\n\nNew Time: ${nextDate.split(' ').slice(0, 3).join(' ')}, ${newTime}\nRef: ${id}\nReason: ${reason}\n\nUSTED Kumasi Campus Clinic`,
       });
     }
 

@@ -28,12 +28,12 @@ const ServiceSelection = ({ formData, updateFormData, onNext, onBack }) => {
   };
 
   return (
-    <section className="w-full rounded-3xl border border-[#dce8df] bg-white p-6 shadow-[0_20px_50px_rgba(23,59,58,0.09)] sm:p-8">
+    <section className="w-full rounded-3xl border border-[#EED5DF] bg-white p-6 shadow-[0_20px_50px_rgba(140,0,59,0.09)] sm:p-8">
       {/* Back Button */}
       <button
         type="button"
         onClick={onBack}
-        className="flex items-center gap-2 rounded-xl border border-[#dce8df] px-5 py-3 text-sm font-semibold text-[#173b3a] transition hover:bg-[#f5faf7]"
+        className="flex items-center gap-2 rounded-xl border border-[#EED5DF] px-5 py-3 text-sm font-semibold text-[#8C003B] transition hover:bg-[#FDF2F6]"
       >
         <FaArrowLeft size={12} />
         Back
@@ -41,15 +41,15 @@ const ServiceSelection = ({ formData, updateFormData, onNext, onBack }) => {
 
       {/* Header */}
       <div className="text-center">
-        <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#c37d32]">
+        <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#B7791F]">
           Service Selection
         </p>
 
-        <h2 className="mt-2 text-2xl font-bold text-[#173b3a] sm:text-3xl">
+        <h2 className="mt-2 text-2xl font-bold text-[#8C003B] sm:text-3xl">
           What do you need?
         </h2>
 
-        <span className="mt-2 inline-block rounded-full bg-[#dce8df] px-3 py-1 text-xs font-semibold text-[#173b3a]">
+        <span className="mt-2 inline-block rounded-full bg-[#FCEBF2] px-3 py-1 text-xs font-semibold text-[#8C003B]">
           Step 3 of 6
         </span>
 
@@ -67,15 +67,15 @@ const ServiceSelection = ({ formData, updateFormData, onNext, onBack }) => {
             onClick={() => handleSelect(service)}
             className={`flex items-center gap-3 rounded-xl border p-4 text-left transition ${
               formData.visitType === service.id
-                ? "border-[#176b5f] bg-[#f5faf7] text-[#176b5f]"
-                : "border-gray-200 text-[#173b3a] hover:border-[#176b5f]"
+                ? "border-[#8C003B] bg-[#FDF2F6] text-[#8C003B]"
+                : "border-gray-200 text-[#66012B] hover:border-[#8C003B]"
             }`}
           >
             <div
               className={`flex h-9 w-9 items-center justify-center rounded-lg ${
                 formData.visitType === service.id
-                  ? "bg-[#176b5f] text-white"
-                  : "bg-[#dce8df] text-[#176b5f]"
+                  ? "bg-[#8C003B] text-white"
+                  : "bg-[#FCEBF2] text-[#8C003B]"
               }`}
             >
               <FaStethoscope size={14} />
@@ -109,7 +109,7 @@ const ServiceSelection = ({ formData, updateFormData, onNext, onBack }) => {
         <button
           type="button"
           onClick={handleContinue}
-          className="relative flex w-full cursor-pointer items-center justify-center rounded-xl bg-[#176b5f] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#14594f]"
+          className="relative flex w-full cursor-pointer items-center justify-center rounded-xl bg-[#8C003B] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#AB0048]"
         >
           <span>Continue</span>
 

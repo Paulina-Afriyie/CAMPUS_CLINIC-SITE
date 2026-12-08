@@ -41,13 +41,13 @@ const ClinicSelection = ({
   };
 
   return (
-    <section className="w-full rounded-3xl border border-[#dce8df] bg-white p-6 shadow-[0_20px_50px_rgba(23,59,58,0.09)] sm:p-8">
+    <section className="w-full rounded-3xl border border-[#EED5DF] bg-white p-6 shadow-[0_20px_50px_rgba(140,0,59,0.09)] sm:p-8">
 
       {/* Back Button */}
       <button
         type="button"
         onClick={onBack}
-        className="mb-6 flex cursor-pointer items-center gap-2 rounded-xl border border-[#dce8df] px-4 py-2.5 text-sm font-semibold text-[#173b3a] transition duration-200 hover:bg-[#f5faf7]"
+        className="mb-6 flex cursor-pointer items-center gap-2 rounded-xl border border-[#EED5DF] px-4 py-2.5 text-sm font-semibold text-[#8C003B] transition duration-200 hover:bg-[#FDF2F6]"
       >
         <FaArrowLeft size={11} />
         Back
@@ -55,15 +55,15 @@ const ClinicSelection = ({
 
       {/* Header */}
       <div className="text-center">
-        <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#c37d32]">
-          KNUST University Health Services
+        <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#B7791F]">
+          USTED Campus Health Services
         </p>
 
-        <h2 className="mt-2 text-2xl font-bold leading-tight text-[#173b3a] sm:text-3xl">
+        <h2 className="mt-2 text-2xl font-bold leading-tight text-[#8C003B] sm:text-3xl">
           Choose Your Clinic
         </h2>
 
-        <span className="mt-2 inline-block rounded-full bg-[#dce8df] px-3 py-1 text-xs font-semibold text-[#173b3a]">
+        <span className="mt-2 inline-block rounded-full bg-[#FCEBF2] px-3 py-1 text-xs font-semibold text-[#8C003B]">
           Step 2 of 6
         </span>
 
@@ -85,8 +85,8 @@ const ClinicSelection = ({
               onClick={() => handleSelect(clinic)}
               className={`group relative w-full rounded-2xl border p-5 text-left transition-all duration-200 ${
                 isSelected
-                  ? "border-[#176b5f] bg-[#f5faf7] shadow-[0_8px_24px_rgba(23,107,95,0.08)]"
-                  : "border-gray-200 bg-white hover:border-[#9fc8bb] hover:bg-[#fbfdfc]"
+                  ? "border-[#8C003B] bg-[#FDF2F6] shadow-[0_8px_24px_rgba(140,0,59,0.08)]"
+                  : "border-gray-200 bg-white hover:border-[#E9B8CC] hover:bg-[#FFF9FB]"
               }`}
             >
               <div className="flex items-start justify-between gap-4">
@@ -97,8 +97,8 @@ const ClinicSelection = ({
                     <h3
                       className={`text-base font-bold sm:text-lg ${
                         isSelected
-                          ? "text-[#176b5f]"
-                          : "text-[#173b3a]"
+                          ? "text-[#8C003B]"
+                          : "text-[#66012B]"
                       }`}
                     >
                       {clinic.name}
@@ -106,7 +106,7 @@ const ClinicSelection = ({
                     <span
                       className={`rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${
                         openNow
-                          ? "border border-[#99D5C8] bg-[#E7F5F1] text-[#087F6C]"
+                          ? "border border-[#E9B8CC] bg-[#FCEBF2] text-[#8C003B]"
                           : "border border-amber-200 bg-amber-50 text-amber-800"
                       }`}
                     >
@@ -118,7 +118,7 @@ const ClinicSelection = ({
                     {clinic.location}
                   </p>
                   {clinic.description ? (
-                    <p className="mt-2 text-xs leading-5 text-[#728681] sm:text-sm">
+                    <p className="mt-2 text-xs leading-5 text-[#6E5861] sm:text-sm">
                       {clinic.description}
                     </p>
                   ) : null}
@@ -128,7 +128,7 @@ const ClinicSelection = ({
                     <div
                       className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg ${
                         isSelected
-                          ? "bg-[#dceee8] text-[#176b5f]"
+                          ? "bg-[#F5D6E3] text-[#8C003B]"
                           : "bg-gray-100 text-gray-400"
                       }`}
                     >
@@ -151,8 +151,8 @@ const ClinicSelection = ({
                 <div
                   className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-md border-2 transition-all duration-200 ${
                     isSelected
-                      ? "border-[#176b5f] bg-[#176b5f] text-white"
-                      : "border-gray-300 bg-white text-transparent group-hover:border-[#176b5f]"
+                      ? "border-[#8C003B] bg-[#8C003B] text-white"
+                      : "border-gray-300 bg-white text-transparent group-hover:border-[#8C003B]"
                   }`}
                 >
                   <FaCheck size={10} />
@@ -175,7 +175,7 @@ const ClinicSelection = ({
         <button
           type="button"
           onClick={handleContinue}
-          className="relative flex w-full cursor-pointer items-center justify-center rounded-xl bg-[#176b5f] px-6 py-3.5 text-sm font-semibold text-white transition duration-200 hover:bg-[#14594f]"
+          className="relative flex w-full cursor-pointer items-center justify-center rounded-xl bg-[#8C003B] px-6 py-3.5 text-sm font-semibold text-white transition duration-200 hover:bg-[#AB0048]"
         >
           <span>Continue</span>
 

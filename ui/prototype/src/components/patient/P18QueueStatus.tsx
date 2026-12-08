@@ -86,7 +86,7 @@ export const P18QueueStatus: React.FC = () => {
                   <div className="flex flex-col items-center relative z-10">
                     <div className={`w-8 h-8 flex items-center justify-center transition-all ${
                       isPast
-                        ? 'bg-[#087F6C] text-white'
+                        ? 'bg-[#8C003B] text-white'
                         : isActive
                           ? 'bg-[#111111] text-white shadow-md'
                           : 'bg-[#F0F2F1] text-[#8A948F] border border-[#D8DCD9]'
@@ -94,14 +94,14 @@ export const P18QueueStatus: React.FC = () => {
                       <span className="material-symbols-outlined text-[16px]">{step.icon}</span>
                     </div>
                     <span className={`text-[9px] font-semibold uppercase tracking-wider mt-1.5 text-center ${
-                      isActive ? 'text-[#111111]' : isPast ? 'text-[#087F6C]' : 'text-[#8A948F]'
+                      isActive ? 'text-[#111111]' : isPast ? 'text-[#8C003B]' : 'text-[#8A948F]'
                     }`}>
                       {step.label}
                     </span>
                   </div>
                   {i < QUEUE_STEPS.length - 1 && (
                     <div className={`flex-1 h-0.5 mx-1 mt-[-16px] ${
-                      isPast ? 'bg-[#087F6C]' : 'bg-[#E5E7E6]'
+                      isPast ? 'bg-[#8C003B]' : 'bg-[#E5E7E6]'
                     }`} />
                   )}
                 </React.Fragment>
@@ -112,20 +112,20 @@ export const P18QueueStatus: React.FC = () => {
 
         <div className="text-center mb-1">
           <div className="text-[11px] font-semibold text-[#66706B] uppercase tracking-wider mb-1">
-            KNUST {siteName}
+            {siteName}
           </div>
         </div>
 
         {isCalled ? (
-          <div className="bg-[#E7F5F1] border-2 border-[#087F6C] p-6 md:p-8 text-center mb-5 call-flash">
-            <div className="text-xs font-semibold uppercase tracking-wider text-[#087F6C] mb-2">
+          <div className="bg-[#FCEBF2] border-2 border-[#8C003B] p-6 md:p-8 text-center mb-5 call-flash">
+            <div className="text-xs font-semibold uppercase tracking-wider text-[#8C003B] mb-2">
               It's Your Turn
             </div>
             <div className="font-queue-hero font-mono text-[#111111] mb-2 pulse-gentle">
               {app.queueToken || '#4'}
             </div>
             <h2 className="text-lg font-bold text-[#111111] mb-1">{app.patientName}</h2>
-            <p className="text-sm font-semibold text-[#087F6C]">
+            <p className="text-sm font-semibold text-[#8C003B]">
               Please proceed to {roomLabel}
             </p>
             <p className="text-xs text-[#66706B] mt-2">
@@ -134,7 +134,7 @@ export const P18QueueStatus: React.FC = () => {
             <button
               type="button"
               onClick={() => announcePatientCall(app.patientName, roomLabel, app.queueToken)}
-              className="mt-4 inline-flex items-center gap-1.5 px-3 py-1.5 bg-white border border-[#087F6C] text-[#087F6C] text-xs font-semibold cursor-pointer hover:bg-[#E7F5F1]"
+              className="mt-4 inline-flex items-center gap-1.5 px-3 py-1.5 bg-white border border-[#8C003B] text-[#8C003B] text-xs font-semibold cursor-pointer hover:bg-[#FCEBF2]"
             >
               <span className="material-symbols-outlined text-[16px]">volume_up</span>
               Replay call
@@ -164,10 +164,10 @@ export const P18QueueStatus: React.FC = () => {
             </div>
 
             {patientsAhead >= 2 ? (
-              <div className="bg-[#E7F5F1] border border-[#99D5C8] p-3.5 mt-3 text-xs text-[#066A5A] text-left flex items-start gap-2">
-                <span className="material-symbols-outlined text-[16px] text-[#087F6C] shrink-0 mt-0.5">directions_walk</span>
+              <div className="bg-[#FCEBF2] border border-[#E9B8CC] p-3.5 mt-3 text-xs text-[#AB0048] text-left flex items-start gap-2">
+                <span className="material-symbols-outlined text-[16px] text-[#8C003B] shrink-0 mt-0.5">directions_walk</span>
                 <span>
-                  <strong className="text-[#087F6C]">You can wait nearby</strong> — library, faculty, or campus shade.
+                  <strong className="text-[#8C003B]">You can wait nearby</strong> — library, faculty, or campus shade.
                   Come back when 1 person remains. We will also text you.
                 </span>
               </div>
@@ -189,17 +189,17 @@ export const P18QueueStatus: React.FC = () => {
           </div>
         ) : isCompleted ? (
           <div className="text-center mb-5">
-            <div className="bg-[#E7F5F1] border border-[#99D5C8] p-6 text-center">
-              <span className="material-symbols-outlined text-4xl text-[#087F6C] mb-2">check_circle</span>
+            <div className="bg-[#FCEBF2] border border-[#E9B8CC] p-6 text-center">
+              <span className="material-symbols-outlined text-4xl text-[#8C003B] mb-2">check_circle</span>
               <h2 className="text-lg font-bold text-[#111111]">Visit Completed</h2>
               <p className="text-sm text-[#66706B] mt-1">Your consultation is complete. Take care.</p>
             </div>
           </div>
         ) : isArrived ? (
           <div className="text-center mb-5">
-            <div className="bg-[#E7F5F1] border border-[#99D5C8] p-6 text-center mb-4">
-              <div className="inline-flex items-center gap-1.5 bg-white border border-[#99D5C8] text-[#087F6C] text-xs font-bold px-2.5 py-1 mb-3">
-                <span className="w-2 h-2 rounded-full bg-[#087F6C]"></span>
+            <div className="bg-[#FCEBF2] border border-[#E9B8CC] p-6 text-center mb-4">
+              <div className="inline-flex items-center gap-1.5 bg-white border border-[#E9B8CC] text-[#8C003B] text-xs font-bold px-2.5 py-1 mb-3">
+                <span className="w-2 h-2 rounded-full bg-[#8C003B]"></span>
                 ARRIVED · AWAITING RECEPTION
               </div>
               <h2 className="text-lg font-bold text-[#111111] mb-1">
@@ -211,7 +211,7 @@ export const P18QueueStatus: React.FC = () => {
 
               <ReferenceBlock code={app.id} subtext="Show this code to the receptionist." />
 
-              <div className="mt-4 pt-4 border-t border-[#99D5C8]/50 flex flex-col sm:flex-row gap-2.5">
+              <div className="mt-4 pt-4 border-t border-[#E9B8CC]/50 flex flex-col sm:flex-row gap-2.5">
                 <Button
                   variant="primary"
                   size="md"

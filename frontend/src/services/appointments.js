@@ -78,7 +78,7 @@ export async function requestRescheduleOtp(idOrReference) {
 }
 
 /**
- * @param {string} idOrReference Mongo id or YC-XXXX
+ * @param {string} idOrReference Record ID or YC-XXXX
  * @param {{ cancelReason?: string, otpCode?: string, phone?: string }} [options]
  */
 export async function cancelAppointment(idOrReference, options = {}) {

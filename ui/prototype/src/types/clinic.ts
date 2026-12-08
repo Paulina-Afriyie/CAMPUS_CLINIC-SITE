@@ -47,7 +47,7 @@ export interface Appointment {
   id: string;                    // e.g. "YC-4821" or "W-024"
   patientName: string;
   phone: string;                 // e.g. "024 XXX XXXX"
-  studentIndex?: string;         // e.g. "20612345"
+  studentIndex?: string;         // e.g. "5201010001"
   nhisNumber?: string;           // optional NHIS
   doctor: Doctor;
   date: string;                  // e.g. "Tuesday 15 September 2026"
@@ -167,14 +167,14 @@ export type ActiveShell = 'PATIENT' | 'STAFF';
 // ─── Clinic Site Labels ──────────────────────────────────────────
 export const CLINIC_SITE_LABELS: Record<ClinicSite, { name: string; org: string; address: string }> = {
   'students-clinic': {
-    name: "KNUST Students' Clinic",
-    org: 'Public health department',
-    address: 'Opposite Hall 7, Africa Hall Road, KNUST',
+    name: 'USTED Kumasi Campus Clinic',
+    org: 'Campus Health Services Directorate',
+    address: 'Tanoso Main Campus, Kumasi (P.O. Box 1277, Kumasi)',
   },
   'knust-hospital': {
-    name: 'KNUST Hospital',
-    org: 'University Health Services',
-    address: 'North-eastern campus, Kumasi–Accra Highway (N6) · MCPG+GCX',
+    name: 'USTED-Mampong Campus Clinic',
+    org: 'Campus Health Services Directorate',
+    address: 'Asante Mampong Campus (P.O. Box 40, Mampong-Ashanti)',
   },
 };
 

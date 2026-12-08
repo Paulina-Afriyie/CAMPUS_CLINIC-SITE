@@ -63,14 +63,14 @@ export default function PwaInstallPrompt() {
     <div
       role="region"
       aria-label="Install App"
-      className="fixed bottom-4 left-4 right-4 z-50 mx-auto max-w-md rounded-xl border border-[#087F6C]/30 bg-white p-4 shadow-xl backdrop-blur-md transition-all duration-300 md:bottom-6 md:right-6 md:left-auto"
+      className="fixed bottom-4 left-4 right-4 z-50 mx-auto max-w-md rounded-xl border border-[#8C003B]/30 bg-white p-4 shadow-xl backdrop-blur-md transition-all duration-300 md:bottom-6 md:right-6 md:left-auto"
     >
       <div className="flex items-start gap-3">
-        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#E7F5F1] text-[#087F6C]">
+        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#FCEBF2] text-[#8C003B]">
           <span className="material-symbols-outlined text-[24px]">install_mobile</span>
         </div>
         <div className="flex-1">
-          <p className="text-xs font-bold uppercase tracking-wider text-[#087F6C]">
+          <p className="text-xs font-bold uppercase tracking-wider text-[#8C003B]">
             Install YɛnCare App
           </p>
           <p className="mt-0.5 text-xs text-[#66706B] leading-relaxed">

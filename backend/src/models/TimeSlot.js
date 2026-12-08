@@ -1,146 +1,80 @@
-// TimeSlot.js
-// TimeSlot model for managing appointment slots in the clinic
-import mongoose from 'mongoose';
 import {
   CLINIC_SITES,
   DATE_PATTERN,
   TIME_PATTERN,
   minutesBetween,
 } from '../db/constants.js';
+import { createSqliteModel } from '../db/sqliteModel.js';
+import { TABLE_SPECS } from '../db/tables.js';
 
-const timeSlotSchema = new mongoose.Schema(
-  {
+const timeSlotTable = TABLE_SPECS.find((t) => t.name === 'time_slots');
+
+export const TimeSlot = createSqliteModel({
+  name: 'TimeSlot',
+  tableName: 'time_slots',
+  fields: {
     clinicianId: {
-      type: mongoose.Schema.Types.ObjectId,
+      type: 'id',
       ref: 'Clinician',
       required: [true, 'clinicianId is required'],
     },
-
     roomId: {
-      type: mongoose.Schema.Types.ObjectId,
+      type: 'id',
       ref: 'Room',
       required: [true, 'roomId is required'],
     },
-
     clinicSite: {
-      type: String,
+      type: 'string',
       required: [true, 'clinicSite is required'],
       enum: CLINIC_SITES,
     },
-
     date: {
-      type: String,
+      type: 'string',
       required: [true, 'date is required'],
       match: [DATE_PATTERN, 'date must be YYYY-MM-DD'],
     },
-
     startTime: {
-      type: String,
+      type: 'string',
       required: [true, 'startTime is required'],
       match: [TIME_PATTERN, 'startTime must be HH:mm'],
     },
-
     endTime: {
-      type: String,
+      type: 'string',
       required: [true, 'endTime is required'],
       match: [TIME_PATTERN, 'endTime must be HH:mm'],
     },
-
     durationMinutes: {
-      type: Number,
+      type: 'number',
       default: 30,
       min: 5,
       max: 180,
     },
-
     isBooked: {
-      type: Boolean,
+      type: 'boolean',
       default: false,
     },
-
     appointmentId: {
-      type: mongoose.Schema.Types.ObjectId,
+      type: 'id',
       ref: 'Appointment',
       default: null,
     },
   },
-  {
-    timestamps: true,
-    collection: 'time_slots',
-  },
-);
+  indexes: timeSlotTable.indexes.map((idx) => [idx.keys, idx.options]),
+});
 
-timeSlotSchema.index(
-  {
-    clinicianId: 1,
-    date: 1,
-    startTime: 1,
-  },
-  {
-    unique: true,
-    name: 'timeslots_clinician_datetime_unique',
-  },
-);
-
-timeSlotSchema.index(
-  {
-    roomId: 1,
-    date: 1,
-    startTime: 1,
-  },
-  {
-    unique: true,
-    name: 'timeslots_room_datetime_unique',
-  },
-);
-
-timeSlotSchema.index(
-  {
-    date: 1,
-    clinicSite: 1,
-    isBooked: 1,
-  },
-  {
-    name: 'timeslots_day_availability',
-  },
-);
-
-// Mongoose async validation hook.
-// No `next` callback is used.
-timeSlotSchema.pre('validate', async function syncDuration() {
+TimeSlot.pre('validate', async function syncDuration() {
   if (!this.startTime || !this.endTime) {
     return;
   }
 
-  const minutes = minutesBetween(
-    this.startTime,
-    this.endTime,
-  );
-
+  const minutes = minutesBetween(this.startTime, this.endTime);
   if (minutes <= 0) {
-    throw new Error(
-      'endTime must be after startTime',
-    );
+    throw new Error('endTime must be after startTime');
   }
 
   this.durationMinutes = minutes;
 });
 
-// Keep isBooked synchronized with appointmentId before saving.
-timeSlotSchema.pre('save', async function syncBookedFlag() {
+TimeSlot.pre('save', async function syncBookedFlag() {
   this.isBooked = Boolean(this.appointmentId);
 });
-
-timeSlotSchema.set('toJSON', {
-  virtuals: true,
-  versionKey: false,
-
-  transform(_doc, ret) {
-    ret.id = String(ret._id);
-    return ret;
-  },
-});
-
-export const TimeSlot =
-  mongoose.models.TimeSlot ||
-  mongoose.model('TimeSlot', timeSlotSchema);

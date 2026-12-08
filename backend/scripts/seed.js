@@ -61,11 +61,11 @@ const CLINICIANS = [
 ];
 
 const PATIENTS = [
-  { fullName: 'Akosua Boateng', phone: '+233241234567', studentIndex: '20612345' },
-  { fullName: 'Yaw Boateng', phone: '+233245550000', studentIndex: '20615500' },
-  { fullName: 'Kweku Mensah', phone: '+233244441122', studentIndex: '20619022' },
-  { fullName: 'Ama Agyei', phone: '+233207778899', studentIndex: '20617711' },
-  { fullName: 'Kojo Asante', phone: '+233501112233', studentIndex: '20618800' },
+  { fullName: 'Akosua Boateng', phone: '+233241234567', studentIndex: '2061234500' },
+  { fullName: 'Yaw Boateng', phone: '+233245550000', studentIndex: '2061550000' },
+  { fullName: 'Kweku Mensah', phone: '+233244441122', studentIndex: '2061902200' },
+  { fullName: 'Ama Agyei', phone: '+233207778899', studentIndex: '2061771100' },
+  { fullName: 'Kojo Asante', phone: '+233501112233', studentIndex: '2061880000' },
 ];
 
 function roomForClinician(clinician, roomsByKey) {
@@ -145,19 +145,24 @@ async function upsertAppointment(data) {
   );
 }
 
-export async function seed({ dryRun = false } = {}) {
+export async function seed({ dryRun = false, quiet = false } = {}) {
+  const log = (...args) => {
+    if (!quiet) console.log(...args);
+  };
   if (dryRun) {
-    console.log('[seed] dry-run: would upsert KNUST rooms, clinicians, slots, and demo appointments');
+    log('[seed] dry-run: would upsert USTED rooms, clinicians, slots, and demo appointments');
     return { ok: true, dryRun: true };
   }
 
   await connectDb();
+  const { migrate } = await import('./migrate.js');
+  await migrate({ quiet: true });
 
   const roomsByKey = new Map();
   for (const room of ROOMS) {
     const doc = await upsertRoom(room);
     roomsByKey.set(`${doc.clinicSite}:${doc.name}`, doc);
-    console.log(`[seed] room ${doc.name} @ ${doc.clinicSite}`);
+    log(`[seed] room ${doc.name} @ ${doc.clinicSite}`);
   }
 
   const cliniciansByKey = new Map();
@@ -166,14 +171,14 @@ export async function seed({ dryRun = false } = {}) {
     const doc = await upsertClinician(clinician, roomsByKey);
     cliniciansByKey.set(`${doc.clinicSite}:${doc.name}`, doc);
     allClinicians.push(doc);
-    console.log(`[seed] clinician ${doc.name} @ ${doc.clinicSite}`);
+    log(`[seed] clinician ${doc.name} @ ${doc.clinicSite}`);
   }
 
   const patientsByIndex = new Map();
   for (const patient of PATIENTS) {
     const doc = await upsertPatient(patient);
     patientsByIndex.set(doc.studentIndex, doc);
-    console.log(`[seed] patient ${doc.fullName}`);
+    log(`[seed] patient ${doc.fullName}`);
   }
 
   const kwame = cliniciansByKey.get('students-clinic:Dr. Kwame Boateng');
@@ -184,7 +189,7 @@ export async function seed({ dryRun = false } = {}) {
   const booked = [
     {
       referenceCode: 'YC-2001',
-      patient: patientsByIndex.get('20619022'),
+      patient: patientsByIndex.get('2061902200'),
       clinician: kwame,
       room: room1,
       startTime: '09:00',
@@ -196,7 +201,7 @@ export async function seed({ dryRun = false } = {}) {
     },
     {
       referenceCode: 'YC-4821',
-      patient: patientsByIndex.get('20612345'),
+      patient: patientsByIndex.get('2061234500'),
       clinician: kwame,
       room: room1,
       startTime: '09:30',
@@ -207,7 +212,7 @@ export async function seed({ dryRun = false } = {}) {
     },
     {
       referenceCode: 'YC-2002',
-      patient: patientsByIndex.get('20617711'),
+      patient: patientsByIndex.get('2061771100'),
       clinician: ama,
       room: room2,
       startTime: '08:30',
@@ -219,7 +224,7 @@ export async function seed({ dryRun = false } = {}) {
     },
     {
       referenceCode: 'YC-4822',
-      patient: patientsByIndex.get('20615500'),
+      patient: patientsByIndex.get('2061550000'),
       clinician: ama,
       room: room2,
       startTime: '10:00',
@@ -230,7 +235,7 @@ export async function seed({ dryRun = false } = {}) {
     },
     {
       referenceCode: 'YC-3104',
-      patient: patientsByIndex.get('20618800'),
+      patient: patientsByIndex.get('2061880000'),
       clinician: kwame,
       room: room1,
       startTime: '10:30',
@@ -284,7 +289,7 @@ export async function seed({ dryRun = false } = {}) {
         { $set: { appointmentId: appointment._id, isBooked: true } },
       );
     }
-    console.log(`[seed] appointment ${appointment.referenceCode}`);
+    log(`[seed] appointment ${appointment.referenceCode}`);
   }
 
   for (const clinician of allClinicians) {
@@ -316,13 +321,13 @@ export async function seed({ dryRun = false } = {}) {
           endTime: time.endTime,
         });
       }
-      console.log(`[seed] open slots ${clinician.name} ${date}`);
+      log(`[seed] open slots ${clinician.name} ${date}`);
     }
   }
 
   const { ensureOpenSlots } = await import('../src/services/generateSlots.js');
   const rolling = await ensureOpenSlots({ days: 14 });
-  console.log(`[seed] rolling slots created=${rolling.created} skipped=${rolling.skipped}`);
+  log(`[seed] rolling slots created=${rolling.created} skipped=${rolling.skipped}`);
 
   const passwordHash = bcrypt.hashSync(DEMO_STAFF_PASSWORD, 8);
   for (const person of DEMO_STAFF) {
@@ -339,7 +344,7 @@ export async function seed({ dryRun = false } = {}) {
       },
       { upsert: true, new: true, setDefaultsOnInsert: true },
     );
-    console.log(`[seed] staff ${person.name} (${person.role})`);
+    log(`[seed] staff ${person.name} (${person.role})`);
   }
 
   return { ok: true, dryRun: false };

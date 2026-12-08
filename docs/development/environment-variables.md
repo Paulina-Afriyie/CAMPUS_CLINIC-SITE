@@ -17,14 +17,13 @@ All environment configuration files are strictly separated by layer.
 
 ## 2. Backend Environment Variables (`backend/.env`)
 
-These variables configure the Express server, MongoDB connection, and third-party SMS providers:
+These variables configure the Express server, SQLite database, and third-party SMS providers:
 
 | Variable | Required | Default | Scope | Purpose & Description | Safe Example |
 |---|---|---|---|---|---|
 | `PORT` | No | `4000` | Server | TCP port on which the Express HTTP server listens. | `4000` |
-| `MONGODB_URI` | **Yes** (to start API) | `mongodb://127.0.0.1:27017/yencare` | Database | Full MongoDB connection string. Supports local instances and MongoDB Atlas SRV URIs. | `mongodb://127.0.0.1:27017/yencare` |
-| `MONGO_MIN_POOL_SIZE` | No | `10` | Database | Minimum sockets kept in the Mongoose pool (prevents cold-start starvation). | `10` |
-| `MONGO_MAX_POOL_SIZE` | No | `50` | Database | Maximum sockets in the Mongoose pool. Stay at 50 or below on a single staging API instance. | `50` |
+| `SQLITE_DB_PATH` | **Yes** (to start API) | `./data/yencare.sqlite` | Database | Path to the SQLite database file (`./data/yencare.sqlite`) or `:memory:`. Supports `DATABASE_URL` as an alias. | `./data/yencare.sqlite` |
+| `SQLITE_BUSY_TIMEOUT_MS` | No | `5000` | Database | SQLite `PRAGMA busy_timeout` in milliseconds (minimum 100ms). | `5000` |
 | `CORS_ORIGIN` | Staging **Yes** | *YɛnCare Vercel hosts* | HTTP | Extra comma-separated browser origins. Canonical staging frontend: `https://yencare-platform.vercel.app`. | `https://yencare-platform.vercel.app` |
 | `CORS_ALLOW_VERCEL_PREVIEWS` | No | `true` | HTTP | When not `"false"`, allow `https://yencare-platform*.vercel.app` preview URLs. | `true` |
 | `SMS_PROVIDER` | No | `mock` | SMS | Delivery provider for outbound SMS. Valid options: `mock` (terminal logs), `mnotify` (real Ghana phones), or `africastalking` (AT sandbox). | `mock` |
@@ -56,5 +55,5 @@ These variables configure the React 19 web client bundle via Vite:
 
 ## 4. Environment Verification & Fallbacks
 
-- **Zero-Config Offline Development**: Setting `SMS_PROVIDER=mock` and running Docker Compose allows full offline development with zero external API dependencies or paid SMS charges.
+- **Zero-Config Offline Development**: Setting `SMS_PROVIDER=mock` and running `npm run dev:api:memory` allows full local development without external API dependencies or paid SMS charges.
 - **Provider Fallback Protection**: If `SMS_PROVIDER=mnotify` is set but `MNOTIFY_API_KEY` is missing or empty, `sendSms()` automatically logs a descriptive terminal message and falls back to `mock` delivery rather than crashing the Express server.

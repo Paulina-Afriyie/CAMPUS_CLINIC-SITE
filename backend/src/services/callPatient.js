@@ -6,7 +6,7 @@
 // should call callPatient(appointmentId) instead of setting status = CALLED
 // directly, the same way bookAppointment.js wraps creation.
 
-import mongoose from 'mongoose';
+import { isValidRecordId } from '../db/connection.js';
 import { logger } from '../lib/logger.js';
 import { Appointment } from '../models/Appointment.js';
 import { Room } from '../models/Room.js';
@@ -103,8 +103,8 @@ export function buildVisitCompletedSms(appointment, { room, clinician } = {}) {
 
   const siteLabel =
     site === 'knust-hospital'
-      ? 'KNUST Hospital'
-      : "KNUST Students' Clinic";
+      ? 'USTED-Mampong Campus Clinic'
+      : 'USTED Kumasi Campus Clinic';
 
   const consultLine = clinicianName
     ? `Your consultation with ${clinicianName} at ${siteLabel} is complete.`
@@ -194,7 +194,7 @@ async function findAppointment(idOrReference) {
   const key = String(idOrReference || '').trim();
   if (!key) return null;
 
-  if (mongoose.isValidObjectId(key)) {
+  if (isValidRecordId(key)) {
     const found = await Appointment.findById(key)
       .populate('patientId')
       .populate('roomId');
@@ -205,7 +205,7 @@ async function findAppointment(idOrReference) {
 }
 
 /**
- * @param {string} appointmentId Mongo appointment ID or YC reference code
+ * @param {string} appointmentId Record ID or YC reference code
  * @returns {Promise<{ appointment: object, sms: { ok: boolean, error?: string } }>}
  */
 export async function callPatient(appointmentId) {

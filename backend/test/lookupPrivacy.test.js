@@ -39,7 +39,7 @@ const booking = {
   patientId: {
     fullName: 'Akosua Boateng',
     phone: STORED_PHONE,
-    studentIndex: '20612345',
+    studentIndex: '2061234500',
     nhisNumber: 'NH-445566',
   },
 };
@@ -206,7 +206,7 @@ describe('public appointment lookup privacy', () => {
     assert.equal(body.referenceCode, 'YC-4821');
     assert.equal(body.status, 'CHECKED_IN');
     const text = JSON.stringify(body);
-    for (const secret of ['Akosua', PHONE_DIGITS, '20612345', 'NH-445566', 'Asthma', 'patientId']) {
+    for (const secret of ['Akosua', PHONE_DIGITS, '2061234500', 'NH-445566', 'Asthma', 'patientId']) {
       assert.ok(!text.includes(secret), `arrival response leaked ${secret}`);
     }
   });
@@ -224,7 +224,7 @@ describe('public appointment lookup privacy', () => {
     assert.equal(body.appointmentTime, '10:00');
     assert.equal(body.clinicSite, 'students-clinic');
     const text = JSON.stringify(body);
-    for (const secret of ['Akosua', PHONE_DIGITS, '20612345', 'NH-445566', 'Asthma', 'patientId', 'notes']) {
+    for (const secret of ['Akosua', PHONE_DIGITS, '2061234500', 'NH-445566', 'Asthma', 'patientId', 'notes']) {
       assert.ok(!text.includes(secret), `queue status leaked ${secret}`);
     }
   });
@@ -288,7 +288,7 @@ describe('patient phone numbers stay out of the logs', () => {
       await fetch(`${url}/api/appointments/lookup?reference=YC-48&phone=${encodeURIComponent('0241234567')}`, {
         headers: { [BOOKING_PHONE_HEADER]: '0241234567' },
       });
-      await fetch(`${url}/api/appointments/lookup?reference=YC-4821&phoneNumber=0241234567&studentIndex=20612345`, {
+      await fetch(`${url}/api/appointments/lookup?reference=YC-4821&phoneNumber=0241234567&studentIndex=2061234500`, {
         headers: { authorization: `Bearer ${token}` },
       });
       await fetch(`${url}/api/patients/0241234567`, { headers: { authorization: `Bearer ${token}` } });
@@ -299,7 +299,7 @@ describe('patient phone numbers stay out of the logs', () => {
     assert.ok(lines.length >= 3, `expected logged lines, got ${lines.length}`);
     for (const line of lines) {
       assert.ok(!line.includes(PHONE_DIGITS), `phone leaked into log: ${line.slice(0, 200)}`);
-      assert.ok(!line.includes('20612345'), `student index leaked into log: ${line.slice(0, 200)}`);
+      assert.ok(!line.includes('2061234500'), `student index leaked into log: ${line.slice(0, 200)}`);
     }
   });
 
@@ -309,10 +309,10 @@ describe('patient phone numbers stay out of the logs', () => {
       '/api/appointments/lookup?reference=YC-4821&phone=[redacted]',
     );
     assert.equal(redactUrl('/api/patients/%2B233241234567'), '/api/patients/[redacted]');
-    assert.equal(redactUrl('/api/patients/20612345'), '/api/patients/[redacted]');
+    assert.equal(redactUrl('/api/patients/2061234500'), '/api/patients/[redacted]');
     assert.equal(redactUrl('/api/appointments/YC-4821/queue-status'), '/api/appointments/YC-4821/queue-status');
     assert.equal(redactUrl('/api/appointments?date=2026-09-30&clinicSite=students-clinic'), '/api/appointments?date=2026-09-30&clinicSite=students-clinic');
-    assert.equal(redactUrl('/api/x?otpCode=1234&studentIndex=20612345'), '/api/x?otpCode=[redacted]&studentIndex=[redacted]');
+    assert.equal(redactUrl('/api/x?otpCode=1234&studentIndex=2061234500'), '/api/x?otpCode=[redacted]&studentIndex=[redacted]');
     assert.equal(
       redactUrl('/api/x?nhisNumber=NH-1&token=abc&password=secret&phoneNumber=0241234567'),
       '/api/x?nhisNumber=[redacted]&token=[redacted]&password=[redacted]&phoneNumber=[redacted]',

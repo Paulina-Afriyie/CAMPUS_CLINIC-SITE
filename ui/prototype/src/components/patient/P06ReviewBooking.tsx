@@ -42,7 +42,7 @@ export const P06ReviewBooking: React.FC = () => {
             <span className="material-symbols-outlined text-[16px]">arrow_back</span>
             <span>Back</span>
           </button>
-          <span className="text-[11px] font-semibold tracking-wider text-[#087F6C] bg-[#E7F5F1] px-2.5 py-0.5 uppercase">
+          <span className="text-[11px] font-semibold tracking-wider text-[#8C003B] bg-[#FCEBF2] px-2.5 py-0.5 uppercase">
             Step 6 of 6
           </span>
         </div>
@@ -75,7 +75,7 @@ export const P06ReviewBooking: React.FC = () => {
 
           <div className="p-3.5 bg-white flex justify-between items-center">
             <span className="text-xs font-medium text-[#66706B]">Clinic</span>
-            <span className="font-semibold text-[#111111]">KNUST {siteName}</span>
+            <span className="font-semibold text-[#111111]">{siteName}</span>
           </div>
 
           <div className="p-3.5 bg-[#F7F8F7] flex justify-between items-center">
@@ -97,18 +97,18 @@ export const P06ReviewBooking: React.FC = () => {
 
           <div className="p-3.5 bg-white flex justify-between items-center">
             <span className="text-xs font-medium text-[#66706B]">Time</span>
-            <span className="font-bold text-[#087F6C]">{draftBooking.time}</span>
+            <span className="font-bold text-[#8C003B]">{draftBooking.time}</span>
           </div>
 
-          <div className="p-3.5 bg-[#E7F5F1]/30 flex justify-between items-center">
-            <span className="text-xs font-medium text-[#087F6C]">Arrive By</span>
-            <span className="font-bold text-[#087F6C]">{getArriveBy(draftBooking.time)}</span>
+          <div className="p-3.5 bg-[#FCEBF2]/30 flex justify-between items-center">
+            <span className="text-xs font-medium text-[#8C003B]">Arrive By</span>
+            <span className="font-bold text-[#8C003B]">{getArriveBy(draftBooking.time)}</span>
           </div>
         </div>
 
         {/* SMS Notice */}
         <div className="bg-[#F0F2F1] border border-[#D8DCD9] p-4 mb-6 flex items-start gap-3 text-left">
-          <span className="material-symbols-outlined text-[#087F6C] text-xl shrink-0 mt-0.5">
+          <span className="material-symbols-outlined text-[#8C003B] text-xl shrink-0 mt-0.5">
             sms
           </span>
           <p className="text-xs text-[#66706B] font-normal leading-relaxed">

@@ -39,12 +39,12 @@ export const P02CVisitType: React.FC = () => {
             This Is Not for Emergencies
           </h1>
           <p className="text-sm text-[#66706B] font-normal leading-relaxed mb-6 max-w-md mx-auto">
-            YɛnCare appointments are not intended for emergencies. Please seek immediate medical attention at KNUST University Health Services.
+            YɛnCare appointments are not intended for emergencies. Please seek immediate medical attention at USTED Campus Health Services Directorate.
           </p>
 
           <div className="bg-[#FDF2F2] border border-[#F8B4B4] p-4 mb-6 text-left text-xs text-[#C53030] leading-relaxed">
             <strong className="block mb-1">If you are experiencing a medical emergency:</strong>
-            Please go directly to KNUST University Hospital or call for emergency assistance immediately. Do not wait for an appointment.
+            Please go directly to USTED-Mampong Campus Clinic or call campus health support or call for emergency assistance immediately. Do not wait for an appointment.
           </div>
 
           <div className="space-y-2.5">
@@ -83,7 +83,7 @@ export const P02CVisitType: React.FC = () => {
             <span className="material-symbols-outlined text-[16px]">arrow_back</span>
             <span>Back</span>
           </button>
-          <span className="text-[11px] font-semibold tracking-wider text-[#087F6C] bg-[#E7F5F1] px-2.5 py-0.5 uppercase">
+          <span className="text-[11px] font-semibold tracking-wider text-[#8C003B] bg-[#FCEBF2] px-2.5 py-0.5 uppercase">
             Step 3 of 6
           </span>
         </div>
@@ -108,12 +108,12 @@ export const P02CVisitType: React.FC = () => {
                 onClick={() => setSelected(option.id)}
                 className={`w-full text-left p-4 border transition-all cursor-pointer flex items-center justify-between gap-4 ${
                   isSelected
-                    ? 'border-[#087F6C] bg-[#E7F5F1]/30 font-semibold'
+                    ? 'border-[#8C003B] bg-[#FCEBF2]/30 font-semibold'
                     : 'border-[#D8DCD9] bg-white hover:bg-[#F0F2F1]'
                 }`}
               >
                 <div className="flex items-center gap-3">
-                  <span className={`material-symbols-outlined text-xl ${isSelected ? 'text-[#087F6C]' : 'text-[#66706B]'}`}>
+                  <span className={`material-symbols-outlined text-xl ${isSelected ? 'text-[#8C003B]' : 'text-[#66706B]'}`}>
                     {option.icon}
                   </span>
                   <div>
@@ -125,7 +125,7 @@ export const P02CVisitType: React.FC = () => {
                     </div>
                   </div>
                 </div>
-                <span className={`material-symbols-outlined text-base ${isSelected ? 'text-[#087F6C]' : 'text-[#8A948F]'}`}>
+                <span className={`material-symbols-outlined text-base ${isSelected ? 'text-[#8C003B]' : 'text-[#8A948F]'}`}>
                   {isSelected ? 'radio_button_checked' : 'radio_button_unchecked'}
                 </span>
               </button>

@@ -1,82 +1,185 @@
-import dns from 'node:dns';
-import mongoose from 'mongoose';
+import { randomBytes } from 'node:crypto';
+import fs from 'node:fs';
+import path from 'node:path';
+import { DatabaseSync } from 'node:sqlite';
+import { fileURLToPath } from 'node:url';
 
 import { logger } from '../lib/logger.js';
 
-// Many local routers / ISPs on Windows refuse or fail SRV UDP lookups (_mongodb._tcp).
-// Setting public fallback DNS servers ensures mongodb+srv:// resolves smoothly.
-try {
-  dns.setServers(['8.8.8.8', '1.1.1.1']);
-} catch {
-  // Continue with default DNS if restricted
-}
+const backendRoot = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
+export const DEFAULT_SQLITE_DB_PATH = path.join(backendRoot, 'data', 'yencare.sqlite');
 
-const DEFAULT_URI = process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/yencare';
+export const sqliteConnection = {
+  readyState: 0,
+  db: null,
+  dbPath: null,
+  databaseName: 'yencare',
+};
 
-let listenersBound = false;
 let shutdownBound = false;
+let txMutex = Promise.resolve();
 
-function bindConnectionListeners() {
-  if (listenersBound) return;
-  listenersBound = true;
-
-  mongoose.connection.on('connected', () => {
-    logger.info('mongodb connected', { subsystem: 'db' });
-  });
-
-  mongoose.connection.on('error', (err) => {
-    logger.error('mongodb connection error', { subsystem: 'db', err });
-  });
-
-  mongoose.connection.on('disconnected', () => {
-    logger.warn('mongodb disconnected', { subsystem: 'db' });
-  });
-
-  mongoose.connection.on('reconnected', () => {
-    logger.info('mongodb reconnected', { subsystem: 'db' });
-  });
+/**
+ * Generates a 24-character lowercase hexadecimal record ID.
+ *
+ * @returns {string}
+ */
+export function generateRecordId() {
+  return randomBytes(12).toString('hex');
 }
 
 /**
- * Staging/production pool: keep sockets warm (min 10) without starving Atlas (max 50).
- * @param {NodeJS.ProcessEnv} [env]
+ * Checks whether a value is a valid YɛnCare database record ID (24-hex or UUID).
+ *
+ * @param {unknown} value
+ * @returns {boolean}
  */
-export function mongoPoolOptions(env = process.env) {
-  const min = Number(env.MONGO_MIN_POOL_SIZE);
-  const max = Number(env.MONGO_MAX_POOL_SIZE);
-  const minPoolSize = Number.isFinite(min) && min > 0 ? min : 10;
-  const maxPoolSize = Number.isFinite(max) && max > 0 ? max : 50;
+export function isValidRecordId(value) {
+  if (typeof value !== 'string' && typeof value !== 'number') return false;
+  const s = String(value).trim();
+  return /^[a-f0-9]{24}$/i.test(s) || /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(s);
+}
 
+/**
+ * Resolves the target SQLite database path from explicit argument, environment, or default.
+ *
+ * @param {string} [dbPath]
+ * @returns {string}
+ */
+export function resolveSqliteDbPath(dbPath = process.env.SQLITE_DB_PATH || process.env.DATABASE_URL || DEFAULT_SQLITE_DB_PATH) {
+  const raw = String(dbPath || '').trim();
+  if (!raw) return DEFAULT_SQLITE_DB_PATH;
+  if (raw === ':memory:' || raw.startsWith('file:')) return raw;
+  return path.isAbsolute(raw) ? raw : path.resolve(backendRoot, raw);
+}
+
+function deriveDatabaseName(resolvedPath) {
+  if (resolvedPath === ':memory:') return 'memory';
+  return path.basename(resolvedPath, path.extname(resolvedPath)) || 'yencare';
+}
+
+/**
+ * Returns SQLite pragmas applied on connection startup.
+ *
+ * @param {string} resolvedPath
+ */
+export function sqlitePragmas(resolvedPath) {
+  const isMemory = resolvedPath === ':memory:';
   return {
-    minPoolSize: Math.min(minPoolSize, maxPoolSize),
-    maxPoolSize: Math.max(minPoolSize, maxPoolSize),
+    journalMode: isMemory ? 'MEMORY' : 'WAL',
+    foreignKeys: 'ON',
+    busyTimeoutMs: 5000,
   };
 }
 
 /**
- * Connect with a warm pool and fail fast if Mongo is down.
- * Safe to call more than once — returns the existing connection when ready.
+ * Connects to the configured SQLite database file or `:memory:`.
+ * Safe to call more than once — returns the active connection when ready.
+ *
+ * @param {string} [dbPath]
  */
-export async function connectDb(uri = process.env.MONGODB_URI || DEFAULT_URI) {
-  if (mongoose.connection.readyState === 1) {
-    return mongoose.connection;
+export async function connectDb(dbPath) {
+  const targetPath = resolveSqliteDbPath(dbPath);
+  if (sqliteConnection.readyState === 1 && sqliteConnection.db && sqliteConnection.dbPath === targetPath) {
+    return sqliteConnection;
   }
 
-  bindConnectionListeners();
+  if (sqliteConnection.readyState === 1 && sqliteConnection.db) {
+    await disconnectDb();
+  }
 
-  await mongoose.connect(uri, {
-    ...mongoPoolOptions(),
-    serverSelectionTimeoutMS: 15000,
-    heartbeatFrequencyMS: 10000,
-    retryWrites: true,
+  if (targetPath !== ':memory:' && !targetPath.startsWith('file:')) {
+    fs.mkdirSync(path.dirname(targetPath), { recursive: true });
+  }
+
+  const db = new DatabaseSync(targetPath);
+  const pragmas = sqlitePragmas(targetPath);
+  db.exec(`PRAGMA busy_timeout = ${pragmas.busyTimeoutMs};`);
+  db.exec(`PRAGMA foreign_keys = ${pragmas.foreignKeys};`);
+  db.exec(`PRAGMA journal_mode = ${pragmas.journalMode};`);
+
+  sqliteConnection.db = db;
+  sqliteConnection.dbPath = targetPath;
+  sqliteConnection.databaseName = deriveDatabaseName(targetPath);
+  sqliteConnection.readyState = 1;
+
+  logger.info('sqlite connected', {
+    subsystem: 'db',
+    dbPath: targetPath === ':memory:' ? ':memory:' : path.basename(targetPath),
   });
 
-  return mongoose.connection;
+  return sqliteConnection;
 }
 
+/**
+ * Closes the active SQLite connection if open.
+ */
 export async function disconnectDb() {
-  if (mongoose.connection.readyState === 0) return;
-  await mongoose.disconnect();
+  if (sqliteConnection.db) {
+    try {
+      sqliteConnection.db.close();
+    } catch {
+      // Ignore already-closed handle errors on shutdown
+    }
+  }
+  sqliteConnection.db = null;
+  sqliteConnection.dbPath = null;
+  sqliteConnection.readyState = 0;
+}
+
+/**
+ * Returns the active `DatabaseSync` handle, throwing if disconnected.
+ *
+ * @returns {import('node:sqlite').DatabaseSync}
+ */
+export function getDb() {
+  if (sqliteConnection.readyState !== 1 || !sqliteConnection.db) {
+    throw new Error('SQLite database is not connected');
+  }
+  return sqliteConnection.db;
+}
+
+/**
+ * Returns the reactive SQLite connection state object.
+ */
+export function getConnectionState() {
+  return sqliteConnection;
+}
+
+/**
+ * Serializes and runs an async operation inside an atomic SQLite `BEGIN IMMEDIATE` transaction.
+ *
+ * @template T
+ * @param {(db: import('node:sqlite').DatabaseSync) => Promise<T> | T} work
+ * @returns {Promise<T>}
+ */
+export async function runInTransaction(work) {
+  const db = getDb();
+
+  let release;
+  const previous = txMutex;
+  txMutex = new Promise((resolve) => {
+    release = resolve;
+  });
+
+  await previous;
+  try {
+    db.exec('BEGIN IMMEDIATE');
+    try {
+      const result = await work(db);
+      db.exec('COMMIT');
+      return result;
+    } catch (err) {
+      try {
+        db.exec('ROLLBACK');
+      } catch {
+        // Ignore rollback failures if transaction was already aborted by SQLite
+      }
+      throw err;
+    }
+  } finally {
+    release();
+  }
 }
 
 export function registerShutdownHooks() {
@@ -84,7 +187,7 @@ export function registerShutdownHooks() {
   shutdownBound = true;
 
   const shutdown = async (signal) => {
-    logger.info('closing MongoDB connection', { subsystem: 'db', signal });
+    logger.info('closing SQLite connection', { subsystem: 'db', signal });
     try {
       await disconnectDb();
     } finally {
@@ -99,9 +202,3 @@ export function registerShutdownHooks() {
     void shutdown('SIGTERM');
   });
 }
-
-export function getConnection() {
-  return mongoose.connection;
-}
-
-export { mongoose };

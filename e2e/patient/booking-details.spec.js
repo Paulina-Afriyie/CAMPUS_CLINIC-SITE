@@ -1,6 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { ObjectId } from 'mongodb';
-import { closeDb, dbSkipReason, FIXTURE_TAG, getDb } from '../helpers/db-helper.js';
+import { closeDb, dbSkipReason, FIXTURE_TAG, getDb, newRecordId } from '../helpers/db-helper.js';
 
 const API = 'http://localhost:4000/api';
 const GENERIC = "We couldn't confirm these details. Please check them, or see reception for help.";
@@ -12,7 +11,7 @@ function uniqueIdentity(testInfo, slot) {
   const seed = (Date.now() + testInfo.repeatEachIndex * 7 + slot * 3) % 10000;
   const tail = String(seed).padStart(4, '0');
   return {
-    studentIndex: `2099${tail}`,
+    studentIndex: `209900${tail}`,
     subscriber: `2099${slot}${tail}`,
   };
 }
@@ -20,7 +19,7 @@ function uniqueIdentity(testInfo, slot) {
 async function insertStudent({ studentIndex, subscriber }) {
   const db = await getDb();
   const now = new Date();
-  const _id = new ObjectId();
+  const _id = newRecordId();
   await db.collection('patients').insertOne({
     _id,
     fullName: `Booking Details ${studentIndex}`,

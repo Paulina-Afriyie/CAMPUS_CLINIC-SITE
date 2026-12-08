@@ -132,7 +132,7 @@ const FindAppointment = ({ setAppointment, initialReference = "", initialPhone =
 
   if (appointment) {
     return (
-      <section className="w-full rounded-3xl border border-[#dce8df] bg-white p-6 shadow-[0_20px_50px_rgba(23,59,58,0.09)] sm:p-8">
+      <section className="w-full rounded-3xl border border-[#EED5DF] bg-white p-6 shadow-[0_20px_50px_rgba(140, 0, 59,0.09)] sm:p-8">
         <FoundAppointment
           appointment={appointment}
           onBack={() => setFoundAppointment(null)}
@@ -157,34 +157,34 @@ const FindAppointment = ({ setAppointment, initialReference = "", initialPhone =
   }
 
   return (
-    <section className="w-full rounded-3xl border border-[#dce8df] bg-white p-6 shadow-[0_20px_50px_rgba(23,59,58,0.09)] sm:p-8">
+    <section className="w-full rounded-3xl border border-[#EED5DF] bg-white p-6 shadow-[0_20px_50px_rgba(140, 0, 59,0.09)] sm:p-8">
       <button
         onClick={() => setAppointment(false)}
         type="button"
-        className="flex cursor-pointer items-center gap-2 rounded-xl border border-[#dce8df] px-5 py-3 text-sm font-semibold text-[#173b3a] transition hover:bg-[#f5faf7]"
+        className="flex cursor-pointer items-center gap-2 rounded-xl border border-[#EED5DF] px-5 py-3 text-sm font-semibold text-[#66012B] transition hover:bg-[#FDF2F6]"
       >
         <FaArrowLeft size={11} />
         Back
       </button>
 
       <div className="mt-7">
-        <div className="inline-flex items-center gap-1.5 rounded-full bg-[#f5faf7] px-3 py-1 text-[11px] font-bold uppercase tracking-[0.18em] text-[#176b5f]">
+        <div className="inline-flex items-center gap-1.5 rounded-full bg-[#FDF2F6] px-3 py-1 text-[11px] font-bold uppercase tracking-[0.18em] text-[#8C003B]">
           <FaShieldAlt size={10} />
           <span>Secure Appointment Lookup</span>
         </div>
-        <h2 className="display-font mt-2 text-2xl font-bold text-[#173b3a] sm:text-3xl">
+        <h2 className="display-font mt-2 text-2xl font-bold text-[#66012B] sm:text-3xl">
           Find your appointment
         </h2>
       </div>
 
-      <p className="mt-3 max-w-xl text-sm leading-6 text-[#607672]">
+      <p className="mt-3 max-w-xl text-sm leading-6 text-[#5A464E]">
         To protect student privacy, please provide both your <strong>Appointment Reference Code</strong> and the <strong>Phone Number</strong> registered on the booking.
       </p>
 
       <form onSubmit={handleSubmit} className="mt-7 space-y-5">
         <div>
-          <label htmlFor="appointment-reference" className="flex items-center gap-1.5 text-sm font-bold text-[#173b3a]">
-            <FaHashtag size={11} className="text-[#176b5f]" />
+          <label htmlFor="appointment-reference" className="flex items-center gap-1.5 text-sm font-bold text-[#66012B]">
+            <FaHashtag size={11} className="text-[#8C003B]" />
             <span>Appointment Reference Code <span className="text-red-500">*</span></span>
           </label>
           <input
@@ -198,7 +198,7 @@ const FindAppointment = ({ setAppointment, initialReference = "", initialPhone =
               setReferenceInput(e.target.value.toUpperCase());
               if (errorMessage) setErrorMessage("");
             }}
-            className="mt-2 w-full rounded-xl border border-[#cbdcd3] bg-[#fbfdfc] px-4 py-3 text-sm font-mono font-semibold tracking-wider text-[#173b3a] outline-none transition placeholder:font-sans placeholder:text-[#9aaba5] focus:border-[#176b5f] focus:ring-4 focus:ring-[#176b5f]/10"
+            className="mt-2 w-full rounded-xl border border-[#cbdcd3] bg-[#fbfdfc] px-4 py-3 text-sm font-mono font-semibold tracking-wider text-[#66012B] outline-none transition placeholder:font-sans placeholder:text-[#9aaba5] focus:border-[#8C003B] focus:ring-4 focus:ring-[#8C003B]/10"
             placeholder="e.g. YC-4821"
           />
           <p className="mt-1.5 text-xs text-[#78908a]">
@@ -207,8 +207,8 @@ const FindAppointment = ({ setAppointment, initialReference = "", initialPhone =
         </div>
 
         <div>
-          <label htmlFor="patient-phone" className="flex items-center gap-1.5 text-sm font-bold text-[#173b3a]">
-            <FaPhone size={11} className="text-[#176b5f]" />
+          <label htmlFor="patient-phone" className="flex items-center gap-1.5 text-sm font-bold text-[#66012B]">
+            <FaPhone size={11} className="text-[#8C003B]" />
             <span>Booking Phone Number <span className="text-red-500">*</span></span>
           </label>
           <input
@@ -222,7 +222,7 @@ const FindAppointment = ({ setAppointment, initialReference = "", initialPhone =
               setPhoneInput(e.target.value);
               if (errorMessage) setErrorMessage("");
             }}
-            className="mt-2 w-full rounded-xl border border-[#cbdcd3] bg-[#fbfdfc] px-4 py-3 text-sm text-[#173b3a] outline-none transition placeholder:text-[#9aaba5] focus:border-[#176b5f] focus:ring-4 focus:ring-[#176b5f]/10"
+            className="mt-2 w-full rounded-xl border border-[#cbdcd3] bg-[#fbfdfc] px-4 py-3 text-sm text-[#66012B] outline-none transition placeholder:text-[#9aaba5] focus:border-[#8C003B] focus:ring-4 focus:ring-[#8C003B]/10"
             placeholder="e.g. 024 123 4567"
           />
           <p className="mt-1.5 text-xs text-[#78908a]">
@@ -239,7 +239,7 @@ const FindAppointment = ({ setAppointment, initialReference = "", initialPhone =
         <button
           type="submit"
           disabled={isSearching}
-          className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#176b5f] px-6 py-4 text-sm font-semibold text-white transition hover:bg-[#14594f] disabled:cursor-wait disabled:opacity-70"
+          className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#8C003B] px-6 py-4 text-sm font-semibold text-white transition hover:bg-[#AB0048] disabled:cursor-wait disabled:opacity-70"
         >
           <FaSearch size={13} />
           {isSearching ? "Verifying & Finding…" : "Find Appointment"}

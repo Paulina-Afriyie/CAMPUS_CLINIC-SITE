@@ -10,12 +10,10 @@ Before beginning local development, verify that your machine has the following t
 
 | Tool | Minimum Version | Recommended | Notes |
 |---|---|---|---|
-| **Node.js** | `>= 18.0.0` | `v20.x LTS` or `v22.x` | Required for native test runner & ESM modules |
+| **Node.js** | `>= 22.5.0` | `v22.x LTS` | Required for built-in `node:sqlite`, native test runner & ESM modules |
 | **npm** | `>= 9.0.0` | `v10.x` | Package manager |
 | **Git** | `>= 2.30.0` | Latest | Version control |
-| **Docker & Docker Compose** | Latest | Latest | Recommended for running local MongoDB 7 |
-
-*Optional Alternative for Database*: A free MongoDB Atlas cluster connection string (`mongodb+srv://...`) can be used in place of local Docker.
+| **Database** | Built-in | `node:sqlite` | Zero external database server required (`./data/yencare.sqlite` or `:memory:`) |
 
 ---
 
@@ -63,7 +61,7 @@ Open `backend/.env` in your editor. For offline local development, the defaults 
 
 ```env
 PORT=4000
-MONGODB_URI=mongodb://127.0.0.1:27017/yencare
+SQLITE_DB_PATH=./data/yencare.sqlite
 SMS_PROVIDER=mock
 ```
 
@@ -89,23 +87,19 @@ VITE_API_BASE_URL=http://localhost:4000/api
 
 ## 4. Starting the Database
 
-### Option A: Local MongoDB via Docker Compose (Recommended)
-From the repository root or the `backend/` directory:
+### Option A: Persistent Local SQLite File (Zero Setup, Recommended)
+From the repository root, run:
 
 ```bash
-# From repository root
-docker compose -f backend/docker-compose.yml up -d
+npm run dev:api
 ```
 
-Confirm the container is running and healthy:
+This connects to `./data/yencare.sqlite`, automatically applies table migrations on first run, seeds USTED clinics/staff/slots when empty, and starts the API on port `4000`.
+
+### Option B: In-Memory SQLite (`:memory:`)
+If you prefer a clean, non-persistent database for isolated testing, run:
 ```bash
-docker ps
-```
-
-### Option B: MongoDB Atlas
-If you prefer cloud-hosted MongoDB, paste your Atlas connection URI into `backend/.env`:
-```env
-MONGODB_URI=mongodb+srv://<username>:<password>@cluster.mongodb.net/yencare?retryWrites=true&w=majority
+npm run dev:api:memory
 ```
 
 ---
@@ -166,7 +160,7 @@ npm run dev:frontend
 | **4000** | Express API Server | `PORT=4000` (`backend/.env`) | REST endpoints (`/health`, `/api/patients`, `/api/rooms`, `/api/clinicians`, `/api/time-slots`) |
 | **5173** | Interactive Prototype | Default Vite Port (`ui/prototype`) | Complete clinical simulation & scenario tester |
 | **5174** | Public Web Frontend | Default Vite Port (`frontend/`) | Public web app connected to backend API |
-| **27017** | MongoDB Engine | `MONGODB_URI` (`backend/.env`) | Local database storage (via Docker) |
+| *(File)* | SQLite Database | `SQLITE_DB_PATH` (`backend/.env`) | Single local file (`backend/data/yencare.sqlite` or `:memory:`) |
 
 ---
 

@@ -41,7 +41,7 @@ export function accraParts(date = new Date()) {
 export const CLINIC_CONFIG = Object.freeze({
   'students-clinic': Object.freeze({
     id: 'students-clinic',
-    name: "KNUST Students' Clinic",
+    name: 'USTED Kumasi Campus Clinic',
     operatingDays: Object.freeze([1, 2, 3, 4, 5]), // Monday to Friday
     openHour: 8,
     openMinute: 0,
@@ -74,7 +74,7 @@ export const CLINIC_CONFIG = Object.freeze({
   }),
   'knust-hospital': Object.freeze({
     id: 'knust-hospital',
-    name: 'KNUST Hospital',
+    name: 'USTED-Mampong Campus Clinic',
     operatingDays: Object.freeze([0, 1, 2, 3, 4, 5, 6]), // 7 days a week
     openHour: 0,
     openMinute: 0,

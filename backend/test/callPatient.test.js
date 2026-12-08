@@ -35,19 +35,19 @@ describe('buildVisitCompletedSms', () => {
 
     assert.match(message, /^YenCare Health\n/);
     assert.match(message, /Visit completed/);
-    assert.match(message, /Your consultation with Dr\. Ama Serwaa at KNUST Students' Clinic is complete\./);
+    assert.match(message, /Your consultation with Dr\. Ama Serwaa at USTED Kumasi Campus Clinic is complete\./);
     assert.match(message, /Please proceed to the pharmacy for prescribed medications or laboratory for tests\./);
     assert.match(message, /Booking ID: YC-1709/);
   });
 
-  it('supports KNUST Hospital site label and clinician attached to appointment', () => {
+  it('supports Mampong Campus Clinic site label and clinician attached to appointment', () => {
     const message = buildVisitCompletedSms({
       referenceCode: 'YC-2002',
       clinicSite: 'knust-hospital',
       clinicianId: { name: 'Dr. Kwame Boateng' },
     });
 
-    assert.match(message, /KNUST Hospital/);
+    assert.match(message, /USTED-Mampong Campus Clinic/);
     assert.match(message, /Dr\. Kwame Boateng/);
     assert.match(message, /Booking ID: YC-2002/);
   });
@@ -58,7 +58,7 @@ describe('buildVisitCompletedSms', () => {
       clinicSite: 'students-clinic',
     });
 
-    assert.match(message, /Your consultation at KNUST Students' Clinic is complete\./);
+    assert.match(message, /Your consultation at USTED Kumasi Campus Clinic is complete\./);
     assert.match(message, /Booking ID: YC-3301/);
   });
 });

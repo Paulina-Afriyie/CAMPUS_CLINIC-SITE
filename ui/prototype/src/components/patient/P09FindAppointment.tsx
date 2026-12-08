@@ -66,7 +66,7 @@ export const P09FindAppointment: React.FC = () => {
           <button
             type="button"
             onClick={handleFillSample}
-            className="text-[11px] font-semibold text-[#087F6C] hover:underline cursor-pointer"
+            className="text-[11px] font-semibold text-[#8C003B] hover:underline cursor-pointer"
           >
             Use a roster sample
           </button>
@@ -118,7 +118,7 @@ export const P09FindAppointment: React.FC = () => {
                 }}
                 placeholder="e.g. YC-4821"
                 maxLength={12}
-                className="w-full px-3.5 py-2.5 text-sm font-reference text-[#111111] border border-[#C8CDCA] uppercase tracking-wider focus:border-[#087F6C] focus:ring-1 focus:ring-[#087F6C] focus:outline-none transition-all"
+                className="w-full px-3.5 py-2.5 text-sm font-reference text-[#111111] border border-[#C8CDCA] uppercase tracking-wider focus:border-[#8C003B] focus:ring-1 focus:ring-[#8C003B] focus:outline-none transition-all"
               />
               <p className="text-[11px] font-normal text-[#66706B]">
                 Your reference code was sent via SMS (e.g. YC-4821).
@@ -133,17 +133,18 @@ export const P09FindAppointment: React.FC = () => {
               </label>
               <input
                 type="text"
+                inputMode="numeric"
                 value={searchValue}
                 onChange={(e) => {
-                  setSearchValue(e.target.value);
+                  setSearchValue(e.target.value.replace(/\D/g, '').slice(0, 10));
                   if (error) setError(null);
                 }}
-                placeholder="e.g. 20612345"
+                placeholder="e.g. 5201010001"
                 maxLength={10}
-                className="w-full px-3.5 py-2.5 text-sm font-mono font-medium text-[#111111] border border-[#C8CDCA] tracking-wider focus:border-[#087F6C] focus:ring-1 focus:ring-[#087F6C] focus:outline-none transition-all"
+                className="w-full px-3.5 py-2.5 text-sm font-mono font-medium text-[#111111] border border-[#C8CDCA] tracking-wider focus:border-[#8C003B] focus:ring-1 focus:ring-[#8C003B] focus:outline-none transition-all"
               />
               <p className="text-[11px] font-normal text-[#66706B]">
-                Your KNUST student identification number.
+                Your USTED student identification number.
               </p>
             </div>
           )}

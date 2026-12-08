@@ -26,7 +26,7 @@ function firstString(obj, keys) {
 export function normalizeStudentIndex(raw) {
   const value = String(raw ?? '').replace(/\s+/g, '');
   if (!STUDENT_INDEX_PATTERN.test(value)) {
-    throw new ValidationError('Please enter a valid student index number (e.g. 20612345)');
+    throw new ValidationError('Please enter a valid 10-digit student index number (e.g. 5201010001)');
   }
   return value;
 }
@@ -74,7 +74,7 @@ export function classifyIdentifier(raw) {
     decoded.includes('+') ||
     /\s/.test(decoded) ||
     (digits.startsWith('233') && digits.length === 12) ||
-    (digits.startsWith('0') && digits.length === 10) ||
+    /^0[25]\d{8}$/.test(digits) ||
     (digits.length === 9 && /^[25]/.test(digits));
 
   if (looksLikePhone) {
@@ -97,7 +97,7 @@ export function classifyIdentifier(raw) {
   } catch {
     return {
       type: 'invalid',
-      error: 'Identifier must be a student index (e.g. 20612345) or Ghana phone number',
+      error: 'Identifier must be a 10-digit student index (e.g. 5201010001) or Ghana phone number',
     };
   }
 }

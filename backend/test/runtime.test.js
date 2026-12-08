@@ -14,12 +14,12 @@ describe('production host secrets', () => {
   it('lists every missing Render secret in one error', () => {
     assert.deepEqual(missingProductionSecrets({ NODE_ENV: 'production' }), [
       'JWT_SECRET',
-      'MONGODB_URI',
+      'SQLITE_DB_PATH',
       'MNOTIFY_API_KEY',
     ]);
     assert.throws(
       () => assertProductionSecrets({ NODE_ENV: 'production' }),
-      /JWT_SECRET, MONGODB_URI, MNOTIFY_API_KEY/,
+      /JWT_SECRET, SQLITE_DB_PATH, MNOTIFY_API_KEY/,
     );
   });
 
@@ -28,7 +28,7 @@ describe('production host secrets', () => {
       assertProductionSecrets({
         NODE_ENV: 'production',
         JWT_SECRET: 'staging-secret',
-        MONGODB_URI: 'mongodb+srv://example/yencare',
+        SQLITE_DB_PATH: '/var/data/yencare.sqlite',
         MNOTIFY_API_KEY: 'ak_live',
       }),
     );

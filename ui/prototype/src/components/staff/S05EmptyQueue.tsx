@@ -20,7 +20,7 @@ export const S05EmptyQueue: React.FC = () => {
       </div>
 
       <div className="bg-white border border-[#D8DCD9] shadow-xs p-8 md:p-14 text-center max-w-xl mx-auto my-8">
-        <div className="w-14 h-14 bg-[#E7F5F1] text-[#087F6C] border border-[#99D5C8] rounded-full mx-auto flex items-center justify-center mb-5">
+        <div className="w-14 h-14 bg-[#FCEBF2] text-[#8C003B] border border-[#E9B8CC] rounded-full mx-auto flex items-center justify-center mb-5">
           <span className="material-symbols-outlined text-3xl">
             done_all
           </span>

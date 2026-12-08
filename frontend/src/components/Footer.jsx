@@ -11,7 +11,7 @@ const date = new Date().getFullYear()
 
 
   return (
-    <footer className="bg-[#173b3a] px-5 pb-7 pt-14 text-white sm:px-8 lg:px-10">
+    <footer className="bg-gradient-to-br from-[#AB0048] via-[#8C003B] to-[#66012B] px-5 pb-7 pt-14 text-white sm:px-8 lg:px-10">
       <div className="mx-auto max-w-7xl">
         <div className="grid gap-12 lg:grid-cols-[1.3fr_0.7fr_0.7fr_1fr]">
           <div>
@@ -27,15 +27,15 @@ const date = new Date().getFullYear()
                 YɛnCare
               </span>
             </Link>
-            <p className="mt-5 max-w-xs text-sm leading-6 text-[#b8cfbf]">
-              Outpatient booking and live queues for KNUST University Health
-              Services — KNUST Hospital and the Students&apos; Clinic.
+            <p className="mt-5 max-w-xs text-sm leading-6 text-[#F5D0DF]">
+              Outpatient booking and live queues for USTED Campus Health
+              Services — Kumasi Main Campus (Tanoso) and Mampong Campus Clinics.
             </p>
             
           </div>
           <div>
-            <h2 className="text-sm font-bold text-[#f7d37a]">Explore</h2>
-            <ul className="mt-5 space-y-3 text-sm text-[#b8cfbf]">
+            <h2 className="text-sm font-bold text-[#FFC712]">Explore</h2>
+            <ul className="mt-5 space-y-3 text-sm text-[#F5D0DF]">
               <li>
                 <Link
                   to="/appointments"
@@ -58,46 +58,46 @@ const date = new Date().getFullYear()
             </ul>
           </div>
           <div>
-            <h2 className="text-sm font-bold text-[#f7d37a]">Campus health</h2>
-            <ul className="mt-5 space-y-3 text-sm text-[#b8cfbf]">
+            <h2 className="text-sm font-bold text-[#FFC712]">Campus health</h2>
+            <ul className="mt-5 space-y-3 text-sm text-[#F5D0DF]">
               <li>
                 <Link to={{ pathname: "/", hash: "campus-facilities" }} className="transition hover:text-white">
-                  KNUST Hospital &amp; Students&apos; Clinic
+                  USTED Kumasi &amp; Mampong Clinics
                 </Link>
               </li>
               <li>
                 <a
-                  href="tel:+233322397998"
+                  href="tel:+233322493283"
                   className="transition hover:text-white"
                 >
-                  Hospital: +233 32 239 7998
+                  Clinic: +233 32 249 3283
                 </a>
               </li>
               <li>
                 <a
-                  href="mailto:hospital@knust.edu.gh"
+                  href="mailto:registrar@usted.edu.gh"
                   className="transition hover:text-white"
                 >
-                  hospital@knust.edu.gh
+                  registrar@usted.edu.gh
                 </a>
               </li>
               <li>
                 <a
-                  href="https://uhs.knust.edu.gh/"
+                  href="https://usted.edu.gh/"
                   target="_blank"
                   rel="noreferrer"
                   className="transition hover:text-white"
                 >
-                  uhs.knust.edu.gh
+                  usted.edu.gh
                 </a>
               </li>
             </ul>
           </div>
           {/* <div>
-            <h2 className="text-sm font-bold text-[#f7d37a]">
+            <h2 className="text-sm font-bold text-[#FFC712]">
               Stay in the loop
             </h2>
-            <p className="mt-5 text-sm leading-6 text-[#b8cfbf]">
+            <p className="mt-5 text-sm leading-6 text-[#F5D0DF]">
               Useful updates for managing your care, occasionally.
             </p>
             <form
@@ -113,15 +113,15 @@ const date = new Date().getFullYear()
               <button
                 type="submit"
                 aria-label="Subscribe"
-                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#f7d37a] text-[#173b3a] transition hover:bg-white"
+                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#FFC712] text-[#66012B] transition hover:bg-white"
               >
                 <FaArrowRight className="text-xs" />
               </button>
             </form>
           </div> */}
         </div>
-        <div className="mt-12 flex flex-col gap-2 border-t border-[#37615b] pt-6 text-sm text-[#91afa1] sm:flex-row sm:items-center sm:justify-between">
-          <span>&copy; {date} YɛnCare. Built for KNUST students.</span>
+        <div className="mt-12 flex flex-col gap-2 border-t border-white/20 pt-6 text-sm text-[#F5D0DF] sm:flex-row sm:items-center sm:justify-between">
+          <span>&copy; {date} YɛnCare. Built for USTED students &amp; staff (Tanoso, Kumasi &amp; Mampong).</span>
         </div>
       </div>
     </footer>

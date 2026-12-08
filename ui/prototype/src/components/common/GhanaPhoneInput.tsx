@@ -31,7 +31,7 @@ export const GhanaPhoneInput: React.FC<GhanaPhoneInputProps> = ({
         className={`flex items-stretch border transition-all ${
           error
             ? 'border-[#C53030] bg-[#FDF2F2]'
-            : 'border-[#C8CDCA] bg-white focus-within:border-[#087F6C] focus-within:ring-1 focus-within:ring-[#087F6C]'
+            : 'border-[#C8CDCA] bg-white focus-within:border-[#8C003B] focus-within:ring-1 focus-within:ring-[#8C003B]'
         }`}
       >
         <div className="bg-[#F0F2F1] px-3.5 py-2.5 border-r border-[#D8DCD9] flex items-center gap-1.5 text-xs font-semibold text-[#111111] select-none shrink-0">

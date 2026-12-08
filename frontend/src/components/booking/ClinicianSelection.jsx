@@ -72,24 +72,24 @@ const ClinicianSelection = ({ formData, updateFormData, onNext, onBack }) => {
   };
 
   return (
-    <section className="w-full rounded-3xl border border-[#dce8df] bg-white p-6 shadow-[0_20px_50px_rgba(23,59,58,0.09)] sm:p-8">
+    <section className="w-full rounded-3xl border border-[#EED5DF] bg-white p-6 shadow-[0_20px_50px_rgba(140,0,59,0.09)] sm:p-8">
       <button
         type="button"
         onClick={onBack}
-        className="mb-7 flex cursor-pointer items-center gap-2 rounded-xl border border-[#dce8df] px-5 py-3 text-sm font-semibold text-[#173b3a] transition duration-200 hover:bg-[#f5faf7]"
+        className="mb-7 flex cursor-pointer items-center gap-2 rounded-xl border border-[#EED5DF] px-5 py-3 text-sm font-semibold text-[#8C003B] transition duration-200 hover:bg-[#FDF2F6]"
       >
         <FaArrowLeft size={11} />
         Back
       </button>
 
       <div className="text-center">
-        <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#c37d32]">
-          KNUST University Health Services
+        <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#B7791F]">
+          USTED Campus Health Services
         </p>
-        <h2 className="mt-2 text-2xl font-bold leading-tight text-[#173b3a] sm:text-3xl">
+        <h2 className="mt-2 text-2xl font-bold leading-tight text-[#8C003B] sm:text-3xl">
           Choose Clinician
         </h2>
-        <span className="mt-2 inline-block rounded-full bg-[#dce8df] px-3 py-1 text-xs font-semibold text-[#173b3a]">
+        <span className="mt-2 inline-block rounded-full bg-[#FCEBF2] px-3 py-1 text-xs font-semibold text-[#8C003B]">
           Step 4 of 6
         </span>
         <p className="mx-auto mt-3 max-w-md text-sm leading-6 text-gray-500 sm:text-[15px]">
@@ -99,7 +99,7 @@ const ClinicianSelection = ({ formData, updateFormData, onNext, onBack }) => {
 
       <div className="mt-8 space-y-4">
         {loading ? (
-          <p className="text-center text-sm text-[#607672]">Loading clinicians…</p>
+          <p className="text-center text-sm text-[#5A464E]">Loading clinicians…</p>
         ) : loadError ? (
           <div className="space-y-3 text-center">
             <p className="text-sm text-error" role="alert">{loadError}</p>
@@ -108,7 +108,7 @@ const ClinicianSelection = ({ formData, updateFormData, onNext, onBack }) => {
             </Button>
           </div>
         ) : clinicians.length === 0 ? (
-          <p className="text-center text-sm text-[#607672]">
+          <p className="text-center text-sm text-[#5A464E]">
             No clinicians are available at this clinic site right now.
           </p>
         ) : (
@@ -121,14 +121,14 @@ const ClinicianSelection = ({ formData, updateFormData, onNext, onBack }) => {
                 onClick={() => handleSelect(doctor)}
                 className={`group flex min-h-[100px] w-full cursor-pointer items-center justify-between rounded-2xl border px-5 py-5 text-left transition-all duration-200 sm:px-6 ${
                   isSelected
-                    ? "border-[#176b5f] bg-[#f5faf7] shadow-[0_8px_24px_rgba(23,107,95,0.08)]"
-                    : "border-gray-200 bg-white hover:border-[#9fc8bb] hover:bg-[#fbfdfc]"
+                    ? "border-[#8C003B] bg-[#FDF2F6] shadow-[0_8px_24px_rgba(140,0,59,0.08)]"
+                    : "border-gray-200 bg-white hover:border-[#E9B8CC] hover:bg-[#FFF9FB]"
                 }`}
               >
                 <div className="min-w-0">
                   <p
                     className={`text-base font-bold sm:text-lg ${
-                      isSelected ? "text-[#176b5f]" : "text-[#173b3a]"
+                      isSelected ? "text-[#8C003B]" : "text-[#66012B]"
                     }`}
                   >
                     {doctor.name}
@@ -136,7 +136,7 @@ const ClinicianSelection = ({ formData, updateFormData, onNext, onBack }) => {
                   <p className="mt-1.5 text-xs font-medium text-gray-500 sm:text-sm">
                     {doctor.roomLabel}
                   </p>
-                  <p className="mt-1.5 text-xs font-semibold text-[#176b5f] sm:text-sm">
+                  <p className="mt-1.5 text-xs font-semibold text-[#8C003B] sm:text-sm">
                     {doctor.position}
                   </p>
                   <p className="mt-2">
@@ -146,8 +146,8 @@ const ClinicianSelection = ({ formData, updateFormData, onNext, onBack }) => {
                 <div
                   className={`ml-5 flex h-7 w-7 shrink-0 items-center justify-center rounded-md border-2 transition-all duration-200 ${
                     isSelected
-                      ? "border-[#176b5f] bg-[#176b5f] text-white"
-                      : "border-gray-300 bg-white text-transparent group-hover:border-[#176b5f]"
+                      ? "border-[#8C003B] bg-[#8C003B] text-white"
+                      : "border-gray-300 bg-white text-transparent group-hover:border-[#8C003B]"
                   }`}
                 >
                   <FaCheck size={11} />
@@ -165,7 +165,7 @@ const ClinicianSelection = ({ formData, updateFormData, onNext, onBack }) => {
           type="button"
           onClick={handleContinue}
           disabled={loading || clinicians.length === 0}
-          className="relative flex w-full cursor-pointer items-center justify-center rounded-xl bg-[#176b5f] px-6 py-4 text-sm font-semibold text-white transition duration-200 hover:bg-[#14594f] disabled:cursor-not-allowed disabled:opacity-60"
+          className="relative flex w-full cursor-pointer items-center justify-center rounded-xl bg-[#8C003B] px-6 py-4 text-sm font-semibold text-white transition duration-200 hover:bg-[#AB0048] disabled:cursor-not-allowed disabled:opacity-60"
         >
           <span>Continue</span>
           <FaArrowRight size={12} className="absolute right-6" />

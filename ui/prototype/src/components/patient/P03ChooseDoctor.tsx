@@ -28,7 +28,7 @@ export const P03ChooseDoctor: React.FC = () => {
             <span className="material-symbols-outlined text-[16px]">arrow_back</span>
             <span>Back</span>
           </button>
-          <span className="text-[11px] font-semibold tracking-wider text-[#087F6C] bg-[#E7F5F1] px-2.5 py-0.5 uppercase">
+          <span className="text-[11px] font-semibold tracking-wider text-[#8C003B] bg-[#FCEBF2] px-2.5 py-0.5 uppercase">
             Step 4 of 6
           </span>
         </div>
@@ -56,7 +56,7 @@ export const P03ChooseDoctor: React.FC = () => {
                 onClick={() => setSelectedId(doc.id)}
                 className={`p-5 border-2 transition-colors cursor-pointer relative ${
                   isSelected
-                    ? 'border-[#087F6C] bg-[#E7F5F1]/30'
+                    ? 'border-[#8C003B] bg-[#FCEBF2]/30'
                     : 'border-[#D8DCD9] bg-white hover:bg-[#F0F2F1]/50'
                 }`}
               >
@@ -78,7 +78,7 @@ export const P03ChooseDoctor: React.FC = () => {
                     </div>
                   </div>
                   <div className={`w-6 h-6 flex items-center justify-center shrink-0 ${
-                    isSelected ? 'bg-[#087F6C] text-white' : 'bg-[#F0F2F1] text-[#8A948F]'
+                    isSelected ? 'bg-[#8C003B] text-white' : 'bg-[#F0F2F1] text-[#8A948F]'
                   }`}>
                     <span className="material-symbols-outlined text-[16px]">
                       {isSelected ? 'check' : 'radio_button_unchecked'}
@@ -87,8 +87,8 @@ export const P03ChooseDoctor: React.FC = () => {
                 </div>
 
                 <div className="mt-4 pt-3 border-t border-[#E5E7E6]/50 flex items-center justify-between text-xs">
-                  <span className={`font-semibold flex items-center gap-1.5 ${doc.available ? 'text-[#087F6C]' : 'text-[#8A948F]'}`}>
-                    <span className={`w-2 h-2 rounded-full ${doc.available ? 'bg-[#087F6C]' : 'bg-[#8A948F]'}`}></span>
+                  <span className={`font-semibold flex items-center gap-1.5 ${doc.available ? 'text-[#8C003B]' : 'text-[#8A948F]'}`}>
+                    <span className={`w-2 h-2 rounded-full ${doc.available ? 'bg-[#8C003B]' : 'bg-[#8A948F]'}`}></span>
                     {doc.available ? 'Available for bookings' : 'Not available'}
                   </span>
                   <span className="text-[#66706B] font-normal">30 min slots</span>

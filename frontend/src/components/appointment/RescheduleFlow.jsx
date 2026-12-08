@@ -86,34 +86,34 @@ const RescheduleFlow = ({ appointment, onBack, onSuccess }) => {
   if (confirmed) {
     const updated = mapAppointment(confirmed.appointment || confirmed);
     return (
-      <section className="w-full rounded-3xl border border-[#dce8df] bg-white p-6 text-center shadow-[0_20px_50px_rgba(23,59,58,0.09)] sm:p-8">
-        <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full border border-[#99d5c8] bg-[#e7f5f1] text-2xl text-[#087f6c]">
+      <section className="w-full rounded-3xl border border-[#EED5DF] bg-white p-6 text-center shadow-[0_20px_50px_rgba(140, 0, 59,0.09)] sm:p-8">
+        <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full border border-[#E9B8CC] bg-[#FCEBF2] text-2xl text-[#8C003B]">
           ✓
         </div>
-        <h2 className="display-font mt-4 text-2xl font-bold text-[#173b3a] sm:text-3xl">
+        <h2 className="display-font mt-4 text-2xl font-bold text-[#66012B] sm:text-3xl">
           Appointment Updated
         </h2>
-        <p className="mt-2 text-sm text-[#607672]">
+        <p className="mt-2 text-sm text-[#5A464E]">
           Your new consultation time has been successfully confirmed.
         </p>
         <div className="mt-6 bg-gray-100 p-5">
           <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-gray-400">
             Reference (unchanged)
           </p>
-          <p className="mt-1 text-3xl font-bold tracking-wide text-[#173b3a]">
+          <p className="mt-1 text-3xl font-bold tracking-wide text-[#66012B]">
             {updated.referenceCode}
           </p>
         </div>
         <div className="mt-5 space-y-3 text-left text-sm">
           <div className="flex justify-between gap-4">
-            <span className="text-[#607672]">New date & time</span>
-            <span className="font-bold text-[#176b5f]">
+            <span className="text-[#5A464E]">New date & time</span>
+            <span className="font-bold text-[#8C003B]">
               {updated.dateLabel}, {updated.timeLabel}
             </span>
           </div>
           <div className="flex justify-between gap-4">
-            <span className="text-[#607672]">Clinician</span>
-            <span className="font-semibold text-[#173b3a]">{updated.clinician}</span>
+            <span className="text-[#5A464E]">Clinician</span>
+            <span className="font-semibold text-[#66012B]">{updated.clinician}</span>
           </div>
         </div>
         {confirmed.sms?.ok === false ? (
@@ -128,15 +128,15 @@ const RescheduleFlow = ({ appointment, onBack, onSuccess }) => {
             . Please save your reference and new time.
           </div>
         ) : (
-          <div className="mt-6 rounded-2xl border border-[#dce8df] bg-[#f5faf7] p-4 text-left text-sm leading-6 text-[#607672]">
+          <div className="mt-6 rounded-2xl border border-[#EED5DF] bg-[#FDF2F6] p-4 text-left text-sm leading-6 text-[#5A464E]">
             An updated confirmation text has been sent to{" "}
-            <strong className="text-[#173b3a]">{updated.phoneNumber}</strong>.
+            <strong className="text-[#66012B]">{updated.phoneNumber}</strong>.
           </div>
         )}
         <button
           type="button"
           onClick={() => onSuccess(confirmed.appointment || confirmed)}
-          className="mt-7 w-full cursor-pointer rounded-xl bg-[#176b5f] px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-[#14594f]"
+          className="mt-7 w-full cursor-pointer rounded-xl bg-[#8C003B] px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-[#AB0048]"
         >
           View appointment
         </button>
@@ -145,45 +145,45 @@ const RescheduleFlow = ({ appointment, onBack, onSuccess }) => {
   }
 
   return (
-    <section className="w-full rounded-3xl border border-[#dce8df] bg-white p-6 shadow-[0_20px_50px_rgba(23,59,58,0.09)] sm:p-8">
+    <section className="w-full rounded-3xl border border-[#EED5DF] bg-white p-6 shadow-[0_20px_50px_rgba(140, 0, 59,0.09)] sm:p-8">
       <div className="flex items-center justify-between gap-3">
         <button
           type="button"
           onClick={step === 1 ? onBack : () => setStep((value) => value - 1)}
-          className="flex cursor-pointer items-center gap-2 rounded-xl border border-[#dce8df] px-5 py-3 text-sm font-semibold text-[#173b3a] transition hover:bg-[#f5faf7]"
+          className="flex cursor-pointer items-center gap-2 rounded-xl border border-[#EED5DF] px-5 py-3 text-sm font-semibold text-[#66012B] transition hover:bg-[#FDF2F6]"
         >
           <FaArrowLeft size={11} />
           Back
         </button>
-        <span className="rounded-full bg-[#e7f5f1] px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-[#176b5f]">
+        <span className="rounded-full bg-[#FCEBF2] px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-[#8C003B]">
           Reschedule: Step {step} of 3
         </span>
       </div>
 
-      <p className="mt-6 text-xs font-semibold uppercase tracking-wider text-[#607672]">
+      <p className="mt-6 text-xs font-semibold uppercase tracking-wider text-[#5A464E]">
         Ref: {view.referenceCode}
       </p>
 
       {step === 1 && (
         <>
-          <h2 className="display-font mt-2 text-2xl font-bold text-[#173b3a]">
+          <h2 className="display-font mt-2 text-2xl font-bold text-[#66012B]">
             Choose New Date
           </h2>
-          <p className="mt-2 text-sm text-[#607672]">
+          <p className="mt-2 text-sm text-[#5A464E]">
             Select a new day for your consultation with {view.clinician}.
           </p>
-          <div className="mt-5 flex items-center justify-between rounded-xl border border-[#dce8df] bg-[#f5faf7] p-3 text-sm">
-            <span className="text-[#607672]">Current booking</span>
-            <span className="font-semibold text-[#173b3a]">
+          <div className="mt-5 flex items-center justify-between rounded-xl border border-[#EED5DF] bg-[#FDF2F6] p-3 text-sm">
+            <span className="text-[#5A464E]">Current booking</span>
+            <span className="font-semibold text-[#66012B]">
               {view.dateLabel}, {view.timeLabel}
             </span>
           </div>
           {isLoading ? (
-            <p className="mt-6 text-sm text-[#607672]">Loading available days…</p>
+            <p className="mt-6 text-sm text-[#5A464E]">Loading available days…</p>
           ) : loadError ? (
             <p className="mt-6 text-sm text-red-500">{loadError}</p>
           ) : dates.length === 0 ? (
-            <p className="mt-6 text-sm text-[#607672]">
+            <p className="mt-6 text-sm text-[#5A464E]">
               No future slots are open for this clinician. Ask reception for help.
             </p>
           ) : (
@@ -198,8 +198,8 @@ const RescheduleFlow = ({ appointment, onBack, onSuccess }) => {
                   }}
                   className={`flex w-full cursor-pointer items-center justify-between rounded-xl border px-4 py-3.5 text-left text-sm transition ${
                     selectedDate === iso
-                      ? "border-[#176b5f] bg-[#e7f5f1]/50 font-semibold text-[#173b3a]"
-                      : "border-[#dce8df] hover:bg-[#f5faf7]"
+                      ? "border-[#8C003B] bg-[#FCEBF2]/50 font-semibold text-[#66012B]"
+                      : "border-[#EED5DF] hover:bg-[#FDF2F6]"
                   }`}
                 >
                   {formatDateLabel(iso)}
@@ -211,7 +211,7 @@ const RescheduleFlow = ({ appointment, onBack, onSuccess }) => {
             type="button"
             disabled={!selectedDate}
             onClick={() => setStep(2)}
-            className="mt-7 w-full cursor-pointer rounded-xl bg-[#176b5f] px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-[#14594f] disabled:cursor-not-allowed disabled:opacity-50"
+            className="mt-7 w-full cursor-pointer rounded-xl bg-[#8C003B] px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-[#AB0048] disabled:cursor-not-allowed disabled:opacity-50"
           >
             Continue to Choose Time
           </button>
@@ -220,10 +220,10 @@ const RescheduleFlow = ({ appointment, onBack, onSuccess }) => {
 
       {step === 2 && (
         <>
-          <h2 className="display-font mt-2 text-2xl font-bold text-[#173b3a]">
+          <h2 className="display-font mt-2 text-2xl font-bold text-[#66012B]">
             Choose New Time
           </h2>
-          <p className="mt-2 text-sm text-[#607672]">
+          <p className="mt-2 text-sm text-[#5A464E]">
             Date: {formatDateLabel(selectedDate)}
           </p>
           <div className="mt-6 grid grid-cols-2 gap-2.5">
@@ -236,14 +236,14 @@ const RescheduleFlow = ({ appointment, onBack, onSuccess }) => {
                   onClick={() => setSelectedSlot(slot)}
                   className={`cursor-pointer rounded-xl border p-3.5 text-center transition ${
                     selected
-                      ? "border-[#176b5f] bg-[#176b5f] text-white"
-                      : "border-[#dce8df] hover:bg-[#f5faf7]"
+                      ? "border-[#8C003B] bg-[#8C003B] text-white"
+                      : "border-[#EED5DF] hover:bg-[#FDF2F6]"
                   }`}
                 >
                   <span className="block text-sm font-semibold">
                     {formatTimeLabel(slot.startTime)}
                   </span>
-                  <span className={`mt-0.5 block text-[10px] uppercase tracking-wider ${selected ? "text-white/80" : "text-[#607672]"}`}>
+                  <span className={`mt-0.5 block text-[10px] uppercase tracking-wider ${selected ? "text-white/80" : "text-[#5A464E]"}`}>
                     {selected ? "Selected" : "Available"}
                   </span>
                 </button>
@@ -254,7 +254,7 @@ const RescheduleFlow = ({ appointment, onBack, onSuccess }) => {
             type="button"
             disabled={!selectedSlot}
             onClick={() => setStep(3)}
-            className="mt-7 w-full cursor-pointer rounded-xl bg-[#176b5f] px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-[#14594f] disabled:cursor-not-allowed disabled:opacity-50"
+            className="mt-7 w-full cursor-pointer rounded-xl bg-[#8C003B] px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-[#AB0048] disabled:cursor-not-allowed disabled:opacity-50"
           >
             Review New Time
           </button>
@@ -263,34 +263,34 @@ const RescheduleFlow = ({ appointment, onBack, onSuccess }) => {
 
       {step === 3 && (
         <>
-          <h2 className="display-font mt-2 text-2xl font-bold text-[#173b3a]">
+          <h2 className="display-font mt-2 text-2xl font-bold text-[#66012B]">
             Confirm New Time
           </h2>
-          <p className="mt-2 text-sm text-[#607672]">
+          <p className="mt-2 text-sm text-[#5A464E]">
             Review the difference between your previous appointment and the new
             requested time.
           </p>
-          <div className="mt-6 divide-y divide-[#e5e7e6] overflow-hidden rounded-2xl border border-[#dce8df] text-sm">
-            <div className="flex justify-between bg-[#f5faf7] px-4 py-3.5">
-              <span className="text-[#607672]">Previous time</span>
+          <div className="mt-6 divide-y divide-[#e5e7e6] overflow-hidden rounded-2xl border border-[#EED5DF] text-sm">
+            <div className="flex justify-between bg-[#FDF2F6] px-4 py-3.5">
+              <span className="text-[#5A464E]">Previous time</span>
               <span className="font-medium text-[#8a948f] line-through">
                 {view.dateLabel}, {view.timeLabel}
               </span>
             </div>
-            <div className="flex justify-between bg-[#e7f5f1]/40 px-4 py-3.5">
-              <span className="font-semibold text-[#176b5f]">New time</span>
-              <span className="font-bold text-[#176b5f]">
+            <div className="flex justify-between bg-[#FCEBF2]/40 px-4 py-3.5">
+              <span className="font-semibold text-[#8C003B]">New time</span>
+              <span className="font-bold text-[#8C003B]">
                 {formatDateLabel(selectedSlot?.date)},{" "}
                 {formatTimeLabel(selectedSlot?.startTime)}
               </span>
             </div>
             <div className="flex justify-between px-4 py-3.5">
-              <span className="text-[#607672]">Clinician</span>
-              <span className="font-semibold text-[#173b3a]">{view.clinician}</span>
+              <span className="text-[#5A464E]">Clinician</span>
+              <span className="font-semibold text-[#66012B]">{view.clinician}</span>
             </div>
-            <div className="flex justify-between bg-[#f5faf7] px-4 py-3.5">
-              <span className="text-[#607672]">Reference</span>
-              <span className="font-semibold text-[#173b3a]">
+            <div className="flex justify-between bg-[#FDF2F6] px-4 py-3.5">
+              <span className="text-[#5A464E]">Reference</span>
+              <span className="font-semibold text-[#66012B]">
                 {view.referenceCode} (retained)
               </span>
             </div>
@@ -302,7 +302,7 @@ const RescheduleFlow = ({ appointment, onBack, onSuccess }) => {
           )}
           {otpStep === "prompt" ? (
             <div className="mt-7 flex flex-col gap-3">
-              <p className="text-xs text-[#607672]">
+              <p className="text-xs text-[#5A464E]">
                 For your security, YenCare sends a 4-digit SMS OTP code to your registered phone to verify rescheduling before confirming.
               </p>
               <button
@@ -324,14 +324,14 @@ const RescheduleFlow = ({ appointment, onBack, onSuccess }) => {
                     setIsSendingOtp(false);
                   }
                 }}
-                className="w-full cursor-pointer rounded-xl bg-[#176b5f] px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-[#14594f] disabled:opacity-70"
+                className="w-full cursor-pointer rounded-xl bg-[#8C003B] px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-[#AB0048] disabled:opacity-70"
               >
                 {isSendingOtp ? "Sending code…" : "Send verification code via SMS"}
               </button>
               <button
                 type="button"
                 onClick={onBack}
-                className="w-full cursor-pointer rounded-xl border border-[#dce8df] px-6 py-3.5 text-sm font-semibold text-[#173b3a] transition hover:bg-[#f5faf7]"
+                className="w-full cursor-pointer rounded-xl border border-[#EED5DF] px-6 py-3.5 text-sm font-semibold text-[#66012B] transition hover:bg-[#FDF2F6]"
               >
                 Keep current appointment
               </button>
@@ -370,11 +370,11 @@ const RescheduleFlow = ({ appointment, onBack, onSuccess }) => {
               }}
               className="mt-7 flex flex-col gap-3"
             >
-              <div className="rounded-xl border border-[#176b5f]/20 bg-[#e7f5f1] p-3 text-xs text-[#087f6c] text-left">
+              <div className="rounded-xl border border-[#8C003B]/20 bg-[#FCEBF2] p-3 text-xs text-[#8C003B] text-left">
                 Enter the 4-digit SMS code sent to <strong>{otpSentPhone || view.phoneNumber}</strong>.
               </div>
               <div className="text-left">
-                <label htmlFor="reschedule-otp-input" className="block text-xs font-bold text-[#173b3a]">
+                <label htmlFor="reschedule-otp-input" className="block text-xs font-bold text-[#66012B]">
                   4-Digit Verification Code
                 </label>
                 <input
@@ -390,13 +390,13 @@ const RescheduleFlow = ({ appointment, onBack, onSuccess }) => {
                     setOtpCode(e.target.value.replace(/\D/g, "").slice(0, 4));
                     setSaveError("");
                   }}
-                  className="mt-1.5 w-full rounded-xl border border-[#dce8df] bg-white px-4 py-3 text-center font-mono text-xl font-bold tracking-widest text-[#173b3a] focus:border-[#176b5f] focus:outline-none"
+                  className="mt-1.5 w-full rounded-xl border border-[#EED5DF] bg-white px-4 py-3 text-center font-mono text-xl font-bold tracking-widest text-[#66012B] focus:border-[#8C003B] focus:outline-none"
                 />
               </div>
               <button
                 type="submit"
                 disabled={isSaving || otpCode.length !== 4}
-                className="w-full cursor-pointer rounded-xl bg-[#176b5f] px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-[#14594f] disabled:opacity-70"
+                className="w-full cursor-pointer rounded-xl bg-[#8C003B] px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-[#AB0048] disabled:opacity-70"
               >
                 {isSaving ? "Verifying & confirming…" : "Verify & confirm new time"}
               </button>
@@ -419,7 +419,7 @@ const RescheduleFlow = ({ appointment, onBack, onSuccess }) => {
                     }
                   }}
                   disabled={isSendingOtp || isSaving}
-                  className="font-medium text-[#176b5f] hover:underline cursor-pointer"
+                  className="font-medium text-[#8C003B] hover:underline cursor-pointer"
                 >
                   {isSendingOtp ? "Sending code…" : "Resend code"}
                 </button>
@@ -431,7 +431,7 @@ const RescheduleFlow = ({ appointment, onBack, onSuccess }) => {
                     setSaveError("");
                   }}
                   disabled={isSaving}
-                  className="text-[#607672] hover:text-[#173b3a] cursor-pointer"
+                  className="text-[#5A464E] hover:text-[#66012B] cursor-pointer"
                 >
                   Back to review
                 </button>

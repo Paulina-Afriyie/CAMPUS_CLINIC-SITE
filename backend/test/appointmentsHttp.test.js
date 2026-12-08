@@ -218,7 +218,7 @@ describe('appointments HTTP', () => {
     const mockService = {
       createAppointment: async () => {},
       lookupAppointment: async ({ studentIndex, phone }) => {
-        assert.equal(studentIndex, '20612345');
+        assert.equal(studentIndex, '2061234500');
         assert.equal(phone, undefined);
         return {
           id: '68bf2c0e9c1a2b0012345678',
@@ -230,7 +230,7 @@ describe('appointments HTTP', () => {
 
     const { url } = await client(mockService);
     const res = await fetch(
-      `${url}/api/appointments/lookup?studentIndex=20612345`,
+      `${url}/api/appointments/lookup?studentIndex=2061234500`,
     );
 
     assert.equal(res.status, 200);
@@ -466,7 +466,7 @@ describe('appointments HTTP', () => {
       },
       body: JSON.stringify({
         patientId: '68bf2c0e9c1a2b0012345670',
-        studentIndex: '20612345',
+        studentIndex: '2061234500',
         clinicianId: '68bf2c0e9c1a2b0012345671',
         roomId: '68bf2c0e9c1a2b0012345672',
         clinicSite: 'students-clinic',

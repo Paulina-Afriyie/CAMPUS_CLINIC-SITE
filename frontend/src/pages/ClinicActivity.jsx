@@ -93,11 +93,11 @@ export default function ClinicActivity() {
 
   return (
     <main className="mx-auto max-w-xl px-5 pb-16 pt-28 sm:px-8">
-      <div className="rounded-3xl border border-[#dce8df] bg-white p-5 shadow-[0_20px_50px_rgba(23,59,58,0.09)] sm:p-7">
+      <div className="rounded-3xl border border-[#EED5DF] bg-white p-5 shadow-[0_20px_50px_rgba(140, 0, 59,0.09)] sm:p-7">
         <div className="flex items-center justify-between border-b border-[#E5E7E6] pb-3.5">
           <Link
             to={view ? `/appointments` : "/"}
-            className="text-xs font-semibold text-[#66706B] hover:text-[#173b3a]"
+            className="text-xs font-semibold text-[#66706B] hover:text-[#66012B]"
           >
             {view ? "My appointment" : "Home"}
           </Link>
@@ -110,7 +110,7 @@ export default function ClinicActivity() {
           <button
             type="button"
             onClick={() => loadActivity()}
-            className="text-xs font-semibold text-[#66706B] hover:text-[#173b3a]"
+            className="text-xs font-semibold text-[#66706B] hover:text-[#66012B]"
           >
             Refresh
           </button>
@@ -153,15 +153,15 @@ export default function ClinicActivity() {
         )}
 
         {isUserBookedHere && view && (
-          <div className="relative mt-4 overflow-hidden rounded-2xl border-2 border-[#087F6C] p-4">
-            <div className="absolute top-0 right-0 bg-[#087F6C] px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-white">
+          <div className="relative mt-4 overflow-hidden rounded-2xl border-2 border-[#8C003B] p-4">
+            <div className="absolute top-0 right-0 bg-[#8C003B] px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-white">
               Your booking
             </div>
             <p className="text-[10px] font-semibold uppercase tracking-wider text-[#66706B]">
               Reference code
             </p>
             <p className="font-mono text-2xl font-bold text-[#111111]">{view.referenceCode}</p>
-            <p className="mt-2 text-xs font-bold text-[#087F6C]">
+            <p className="mt-2 text-xs font-bold text-[#8C003B]">
               {view.status === "BOOKED"
                 ? "BOOKED · NOT ARRIVED"
                 : view.status === "CHECKED_IN"
@@ -185,21 +185,21 @@ export default function ClinicActivity() {
                   type="button"
                   disabled={arriving}
                   onClick={handleArrive}
-                  className="shrink-0 rounded-xl bg-[#087F6C] px-3.5 py-2 text-xs font-bold text-white hover:bg-[#066354] disabled:opacity-60"
+                  className="shrink-0 rounded-xl bg-[#8C003B] px-3.5 py-2 text-xs font-bold text-white hover:bg-[#066354] disabled:opacity-60"
                 >
                   {arriving ? "Recording…" : "I've arrived"}
                 </button>
               </div>
             )}
             {(justArrived || view.status === "CHECKED_IN") && (
-              <p className="mt-3 text-xs font-semibold text-[#087F6C]">
+              <p className="mt-3 text-xs font-semibold text-[#8C003B]">
                 Present {view.referenceCode} at the desk. Staff will assign your live token.
               </p>
             )}
             {(view.status === "WAITING" || view.status === "CALLED") && (
               <Link
                 to={`/queue?ref=${encodeURIComponent(view.referenceCode)}`}
-                className="mt-3 inline-block text-xs font-bold text-[#087F6C] hover:underline"
+                className="mt-3 inline-block text-xs font-bold text-[#8C003B] hover:underline"
               >
                 View my queue status
               </Link>
@@ -252,7 +252,7 @@ export default function ClinicActivity() {
               ))}
             </div>
           )}
-          <p className="mt-3 text-[11px] font-semibold text-[#087F6C]">
+          <p className="mt-3 text-[11px] font-semibold text-[#8C003B]">
             Student identities protected · only token numbers shown
           </p>
         </div>
@@ -292,7 +292,7 @@ export default function ClinicActivity() {
               : "Plan to arrive 15 minutes before your scheduled appointment time."}
           </p>
           <ul className="mt-2 list-disc space-y-1 pl-4 text-[11px] text-[#66706B]">
-            <li>Carry your valid KNUST Student ID for verification at reception.</li>
+            <li>Carry your valid USTED Student ID for verification at reception.</li>
             <li>Wait nearby until 15 minutes before your slot.</li>
             <li>Urgent triage takes clinical precedence over scheduled appointments.</li>
           </ul>

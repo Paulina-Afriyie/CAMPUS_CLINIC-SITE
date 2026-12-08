@@ -37,7 +37,7 @@ const sampleAppointment = {
     fullName: 'Akosua Boateng',
     phone: '+233241234567',
     phoneNumber: '+233241234567',
-    studentIndex: '20612345',
+    studentIndex: '2061234500',
   },
 };
 

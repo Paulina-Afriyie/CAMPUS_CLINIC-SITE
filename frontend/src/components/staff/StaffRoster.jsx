@@ -30,12 +30,12 @@ export default function StaffRoster({
 
   return (
     <div className="space-y-5">
-      <div className="flex flex-col gap-3 border-b border-[#dce8df] pb-4 sm:flex-row sm:items-end sm:justify-between">
+      <div className="flex flex-col gap-3 border-b border-[#EED5DF] pb-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <p className="text-[10px] font-semibold uppercase tracking-wider text-gray-500">
             Clinical Roster
           </p>
-          <h2 className="text-2xl font-bold text-[#173b3a]">Appointments Roster</h2>
+          <h2 className="text-2xl font-bold text-[#66012B]">Appointments Roster</h2>
           <p className="mt-1 text-sm text-[#66706B]">
             Visits scheduled for this date — not the day the booking was created.
           </p>
@@ -43,7 +43,7 @@ export default function StaffRoster({
         <button
           type="button"
           onClick={onOpenWalkIn}
-          className="rounded-xl bg-[#176b5f] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#14594f]"
+          className="rounded-xl bg-[#8C003B] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#AB0048]"
         >
           + Add Walk-In
         </button>
@@ -65,8 +65,8 @@ export default function StaffRoster({
               onClick={() => onFilterChange(filter.id)}
               className={`rounded-full px-3 py-1.5 text-xs font-semibold ${
                 active
-                  ? "bg-[#176b5f] text-white"
-                  : "border border-[#dce8df] bg-white text-[#173b3a] hover:bg-[#E7F5F1]"
+                  ? "bg-[#8C003B] text-white"
+                  : "border border-[#EED5DF] bg-white text-[#66012B] hover:bg-[#FCEBF2]"
               }`}
             >
               {filter.label} ({count})
@@ -109,15 +109,15 @@ export default function StaffRoster({
             <div
               key={appt.id}
               id={`staff-appt-${appt.id}`}
-              className={`cursor-pointer rounded-2xl border bg-white p-5 shadow-[0_14px_30px_rgba(23,59,58,0.07)] ${
+              className={`cursor-pointer rounded-2xl border bg-white p-5 shadow-[0_14px_30px_rgba(140, 0, 59,0.07)] ${
                 highlightedId === appt.id
-                  ? "border-[#176b5f] ring-2 ring-[#176b5f]/25"
-                  : "border-[#dce8df]"
+                  ? "border-[#8C003B] ring-2 ring-[#8C003B]/25"
+                  : "border-[#EED5DF]"
               }`}
               onClick={() => onOpenRecord?.(appt.id)}
             >
               <div className="flex items-center justify-between gap-2">
-                <span className="text-xs font-bold uppercase tracking-wide text-[#c37d32]">
+                <span className="text-xs font-bold uppercase tracking-wide text-[#B7791F]">
                   {appt.reference}
                 </span>
                 <StatusBadge
@@ -126,7 +126,7 @@ export default function StaffRoster({
                   size="sm"
                 />
               </div>
-              <h3 className="mt-3 text-lg font-bold text-[#173b3a]">{appt.patientName}</h3>
+              <h3 className="mt-3 text-lg font-bold text-[#66012B]">{appt.patientName}</h3>
               <p className="mt-1 text-sm text-gray-500">
                 {appt.service} · {appt.date ? `${appt.date} · ` : ""}{appt.time}
               </p>
@@ -173,7 +173,7 @@ export default function StaffRoster({
                       }}
                       disabled={updatingId === appt.id || !actionState.canCheckIn}
                       aria-describedby={actionState.checkInNote ? `${appt.id}-checkin-reason` : undefined}
-                      className="w-full rounded-xl bg-[#176b5f] px-3 py-2 text-sm font-semibold text-white hover:bg-[#14594f] disabled:cursor-not-allowed disabled:bg-gray-200 disabled:text-gray-500"
+                      className="w-full rounded-xl bg-[#8C003B] px-3 py-2 text-sm font-semibold text-white hover:bg-[#AB0048] disabled:cursor-not-allowed disabled:bg-gray-200 disabled:text-gray-500"
                     >
                       {updatingId === appt.id ? "Updating…" : "Check In"}
                     </button>
@@ -224,7 +224,7 @@ export default function StaffRoster({
                     }}
                     disabled={updatingId === appt.id || !actionState.canQueue}
                     aria-describedby={actionState.queueNote ? `${appt.id}-queue-reason` : undefined}
-                    className="w-full rounded-xl bg-[#176b5f] px-4 py-2 text-sm font-semibold text-white hover:bg-[#14594f] disabled:cursor-not-allowed disabled:bg-gray-200 disabled:text-gray-500"
+                    className="w-full rounded-xl bg-[#8C003B] px-4 py-2 text-sm font-semibold text-white hover:bg-[#AB0048] disabled:cursor-not-allowed disabled:bg-gray-200 disabled:text-gray-500"
                   >
                     {updatingId === appt.id ? "Updating…" : "Check In to Queue"}
                   </button>

@@ -1,19 +1,18 @@
 # Database Architecture & Schema Specification
 
-> **MongoDB & Mongoose Data Model for YɛnCare Platform**
+> **SQLite (`node:sqlite`) Relational Data Model for YɛnCare Platform**
 
 ---
 
 ## 1. Overview & Data Philosophy
 
-The YɛnCare persistence layer is implemented in **MongoDB 7** using **Mongoose 8** and native MongoDB collection specifications. It models operations for KNUST University Health Services (Students' Clinic and Social Science Block GF7).
+The YɛnCare persistence layer is implemented in **SQLite** using Node.js built-in **`node:sqlite`** (`DatabaseSync`) with WAL journaling (`PRAGMA journal_mode = WAL`) and foreign key enforcement (`PRAGMA foreign_keys = ON`). It models operations for USTED Campus Health Services (Kumasi Students' Clinic and Mampong Clinic).
 
-### Relational Integrity in a Document Database
-Because MongoDB does not provide native SQL foreign-key constraints, referential integrity and consistency are enforced through:
-1. **Mongoose `ObjectId` References & Schema Hooks**: Pre-save existence checks ensure that referenced patient, clinician, room, and timeslot records exist before an appointment is written.
-2. **Unique Compound Indexes**: Strict MongoDB engine-level unique indexes prevent double-booking a doctor or a room at the exact same clock time.
-3. **Cascading Lifecycle Hooks**: When an appointment is cancelled, marked as a no-show, or deleted, Mongoose middleware automatically releases the associated `TimeSlot` (`isBooked: false`, `appointmentId: null`).
-4. **JSON Schema Validators**: Formal collection validators enforced via `scripts/migrate.js` guarantee valid field types and regex patterns at the database layer.
+### Relational Integrity & Double-Booking Prevention
+1. **Native SQLite Foreign Keys & Schema Hooks**: Table foreign keys (`REFERENCES`) plus pre-save existence checks ensure referenced patient, clinician, room, and timeslot records exist before an appointment is written.
+2. **Unique Partial & Compound Indexes**: Strict SQLite engine-level unique indexes prevent double-booking a doctor or room at the exact same clock time.
+3. **Cascading Lifecycle Hooks**: When an appointment is cancelled, marked as a no-show, or deleted, model middleware automatically releases the associated `TimeSlot` (`isBooked: false`, `appointmentId: null`).
+4. **DDL Check Constraints & Migrations**: Formal SQL `CHECK` constraints and indexes applied via `scripts/migrate.js` guarantee valid enum values and field constraints at the database layer.
 
 ---
 
@@ -102,20 +101,20 @@ erDiagram
 
 ---
 
-## 3. Collections & Schema Details
+## 3. Tables & Schema Details
 
 ### 3.1 `patients`
 Stores registered students and walk-in patients.
 
 | Field | Type | Required | Constraints / Validation | Description |
 |---|---|---|---|---|
-| `_id` | `ObjectId` | Auto | Primary key | Unique record ID |
-| `fullName` | `String` | Yes | Min 2, max 120 chars | Patient's full name |
-| `phone` | `String` | Yes | E.164 Ghana format (`^\+233[0-9]{9}$`) | Unique index. Sanitized Ghana phone |
-| `studentIndex` | `String` | No | 8 digits (`^[0-9]{8}$`) | Unique sparse index. KNUST index number |
-| `nhisNumber` | `String` | No | Trimmed string | Optional National Health Insurance number |
-| `createdAt` | `Date` | Auto | Mongoose timestamp | Registration timestamp |
-| `updatedAt` | `Date` | Auto | Mongoose timestamp | Last profile update timestamp |
+| `_id` | `TEXT` | Auto | Primary key (24-hex ID) | Unique record ID |
+| `fullName` | `TEXT` | Yes | Min 2, max 120 chars | Patient's full name |
+| `phone` | `TEXT` | Yes | E.164 Ghana format (`^\+233[0-9]{9}$`) | Unique index. Sanitized Ghana phone |
+| `studentIndex` | `TEXT` | No | 10 digits (`^[0-9]{10}$`) | Unique partial index (`WHERE studentIndex IS NOT NULL`). Student index number |
+| `nhisNumber` | `TEXT` | No | Trimmed string | Optional National Health Insurance number |
+| `createdAt` | `TEXT` | Auto | ISO-8601 timestamp | Registration timestamp |
+| `updatedAt` | `TEXT` | Auto | ISO-8601 timestamp | Last profile update timestamp |
 
 **Indexes**:
 - `patients_phone_unique`: `{ phone: 1 }` (Unique)
@@ -239,7 +238,7 @@ CANCELLED        CANCELLED                        CANCELLED
 
 | Command | Script File | Action |
 |---|---|---|
-| `npm run db:migrate` | `backend/scripts/migrate.js` | Applies collection validators and ensures all unique and compound indexes |
-| `npm run db:migrate:dry` | `backend/scripts/migrate.js --dry-run` | Verifies index definitions and conflicts without writing to MongoDB |
-| `npm run db:seed` | `backend/scripts/seed.js` | Seeds rooms, clinicians, sample patients, and September 15 2026 demo schedule |
-| `npm run db:seed:dry` | `backend/scripts/seed.js --dry-run` | Verifies seed document payloads without connecting to MongoDB |
+| `npm run db:migrate` | `backend/scripts/migrate.js` | Applies SQLite DDL tables, CHECK constraints, and ensures all unique indexes |
+| `npm run db:migrate:dry` | `backend/scripts/migrate.js --dry-run` | Verifies index definitions and conflicts without writing to SQLite |
+| `npm run db:seed` | `backend/scripts/seed.js` | Seeds rooms, clinicians, sample patients, and demo clinic schedules |
+| `npm run db:seed:dry` | `backend/scripts/seed.js --dry-run` | Verifies seed payloads without writing to SQLite |

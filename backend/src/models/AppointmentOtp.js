@@ -1,52 +1,47 @@
-import mongoose from 'mongoose';
+import { createSqliteModel } from '../db/sqliteModel.js';
+import { EXTRA_TABLE_SPECS } from '../db/tables.js';
 
-const appointmentOtpSchema = new mongoose.Schema(
-  {
+const otpTable = EXTRA_TABLE_SPECS.find((t) => t.name === 'appointment_otps');
+
+export const AppointmentOtp = createSqliteModel({
+  name: 'AppointmentOtp',
+  tableName: 'appointment_otps',
+  fields: {
     appointmentId: {
-      type: mongoose.Schema.Types.ObjectId,
+      type: 'id',
       ref: 'Appointment',
       required: true,
-      index: true,
     },
     referenceCode: {
-      type: String,
+      type: 'string',
       uppercase: true,
-      index: true,
     },
     action: {
-      type: String,
+      type: 'string',
       enum: ['CANCEL', 'RESCHEDULE'],
       default: 'CANCEL',
     },
     phone: {
-      type: String,
+      type: 'string',
       required: true,
     },
     code: {
-      type: String,
+      type: 'string',
       required: true,
       match: [/^\d{4}$/, 'OTP code must be 4 digits'],
     },
     expiresAt: {
-      type: Date,
+      type: 'date',
       required: true,
-      index: { expires: 0 },
     },
     attempts: {
-      type: Number,
+      type: 'number',
       default: 0,
     },
     consumed: {
-      type: Boolean,
+      type: 'boolean',
       default: false,
     },
   },
-  {
-    timestamps: true,
-    collection: 'appointment_otps',
-  },
-);
-
-export const AppointmentOtp =
-  mongoose.models.AppointmentOtp ||
-  mongoose.model('AppointmentOtp', appointmentOtpSchema);
+  indexes: otpTable.indexes.map((idx) => [idx.keys, idx.options]),
+});

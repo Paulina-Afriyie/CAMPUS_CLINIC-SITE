@@ -30,7 +30,7 @@ export const S01SignIn: React.FC = () => {
             Staff portal
           </h1>
           <p className="text-xs font-medium text-[#66706B] mt-1">
-            KNUST Students' Clinic
+            USTED Campus Health Services
           </p>
         </div>
 
@@ -49,7 +49,7 @@ export const S01SignIn: React.FC = () => {
               type="text"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="w-full px-3.5 py-2.5 text-sm font-normal text-[#111111] border border-[#C8CDCA] focus:border-[#087F6C] focus:ring-1 focus:ring-[#087F6C] focus:outline-none transition-all"
+              className="w-full px-3.5 py-2.5 text-sm font-normal text-[#111111] border border-[#C8CDCA] focus:border-[#8C003B] focus:ring-1 focus:ring-[#8C003B] focus:outline-none transition-all"
               required
             />
           </div>
@@ -62,7 +62,7 @@ export const S01SignIn: React.FC = () => {
               type="password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="w-full px-3.5 py-2.5 text-sm font-normal text-[#111111] border border-[#C8CDCA] focus:border-[#087F6C] focus:ring-1 focus:ring-[#087F6C] focus:outline-none transition-all"
+              className="w-full px-3.5 py-2.5 text-sm font-normal text-[#111111] border border-[#C8CDCA] focus:border-[#8C003B] focus:ring-1 focus:ring-[#8C003B] focus:outline-none transition-all"
               required
             />
           </div>
@@ -90,10 +90,10 @@ export const S01SignIn: React.FC = () => {
             <button
               type="button"
               onClick={() => handleSignIn('Receptionist')}
-              className="w-full text-left px-3 py-2 text-xs border border-[#D8DCD9] hover:border-[#087F6C] hover:bg-[#E7F5F1]/30 flex items-center justify-between font-medium text-[#111111] transition-colors cursor-pointer"
+              className="w-full text-left px-3 py-2 text-xs border border-[#D8DCD9] hover:border-[#8C003B] hover:bg-[#FCEBF2]/30 flex items-center justify-between font-medium text-[#111111] transition-colors cursor-pointer"
             >
               <div className="flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-[#087F6C]"></span>
+                <span className="w-2 h-2 rounded-full bg-[#8C003B]"></span>
                 <span>Abena Osei (Receptionist)</span>
               </div>
               <span className="text-[10px] text-[#66706B] font-mono">&rarr; Queue Desk</span>
@@ -101,10 +101,10 @@ export const S01SignIn: React.FC = () => {
             <button
               type="button"
               onClick={() => handleSignIn('Doctor')}
-              className="w-full text-left px-3 py-2 text-xs border border-[#D8DCD9] hover:border-[#087F6C] hover:bg-[#E7F5F1]/30 flex items-center justify-between font-medium text-[#111111] transition-colors cursor-pointer"
+              className="w-full text-left px-3 py-2 text-xs border border-[#D8DCD9] hover:border-[#8C003B] hover:bg-[#FCEBF2]/30 flex items-center justify-between font-medium text-[#111111] transition-colors cursor-pointer"
             >
               <div className="flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-[#087F6C]"></span>
+                <span className="w-2 h-2 rounded-full bg-[#8C003B]"></span>
                 <span>Dr. Kwame Boateng (Doctor)</span>
               </div>
               <span className="text-[10px] text-[#66706B] font-mono">&rarr; Room 3 Consult</span>
@@ -112,10 +112,10 @@ export const S01SignIn: React.FC = () => {
             <button
               type="button"
               onClick={() => handleSignIn('Admin')}
-              className="w-full text-left px-3 py-2 text-xs border border-[#D8DCD9] hover:border-[#087F6C] hover:bg-[#E7F5F1]/30 flex items-center justify-between font-medium text-[#111111] transition-colors cursor-pointer"
+              className="w-full text-left px-3 py-2 text-xs border border-[#D8DCD9] hover:border-[#8C003B] hover:bg-[#FCEBF2]/30 flex items-center justify-between font-medium text-[#111111] transition-colors cursor-pointer"
             >
               <div className="flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-[#087F6C]"></span>
+                <span className="w-2 h-2 rounded-full bg-[#8C003B]"></span>
                 <span>Kojo Mensah (Admin)</span>
               </div>
               <span className="text-[10px] text-[#66706B] font-mono">&rarr; Operations</span>

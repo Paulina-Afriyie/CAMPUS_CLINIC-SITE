@@ -1,30 +1,30 @@
 # YɛnCare — Outpatient Healthcare & Virtual Queue Platform
 
 > **Healthcare access, wherever you are. Ghana.**  
-> Outpatient clinic appointment scheduling and live virtual queue management for **KNUST Hospital (University Health Services)** and **KNUST Students' Clinic**.
+> Outpatient clinic appointment scheduling and live virtual queue management for **USTED Kumasi Campus Clinic (Tanoso Main Campus)** and **USTED-Mampong Campus Clinic**.
 
-[![Node.js](https://img.shields.io/badge/Node.js-18%2B%20%7C%2020%2B-green.svg)](https://nodejs.org/)
+[![Node.js](https://img.shields.io/badge/Node.js-22.5%2B-green.svg)](https://nodejs.org/)
 [![React](https://img.shields.io/badge/React-19-blue.svg)](https://react.dev/)
 [![Express](https://img.shields.io/badge/Express-4.21-lightgrey.svg)](https://expressjs.com/)
-[![MongoDB](https://img.shields.io/badge/MongoDB-7-brightgreen.svg)](https://www.mongodb.com/)
+[![SQLite](https://img.shields.io/badge/SQLite-node%3Asqlite-blue.svg)](https://nodejs.org/api/sqlite.html)
 [![TailwindCSS](https://img.shields.io/badge/TailwindCSS-v4-38bdf8.svg)](https://tailwindcss.com/)
-[![Tests](https://img.shields.io/badge/Tests-471%20passing-success.svg)](./backend/test/)
+[![Tests](https://img.shields.io/badge/Tests-474%20passing-success.svg)](./backend/test/)
 
 ---
 
 ## 1. Project Overview
 
-**YɛnCare** is an outpatient clinic management and virtual queue platform designed for campus and regional healthcare clinics across Ghana, centered on **KNUST's two official health facilities**: **KNUST Hospital (University Health Services)** and the **KNUST Students' Clinic**.
+**YɛnCare** is an outpatient clinic management and virtual queue platform designed for campus healthcare clinics across Ghana, tailored for **USTED's two campus health facilities**: **USTED Kumasi Campus Clinic (Tanoso Main Campus)** and **USTED-Mampong Campus Clinic (Asante Mampong Campus)**.
 
 ### The Problem It Solves
 University healthcare corridors frequently suffer from severe overcrowding, long physical waiting queues, and chaotic triage desks. Students waste hours sitting in waiting rooms during lectures, while clinic staff struggle to manage unscheduled walk-ins alongside pre-booked visits.
 
 ### Core Value Propositions
-- **No Password Barrier**: Students book appointments using only their Full Name, 8-digit KNUST Student Index Number (`20612345`), and Ghana mobile number (`+233`). No password creation, password recovery, or account setup is required.
+- **No Password Barrier**: Students book appointments using only their Full Name, 10-digit USTED Student Index Number (`5201010001`), and Ghana mobile number (`+233`). No password creation, password recovery, or account setup is required.
 - **Speakable Reference Codes**: Every booking generates an oral, memorable 4-digit code (**`YC-4821`**) designed for quick verification at the reception desk and in SMS notifications.
 - **Virtual Waiting & Campus Freedom**: Students track their live queue position (`#4`), estimated wait time (`~20 min`), and assigned consultation room (`Room 1` or `Room 2`) remotely from anywhere on campus.
 - **Unified Clinical Operations**: Reception check-in, doctor room assignment, unscheduled walk-in registration (`W-024`), and no-show slot recovery in a single operational workstation.
-- **Clinical Brutalism Design Identity**: High-contrast, structured editorial minimalism featuring a calm healthcare palette (`#111111`, `#F7F8F7`, `#087F6C`, `#E7F5F1`), crisp typography (Hanken Grotesk), and accessible 44px+ touch targets.
+- **USTED Editorial Design Identity**: High-contrast, structured minimalism aligned with USTED branding (`#8C003B` crimson primary, `#FFC712` gold accent, `#111111` neutral ink, `#F7F8F7` clean surfaces), Hanken Grotesk typography, and accessible 44px+ touch targets.
 
 ---
 
@@ -49,10 +49,10 @@ University healthcare corridors frequently suffer from severe overcrowding, long
 - **Missed Slot Recovery**: Formal No-Show confirmation workflow to release unused consultation slots.
 
 ### Backend REST API & SMS Gateway
-- **Idempotent Patient Registration**: `POST /api/patients` find-or-creates students without identity duplication. JSON returns both **`phone`** (Mongo / populate / SMS) and **`phoneNumber`**.
-- **Fast Identifier Lookup**: `GET /api/patients/:identifier` by 8-digit index or Ghana mobile number.
+- **Idempotent Patient Registration**: `POST /api/patients` find-or-creates students without identity duplication. JSON returns both **`phone`** (SQLite / populate / SMS) and **`phoneNumber`**.
+- **Fast Identifier Lookup**: `GET /api/patients/:identifier` by 10-digit student index or Ghana mobile number.
 - **Clinic Catalog**: `GET /api/rooms`, `GET /api/clinicians`, `GET /api/time-slots` with dynamic slot generation.
-- **Double-Booking Engine Guards**: MongoDB engine-level unique compound indexes preventing clinician or room clashes.
+- **Double-Booking Engine Guards**: SQLite engine-level unique partial/compound indexes preventing clinician or room clashes.
 - **Multi-Provider SMS Gateway**: Unified `sendSms(to, message)` engine supporting real Ghana mobile delivery (mNotify), developer simulation (Africa's Talking Sandbox), and offline terminal logging (Mock).
 - **Turn & Discharge Notifications**: Automated, GSM-7 safe SMS dispatch for patient turn calls and visit completions (directing patients to pharmacy or laboratory).
 
@@ -64,10 +64,10 @@ University healthcare corridors frequently suffer from severe overcrowding, long
 |---|---|---|
 | **Public Frontend** | React 19, React Router v7/v8, Axios, TailwindCSS v4, Vite | Lightweight public web client connected to Express API |
 | **Interactive Prototype** | React 19, TypeScript, Vite, TailwindCSS v4, Custom Design Tokens | 30-screen clinical simulation hub & scenario tester |
-| **Backend API** | Node.js 18+, Express 4, Mongoose 8, Native MongoDB Driver | REST API service, business logic, validation |
-| **Persistence** | MongoDB 7 (via Docker Compose or MongoDB Atlas) | Schemas, unique indexes, double-booking prevention |
+| **Backend API** | Node.js 22.5+, Express 4, Built-in `node:sqlite` | REST API service, business logic, validation |
+| **Persistence** | SQLite (`node:sqlite` file `./data/yencare.sqlite` or `:memory:`) | Relational tables, CHECK constraints, partial unique indexes, ACID transactions |
 | **SMS Gateway** | mNotify API v2, Africa's Talking SDK, Local Mock Provider | Outbound SMS delivery to MTN, Telecel, and AT Ghana |
-| **Testing** | Node.js Native Test Runner (`node:test`) | 471 automated unit and integration tests (113 test suites) |
+| **Testing** | Node.js Native Test Runner (`node:test`) | 474 automated unit and integration tests (113 test suites) |
 
 ### 3.1 Demo Staff Credentials
 
@@ -96,12 +96,11 @@ yencare-platform/
 │   ├── contributing/         # Contribution standards, branch conventions, PR checklist
 │   └── README.md             # Documentation portal table of contents
 │
-├── backend/                  # Node.js + Express REST API + MongoDB + SMS Gateway
-│   ├── docker-compose.yml    # Local MongoDB 7 service
+├── backend/                  # Node.js + Express REST API + SQLite + SMS Gateway
 │   ├── package.json          # Backend dependencies & npm scripts
 │   ├── README.md             # Backend developer guide & curl examples
 │   ├── docs/                 # Backend schema & database architecture reference
-│   ├── scripts/              # Migration (`migrate.js`), seed (`seed.js`), test SMS
+│   ├── scripts/              # In-memory runner (`dev-memory.js`), migration (`migrate.js`), seed (`seed.js`)
 │   ├── src/                  # Express app, HTTP routes, models, services, SMS providers
 │   └── test/                 # 66 automated unit and integration tests (node:test)
 │
@@ -126,9 +125,9 @@ yencare-platform/
 
 ## 5. Prerequisites
 
-- **Node.js**: `v18.0.0+` or `v20.x LTS` (Recommended)
-- **npm**: `v9.0.0+`
-- **Docker & Docker Compose**: Recommended for local MongoDB 7 *(or a free MongoDB Atlas connection string)*
+- **Node.js**: `v22.5.0+` LTS (Recommended — includes built-in `node:sqlite`)
+- **npm**: `v10.0.0+`
+- **Database**: Built-in **SQLite** (`node:sqlite`, zero external database server or Docker required)
 
 ---
 
@@ -165,19 +164,20 @@ cp frontend/.env.example frontend/.env
 
 *For offline local development, the default `.env` files work immediately with zero configuration.*
 
-### Step 3: Start MongoDB
-```bash
-docker compose -f backend/docker-compose.yml up -d
-```
-
-### Step 4: Run Database Migrations & Seed Data
-```bash
-# Apply schema validators and create unique indexes
-npm run db:migrate
-
-# Seed demo clinicians, rooms, and sample schedule
-npm run db:seed
-```
+### Step 3: Start Database & Backend API
+- **Option A — Persistent Local SQLite File (Auto-migrates & auto-seeds on first boot):**
+  ```bash
+  npm run dev:api
+  ```
+- **Option B — Isolated In-Memory SQLite (`:memory:`):**
+  ```bash
+  npm run dev:api:memory
+  ```
+  Or run migrations and seed explicitly at any time:
+  ```bash
+  npm run db:migrate
+  npm run db:seed
+  ```
 
 ---
 
@@ -193,9 +193,10 @@ npm run db:seed
 
 ```bash
 # Development
-npm run dev               # Launch interactive prototype (Vite on :5173)
+npm run dev               # Launch interactive prototype (Vite)
 npm run dev:api           # Launch Express API with file-watch (Node on :4000)
-npm run dev:frontend      # Launch public frontend web client (Vite on :5174)
+npm run dev:api:memory    # Launch Express API + in-memory SQLite (:memory:)
+npm run dev:frontend      # Launch public frontend web client (Vite)
 
 # Production Builds
 npm run build             # Build interactive prototype bundle into ui/prototype/dist
@@ -206,7 +207,7 @@ npm run db:migrate        # Apply collection validators and unique indexes
 npm run db:seed           # Populate sample demo clinicians, rooms, and schedule
 
 # Testing
-npm run test:backend      # Execute all 471 backend unit & integration tests
+npm run test:backend      # Execute all 474 backend unit & integration tests
 npm run sms:test          # Send a test SMS via configured provider (Mock / mNotify / AT)
 ```
 
@@ -217,7 +218,7 @@ npm run sms:test          # Send a test SMS via configured provider (Mock / mNot
 | Variable | Scope | Default | Description |
 |---|---|---|---|
 | `PORT` | `backend/.env` | `4000` | Express API HTTP listen port |
-| `MONGODB_URI` | `backend/.env` | `mongodb://127.0.0.1:27017/yencare` | MongoDB connection URI (Docker or Atlas) |
+| `SQLITE_DB_PATH` | `backend/.env` | `./data/yencare.sqlite` | SQLite database file path (or `:memory:`, overridden automatically by `dev:api:memory`) |
 | `SMS_PROVIDER` | `backend/.env` | `mock` | Outbound SMS provider: `mock`, `mnotify`, or `africastalking` |
 | `MNOTIFY_API_KEY` | `backend/.env` | *Empty* | mNotify API v2 key for real Ghana phone delivery |
 | `MNOTIFY_SENDER_ID` | `backend/.env` | `YenCare` | Approved alphanumeric SMS sender header (max 11 chars) |
@@ -243,7 +244,7 @@ Tests validate:
 - Clinic catalog (`GET /api/rooms`, `/api/clinicians`, `/api/time-slots`).
 - Ghana telephone normalization (E.164 conversion and local 0-prefix formatting).
 - Speakable reference code generation (`YC-XXXX`).
-- Mongoose schema integrity and double-booking compound index constraints.
+- SQLite schema integrity, foreign keys, and double-booking unique index constraints.
 - Multi-provider SMS fallback and delivery engine.
 
 ### Interactive Clinical Scenario Simulator (`ProtoToolbar`)
@@ -266,10 +267,10 @@ Keep Deployment Protection off on this production hostname so patients can open 
 ### Render Staging (Backend API)
 - Render blueprint file: `render.yaml` (repo root).
 - Service root directory: `backend/`.
-- Health endpoint: `GET /health` (HTTP **200** only when MongoDB answers a ping).
+- Health endpoint: `GET /health` (HTTP **200** when SQLite responds to `SELECT 1`).
 
 Set these environment variables in the Render dashboard (do not commit secrets):
-- `MONGODB_URI` (MongoDB Atlas staging connection string)
+- `SQLITE_DB_PATH` (e.g. `./data/yencare.sqlite` or persistent disk path)
 - `MNOTIFY_API_KEY` (mNotify API v2 key)
 - `MNOTIFY_SENDER_ID` (approved sender, e.g. `YenCare`)
 - `JWT_SECRET`
@@ -279,8 +280,7 @@ Recommended additional values:
 - `NODE_ENV=production`
 - `SMS_PROVIDER=mnotify`
 - `PORT=4000`
-- `MONGO_MIN_POOL_SIZE=10`
-- `MONGO_MAX_POOL_SIZE=50`
+- `SQLITE_BUSY_TIMEOUT_MS=5000`
 
 After first deploy, verify:
 1. Open `https://yencare-api-staging.onrender.com/health`.
@@ -325,6 +325,7 @@ Before opening a pull request, confirm:
 
 For in-depth architectural, operational, and API specifications, consult our central documentation portal in [`docs/`](./docs/README.md):
 
+- 📋 **[Week 8 Submission Package (SRS, UML, Test Plan, Sprint Plan, Risk Register, 10-Min Demo, Reflections)](./docs/submission/01_FINAL_SRS_AND_DESIGN.md)**
 - 🏛️ **[System Architecture](./docs/architecture/overview.md)**
 - 🗄️ **[Database Architecture & Schema](./docs/architecture/database.md)**
 - 🔄 **[Queue & State Machines](./docs/architecture/state-machine.md)**

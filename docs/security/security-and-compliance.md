@@ -52,7 +52,7 @@ Set `CORS_ORIGIN` on Render to the canonical Vercel URL. Unknown origins do not 
 ### 3.4 Conflict Detection
 If a student index belongs to one registered patient and a telephone number belongs to another, the service halts with `409 Conflict` to prevent identity overwriting or unauthorized association.
 
-### 3.5 Defense-in-Depth Generic NoSQL Operator Sanitization
+### 3.5 Defense-in-Depth Generic Request Operator Sanitization
 In addition to schema-level casting, global Express middleware (`nosqlSanitizer` in `src/http/security.js`, mounted in `src/http/app.js`) recursively inspects `req.body`, `req.query`, and `req.params`:
 - Strips any keys starting with `$` (neutralizing query operator injections such as `$gt`, `$ne`, `$regex`, `$where`).
 - Strips dotted property paths (neutralizing path injection).
@@ -83,8 +83,8 @@ During Week 4 and Gate 5 hardening, core security controls have been fully imple
 | **Rate Limiting** | Multi-tier per-IP and per-reference rate limiting (`security.js`, `app.js`): arrival (5/15m), lookup (30/m), queue status (120/m). | Connect Redis-backed store if scaling across multi-container backend clusters. |
 | **HTTP Security Headers** | Custom security headers middleware (`security.js`) setting X-Content-Type-Options, Frame protection, and Referrer policy. | Retain and expand Content Security Policy (CSP) when connecting third-party analytics. |
 | **Staff Portal Auth** | Centralized JWT Bearer authentication with `bcryptjs` password hashing and strict RBAC matrix (`staffAuth.js`). | Optional: Integrate KNUST University SSO / SAML for campus credentials in future phases. |
-| **Audit Logging** | MongoDB `AuditLog` collection tracking actorType, actorId, old/new times, and clinical cancellation/reschedule reasons. | Configure log forwarding to a centralized audit storage (e.g. AWS CloudWatch or Datadog). |
+| **Audit Logging** | SQLite `audit_logs` table (`AuditLog` model) tracking actorType, actorId, old/new times, and clinical cancellation/reschedule reasons. | Configure log forwarding to a centralized audit storage (e.g. AWS CloudWatch or Datadog). |
 | **Transport Security** | TLS/HTTPS enforced on Vercel and Render staging deployments. | Ensure strict HSTS preloading on the custom domain before public campus launch. |
-| **NoSQL Operator Sanitization** | Strict field-level casting (`validate.js`) plus global recursive middleware (`nosqlSanitizer` in `security.js`, `app.js`) stripping `$*`, `.*`, and prototype pollution keys. | Fully active in codebase; verified with 14 automated tests in `securitySanitize.test.js`. |
+| **Payload Key Sanitization** | Strict field-level casting (`validate.js`) plus global recursive middleware (`nosqlSanitizer` in `security.js`, `app.js`) stripping `$*`, `.*`, and prototype pollution keys. | Fully active in codebase; verified with automated tests in `securitySanitize.test.js`. |
 | **Public Display & Lookup Privacy** | Tokens only on waiting corridor screens (S10, Corridor TV, `/api/queue/activity`). Phone masking (`+233 24 **** 567`) and index masking (`2061****`) in public lookups. | Fully compliant with Ghana Data Protection Act (Act 843) principles of data minimization. |
 

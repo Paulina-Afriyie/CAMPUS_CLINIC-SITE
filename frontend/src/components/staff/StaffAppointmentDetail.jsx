@@ -37,7 +37,7 @@ export default function StaffAppointmentDetail({
         <button
           type="button"
           onClick={onBack}
-          className="rounded-xl border border-[#dce8df] px-4 py-2.5 text-sm font-semibold text-[#173b3a]"
+          className="rounded-xl border border-[#EED5DF] px-4 py-2.5 text-sm font-semibold text-[#66012B]"
         >
           Open roster
         </button>
@@ -62,7 +62,7 @@ export default function StaffAppointmentDetail({
         >
           ← Back to roster
         </button>
-        <span className="rounded-full bg-[#E7F5F1] px-3 py-1 text-xs font-semibold text-[#176b5f]">
+        <span className="rounded-full bg-[#FCEBF2] px-3 py-1 text-xs font-semibold text-[#8C003B]">
           {appointment.status}
           {appointment.queueToken ? ` · ${appointment.queueToken}` : ""}
         </span>
@@ -71,7 +71,7 @@ export default function StaffAppointmentDetail({
       <div className="space-y-6 rounded-2xl border border-[#D8DCD9] bg-white p-6 shadow-sm md:p-8">
         <div>
           <p className="text-[10px] font-semibold uppercase tracking-wider text-[#66706B]">
-            KNUST student clinical record
+            USTED student clinical record
           </p>
           <h1 className="mt-1 text-2xl font-bold text-[#111111]">{appointment.patientName}</h1>
           <p className="mt-1 font-mono text-xs text-[#66706B]">
@@ -84,7 +84,7 @@ export default function StaffAppointmentDetail({
           <p className="text-[11px] font-bold uppercase tracking-wider text-gray-400">
             Appointment reference
           </p>
-          <p className="font-mono text-3xl font-bold text-[#173b3a]">{appointment.reference}</p>
+          <p className="font-mono text-3xl font-bold text-[#8C003B]">{appointment.reference}</p>
           <p className="mt-1 text-xs text-[#66706B]">
             Verify this code against the student&apos;s SMS before check-in.
           </p>
@@ -135,7 +135,7 @@ export default function StaffAppointmentDetail({
                   <span>🪪</span> Physical Student ID Verification Required
                 </p>
                 <p className="mt-0.5 text-amber-800">
-                  Student must present their physical KNUST Student ID Card at reception before queue admission.
+                  Student must present their physical USTED Student ID Card at reception before queue admission.
                 </p>
               </div>
               <button
@@ -150,9 +150,9 @@ export default function StaffAppointmentDetail({
         ) : null}
 
         {isArrived && (
-          <div className="rounded-xl border border-[#99D5C8] bg-[#E7F5F1] p-3 text-xs">
-            <p className="font-bold text-[#087F6C]">Student has arrived and is waiting at the desk</p>
-            <p className="mt-0.5 text-[#066A5A]">
+          <div className="rounded-xl border border-[#E9B8CC] bg-[#FCEBF2] p-3 text-xs">
+            <p className="font-bold text-[#8C003B]">Student has arrived and is waiting at the desk</p>
+            <p className="mt-0.5 text-[#66012B]">
               Verify the student ID card, then admit them into the live queue.
             </p>
           </div>
@@ -174,11 +174,11 @@ export default function StaffAppointmentDetail({
             label="Verification status"
             value={
               appointment.verificationStatus === "VERIFIED"
-                ? "Verified (Physical KNUST ID Card)"
+                ? "Verified (Physical USTED ID Card)"
                 : appointment.verificationStatus === "FAILED"
                   ? "Failed / Discrepancy"
                   : appointment.clinicSite === "knust-hospital" && !appointment.studentIndex
-                    ? "Exempt (General Hospital OPD)"
+                    ? "Exempt (Mampong Community / Staff OPD)"
                     : "Pending Physical Card Inspection"
             }
           />
@@ -217,7 +217,7 @@ export default function StaffAppointmentDetail({
                     }
                   }}
                   aria-describedby={primaryNote ? "detail-checkin-reason" : undefined}
-                  className="w-full rounded-xl bg-[#176b5f] px-4 py-3 text-sm font-semibold text-white hover:bg-[#14594f] disabled:cursor-not-allowed disabled:bg-gray-200 disabled:text-gray-400"
+                  className="w-full rounded-xl bg-[#8C003B] px-4 py-3 text-sm font-semibold text-white hover:bg-[#AB0048] disabled:cursor-not-allowed disabled:bg-gray-200 disabled:text-gray-400"
                 >
                   {updating
                     ? "Updating…"
@@ -234,7 +234,7 @@ export default function StaffAppointmentDetail({
                   <button
                     type="button"
                     onClick={onChangeTime}
-                    className="rounded-xl border border-[#dce8df] px-3 py-2.5 text-sm font-semibold text-[#173b3a] hover:bg-[#f5faf7]"
+                    className="rounded-xl border border-[#EED5DF] px-3 py-2.5 text-sm font-semibold text-[#66012B] hover:bg-[#FDF2F6]"
                   >
                     Change time
                   </button>
@@ -258,7 +258,7 @@ export default function StaffAppointmentDetail({
           )}
 
           <div className="flex items-center justify-between pt-2 text-xs">
-            <button type="button" onClick={onOpenQueue} className="font-semibold text-[#087F6C] hover:underline">
+            <button type="button" onClick={onOpenQueue} className="font-semibold text-[#8C003B] hover:underline">
               View live queue
             </button>
             <button type="button" onClick={onBack} className="text-[#66706B] hover:text-[#111111]">

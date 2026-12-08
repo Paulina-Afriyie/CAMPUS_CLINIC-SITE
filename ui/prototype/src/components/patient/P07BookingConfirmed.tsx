@@ -46,7 +46,7 @@ export const P07BookingConfirmed: React.FC = () => {
       <div className="w-full max-w-[560px] bg-white border border-[#D8DCD9] shadow-[0_2px_12px_rgba(0,0,0,0.05)] p-6 md:p-8 text-center">
         {/* Success Icon */}
         <div className="mb-4 flex justify-center">
-          <div className="w-14 h-14 bg-[#E7F5F1] text-[#087F6C] border border-[#99D5C8] rounded-full flex items-center justify-center">
+          <div className="w-14 h-14 bg-[#FCEBF2] text-[#8C003B] border border-[#E9B8CC] rounded-full flex items-center justify-center">
             <span className="material-symbols-outlined text-3xl">check</span>
           </div>
         </div>
@@ -59,7 +59,7 @@ export const P07BookingConfirmed: React.FC = () => {
           Appointment Confirmed
         </h1>
         <p className="text-sm text-[#66706B] font-normal mb-1 max-w-sm mx-auto">
-          KNUST {siteName}
+          {siteName}
         </p>
         <p className="text-sm text-[#66706B] font-normal mb-5 max-w-sm mx-auto">
           {visitLabel}
@@ -86,32 +86,32 @@ export const P07BookingConfirmed: React.FC = () => {
           <div className="flex justify-between items-center">
             <span className="text-[#66706B] font-normal">Clinic:</span>
             <span className="font-medium text-[#111111]">
-              KNUST {siteName} · {app.doctor.room}
+              {siteName} · {app.doctor.room}
             </span>
           </div>
           <div className="flex justify-between items-center pt-2 border-t border-[#E5E7E6]">
             <span className="text-[#66706B] font-normal">Date & Time:</span>
-            <span className="font-bold text-[#087F6C]">
+            <span className="font-bold text-[#8C003B]">
               {app.date}, {app.time}
             </span>
           </div>
           <div className="flex justify-between items-center">
-            <span className="text-[#087F6C] font-semibold">Arrive By:</span>
-            <span className="font-bold text-[#087F6C]">
+            <span className="text-[#8C003B] font-semibold">Arrive By:</span>
+            <span className="font-bold text-[#8C003B]">
               {getArriveBy(app.time)}
             </span>
           </div>
         </div>
 
         {/* SMS Simulation */}
-        <div className="bg-[#E7F5F1] border border-[#99D5C8] p-3.5 mb-5 text-left text-xs flex items-center justify-between">
-          <div className="flex items-center gap-2 text-[#087F6C]">
+        <div className="bg-[#FCEBF2] border border-[#E9B8CC] p-3.5 mb-5 text-left text-xs flex items-center justify-between">
+          <div className="flex items-center gap-2 text-[#8C003B]">
             <span className="material-symbols-outlined text-[16px]">check_circle</span>
             <span className="font-semibold">Confirmation sent to {app.phone}</span>
           </div>
           <button
             onClick={() => setSmsOpen(true)}
-            className="text-[11px] font-semibold text-[#087F6C] hover:underline cursor-pointer flex items-center gap-1"
+            className="text-[11px] font-semibold text-[#8C003B] hover:underline cursor-pointer flex items-center gap-1"
           >
             <span>View message</span>
             <span className="material-symbols-outlined text-[14px]">open_in_new</span>

@@ -1,7 +1,7 @@
-import mongoose from 'mongoose';
+import { sqliteConnection } from '../db/connection.js';
 
 /**
- * Resolves the Clinician ObjectId string for an authenticated staff member.
+ * Resolves the Clinician ID string for an authenticated staff member.
  * Returns null if the staff member is not a doctor or cannot be resolved.
  *
  * @param {object} staff
@@ -11,7 +11,7 @@ export async function resolveClinicianIdForStaff(staff, options = {}) {
   if (!staff) return null;
   if (staff.role !== 'DOCTOR') return null;
 
-  if (mongoose.connection?.readyState === 1) {
+  if (sqliteConnection.readyState === 1) {
     const { Clinician } = await import('../models/Clinician.js');
     const targetSite = options.clinicSite || staff.clinicSite;
     const doc =
@@ -34,7 +34,7 @@ export async function resolveClinicianIdsForStaff(staff) {
   const ids = new Set();
   if (staff.clinicianId) ids.add(String(staff.clinicianId));
 
-  if (mongoose.connection?.readyState === 1) {
+  if (sqliteConnection.readyState === 1) {
     const { Clinician } = await import('../models/Clinician.js');
     const docs = await Clinician.find({ name: staff.name }).lean();
     for (const d of docs) {

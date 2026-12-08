@@ -112,7 +112,8 @@ export function GhanaPhoneInput({
           type="tel"
           inputMode="tel"
           autoComplete={autoComplete}
-          maxLength={SUBSCRIBER_LENGTH}
+          /* Allow pasting local 0xx (10 chars) or +233 xx forms before toSubscriberDigits() trims to 9 */
+          maxLength={16}
           required={required}
           disabled={disabled}
           value={subscriber}

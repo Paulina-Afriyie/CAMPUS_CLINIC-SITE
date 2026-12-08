@@ -22,19 +22,19 @@ export const ROSTER_FILTERS = [
 export function statusBadgeClass(status) {
   switch (status) {
     case "CHECKED_IN":
-      return "bg-[#176b5f] text-white";
+      return "bg-[#8C003B] text-white";
     case "WAITING":
       return "bg-[#fff6e8] text-[#8a5a12]";
     case "CALLED":
-      return "bg-[#E7F5F1] text-[#176b5f]";
+      return "bg-[#FCEBF2] text-[#8C003B]";
     case "COMPLETED":
-      return "bg-[#dce8df] text-[#173b3a]";
+      return "bg-[#EED5DF] text-[#66012B]";
     case "NO_SHOW":
       return "bg-[#fde8e8] text-[#9b2c2c]";
     case "CANCELLED":
       return "bg-gray-100 text-gray-500";
     default:
-      return "bg-[#dce8df] text-[#173b3a]";
+      return "bg-[#EED5DF] text-[#66012B]";
   }
 }
 
