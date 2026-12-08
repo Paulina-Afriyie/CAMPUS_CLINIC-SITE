@@ -11,6 +11,8 @@ jobs:
 
     env:
       E2E_SQLITE_DB_PATH: ./backend/data/yencare_e2e.sqlite
+      JWT_SECRET: yencare-ci-e2e-jwt-secret-key
+      NODE_OPTIONS: --disable-warning=ExperimentalWarning
 
     steps:
       - uses: actions/checkout@v4
